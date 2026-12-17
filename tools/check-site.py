@@ -1,0 +1,73 @@
+"""Check static assets and Pages URLs without a browser or external services."""
+from html.parser import HTMLParser
+import json
+from urllib.parse import urljoin, urlsplit, unquote
+from xml.etree import ElementTree as ET
+from home import site, urls, root
+
+folder = root / 'public'
+pages = sorted(folder.glob('*.html'))
+links = set()
+
+
+class Document(HTMLParser):
+    def __init__(self):
+        super().__init__()
+        self.tags = []
+        self.schema = None
+        self.in_schema = False
+
+    def handle_starttag(self, tag, attrs):
+        values = dict(attrs)
+        self.tags.append((tag, values))
+        if tag == 'script' and values.get('type') == 'application/ld+json':
+            self.in_schema = True
+        for key in ('src', 'href'):
+            if values.get(key):
+                self.check_url(values[key])
+
+    def handle_endtag(self, tag):
+        if tag == 'script':
+            self.in_schema = False
+
+    def handle_data(self, data):
+        if self.in_schema:
+            self.schema = json.loads(data)
+
+    def check_url(self, url):
+        target = urlsplit(urljoin(site, url))
+        if target.netloc != urlsplit(site).netloc or target.scheme == 'data':
+            return
+        prefix = urlsplit(site).path
+        assert target.path.startswith(prefix), (page, url)
+        relative = unquote(target.path[len(prefix):]) or 'index.html'
+        path = (folder / relative).resolve()
+        assert path.is_relative_to(folder) and path.is_file(), (page, url)
+        links.add(relative)
+
+
+assert site.startswith(('https://', 'http://')), site
+assert len(pages) >= 12, 'Missing pages'
+for page in pages:
+    doc = Document()
+    doc.feed(page.read_text(encoding='utf-8'))
+    doc.close()
+    if page.stem not in {'index', *urls}:
+        continue
+    lang = 'it' if page.stem == 'index' else page.stem
+    assert ('html', lang) in [(t, a.get('lang')) for t, a in doc.tags]
+    meta = {a.get('property', a.get('name')): a.get('content') for t, a in doc.tags if t == 'meta'}
+    alternates = {a['hreflang']: a['href'] for t, a in doc.tags if t == 'link' and 'hreflang' in a}
+    canonical = [a['href'] for t, a in doc.tags if t == 'link' and a.get('rel') == 'canonical']
+    assert alternates == {**urls, 'x-default': site}
+    assert canonical == [urls[lang]] == [meta['og:url']] == [doc.schema['url']]
+    assert doc.schema['inLanguage'] == lang and meta['description']
+    image = site + f'assets/og-fm1-{lang}.jpg'
+    assert image == meta['og:image'] == meta['twitter:image'] == doc.schema['image']
+    doc.check_url(image)
+    for entry in doc.schema['mainEntity']['itemListElement']:
+        doc.check_url(entry['url'])
+
+locations = [e.text for e in ET.parse(folder / 'sitemap.xml').iterfind('.//{*}loc')]
+assert sorted(locations) == sorted(site + (p.name if p.name != 'index.html' else '') for p in pages)
+print(f'{site} — {len(pages)} pages, {len(links)} linked paths, four social images and sitemap verified')

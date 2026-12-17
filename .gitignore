@@ -1,0 +1,12 @@
+# Output of tools/static.sh
+/public/
+
+# Local tools and browser tests
+__pycache__/
+*.py[cod]
+.venv/
+node_modules/
+.env
+.env.*
+*.log
+.DS_Store

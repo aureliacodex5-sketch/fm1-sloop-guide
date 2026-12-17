@@ -1,0 +1,109 @@
+// SPDX-License-Identifier: GPL-3.0-only
+// The same adapter runs in an AudioWorklet or in the legacy Web Audio callback.
+function loadPreview({module,globals,tracks}){
+  const w=new WebAssembly.Instance(module).exports;
+  w.preview_init();
+  const transfer=new Uint8Array(w.memory.buffer,w.preview_buffer(),12);
+  const frames=w.preview_frames();
+  globals.forEach((v,i)=>w.preview_global(i,v));
+  tracks.forEach((t,k)=>{
+    if(k<3)w.preview_track(k,t.engine,t.preset);
+    t.params.forEach((v,i)=>w.preview_param(k,i,v));
+    t.pattern.forEach((step,i)=>{
+      transfer.fill(0);transfer.set(step);w.preview_step(k,i);
+    });
+  });
+  const samples=new Float32Array(w.memory.buffer,w.preview_render(),2*frames);
+  return {w,samples,frames};
+}
+function leadDSP(options,position){
+  const {w,samples,frames}=loadPreview(options);
+  const {ids,track=2,shared=[]}=options;
+  let cursor=frames,playing=false,previous=-1;
+  function set({values,mix,run}){
+    if(!run&&playing){
+      w.preview_panic();
+      w.preview_render();
+      previous=-1;
+    }
+    if(run){
+      ids.forEach((id,i)=>shared[i]?w.preview_global(id,values[i]):w.preview_param(track,id,values[i]));
+      w.preview_select(track,mix?0:1<<track);
+      if(!playing)w.preview_play(1);
+    }
+    if(run!==playing)cursor=frames;
+    playing=run;
+  }
+  function render(left,right){
+    if(!playing){left.fill(0);right.fill(0);return}
+    for(let i=0;i<left.length;i++){
+      if(cursor===frames){w.preview_render();cursor=0}
+      left[i]=samples[2*cursor];
+      right[i]=samples[2*cursor+1];
+      cursor++;
+    }
+    const now=w.preview_position(track);
+    if(now!==previous){position(now);previous=now}
+  }
+  return {set,render};
+}
+function registerLead(){
+  class LeadProcessor extends AudioWorkletProcessor{
+    constructor(options){
+      super();
+      this.voice=leadDSP(options.processorOptions,p=>this.port.postMessage(p));
+      this.port.onmessage=e=>this.voice.set(e.data);
+    }
+    process(inputs,outputs){
+      this.voice.render(outputs[0][0],outputs[0][1]);
+      return true;
+    }
+  }
+  registerProcessor('sloop-lead',LeadProcessor);
+}
+function leadAudio(position,onError){
+  let context,ready,node,send,desired={run:false};
+  async function connect(){
+    const bytes=Uint8Array.from(atob(previewBytes),c=>c.charCodeAt(0));
+    const module=await WebAssembly.compile(bytes);
+    const options={module,globals:lab.globals,tracks:lab.tracks,track:lab.track??2,ids:lab.controls.map(c=>c.id),shared:lab.controls.map(c=>!!c.global)};
+    if(context.audioWorklet){
+      const blob=new Blob([loadPreview.toString(),'\n',leadDSP.toString(),'\n(',registerLead.toString(),')();'],{type:'text/javascript'});
+      const url=URL.createObjectURL(blob);
+      try{
+        await context.audioWorklet.addModule(url);
+        node=new AudioWorkletNode(context,'sloop-lead',{
+          numberOfInputs:0,numberOfOutputs:1,outputChannelCount:[2],processorOptions:options
+        });
+        node.port.onmessage=e=>{if(desired.run)position(e.data)};
+        node.onprocessorerror=onError;
+        send=message=>node.port.postMessage(message);
+      }catch(err){
+        if(!context.createScriptProcessor)throw err;
+      }finally{URL.revokeObjectURL(url)}
+    }
+    if(!send){
+      const voice=leadDSP(options,position);
+      node=context.createScriptProcessor(1024,0,2);
+      node.onaudioprocess=({outputBuffer:b})=>voice.render(b.getChannelData(0),b.getChannelData(1));
+      send=voice.set;
+    }
+    const gain=context.createGain();
+    gain.gain.value=.72;
+    node.connect(gain).connect(context.destination);
+  }
+  return async function change(message){
+    desired=message;
+    if(send){send(message);return}
+    if(!message.run||ready)return;
+    try{
+      context=new AudioContext({sampleRate:44100,latencyHint:'interactive'});
+      ready=Promise.all([context.resume(),connect()]);
+      await ready;
+      send(desired);
+    }catch(err){
+      context?.close();
+      ready=null;send=null;onError(err);
+    }
+  };
+}

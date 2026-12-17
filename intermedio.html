@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>L’Amour Toujours · Intermedio · SLOOP per FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dance.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="dance-data.js"></script>
+  <script defer src="intro-data.js"></script>
+  <script defer src="theme-data.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="dance.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav class="lessonNav" aria-label="Livello intermedio">
+        <button id="liveMode"><i data-icon="sliders"></i>Suona live</button>
+        <button id="buildMode"><i data-icon="layers"></i>Costruisci il loop</button>
+        <button id="synthMode" aria-current="false"><i data-icon="wave"></i>Synth e FX</button>
+        <a class="nextSong" href="night.html"><span>Brano successivo</span><strong>Touch in the Night</strong><i data-icon="right"></i></a>
+      </nav>
+      <div class="utilities">
+        <a class="levelLink" href="base.html"><i data-icon="left"></i>Guida base</a>
+        <button id="sound" aria-label="Suoni della guida"></button>
+        <div id="help"><button id="helpBtn" aria-haspopup="dialog"><i data-icon="undo"></i>Se sbagli</button></div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="stage">
+      <section id="demo" aria-label="Dimostrazione animata">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" data-notes role="img" aria-label="FM-1. I tasti in basso sono numerati da 1 a 16. N1 fino a N11 indicano i tasti neri in alto."></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <div class="legend"><span>Tocca</span><span>Tieni premuto</span><span><i data-icon="turn"></i>Gira</span></div>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="again" aria-label="Rivedi"><i data-icon="replay"></i>Rivedi</button>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" id="liveCard" aria-label="Esecuzione live">
+        <div class="status"><span class="label accent">INTERMEDIO</span><span class="label">139 BPM · 4 BATTUTE</span></div>
+        <h1>L’Amour Toujours</h1>
+        <div class="credit"><span>Gigi D’Agostino · <span id="leadName"></span></span><button id="seeNotes">Note e MIDI <i data-icon="down"></i></button></div>
+        <div id="entrances" aria-label="Entrate delle tracce"></div>
+        <div id="direction" aria-live="polite"></div>
+        <button id="setupSong" class="inline">Come preparo le sezioni D → B → C?</button>
+        <div class="timeline">
+          <label class="auto"><input type="checkbox" id="auto" checked><span></span>Entrate automatiche</label>
+          <span id="counter" class="label">BATTUTA 1 / 4</span>
+        </div>
+        <div id="clock" aria-hidden="true"></div>
+        <div class="navigate">
+          <button id="perform"></button>
+          <button id="back" title="Entrata precedente" aria-label="Entrata precedente"><i data-icon="left"></i></button>
+          <button id="advance"></button>
+        </div>
+      </section>
+      <section class="lesson" id="buildCard" aria-label="Programmazione del loop" hidden>
+        <div class="status">
+          <label for="part" class="label accent">INTERMEDIO</label>
+          <select id="part" aria-label="Parte da programmare"></select>
+        </div>
+        <div id="buildProgress"><span></span></div>
+        <div aria-live="polite">
+          <div class="label" id="progress"></div>
+          <h1 id="title"></h1>
+          <p id="hint"></p>
+          <button class="inline" id="startHelp" hidden>Ho già salvato in A. Come riparto?</button>
+          <div id="instruction"></div>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section class="console" aria-labelledby="mixTitle">
+      <div class="mixHeader">
+        <div><h2 id="mixTitle">Mixer live</h2><p id="mixHint"></p></div>
+        <button id="resetMix"><i data-icon="replay"></i>Tutte attive</button>
+        <button id="hearPart" hidden></button>
+      </div>
+      <div id="strips"></div>
+      <p class="mixTip" id="mixTip"></p>
+    </section>
+    <a class="nightLink" href="night.html"><span><i data-icon="keys"></i>Brano completo · 4 tracce</span><strong>Silent Circle · Touch in the Night</strong><i data-icon="right"></i></a>
+    <section class="console" id="note" aria-labelledby="scoreTitle">
+      <div class="scoreTop">
+        <div><div class="label accent">T3 · FAT LEAD</div><h2 id="scoreTitle">Note del lead</h2></div>
+        <div class="versions">
+          <a id="arpLink" href="intermedio.html?lead=arpeggio#note">Arpeggio</a>
+          <a id="introLink" href="intermedio.html?lead=intro#note">Semplice</a>
+          <a id="themeLink" href="intermedio.html#note">Completo</a>
+        </div>
+      </div>
+      <p class="scoreHelp" id="scoreHelp"></p>
+      <div id="startRow" class="listenRow" hidden>
+        <button id="slowStart" class="slow"></button>
+        <div><strong>Passi 5–8 · Fa♯, Fa♯, Re</strong><p>Il Fa♯ dei passi 5–6 si interrompe. Al 7 riparte il Fa♯ e all’8 entra il Re5.</p></div>
+        <a id="gateHelp" class="inline" href="#stacco">Come regolo lo stacco?</a>
+      </div>
+      <div id="roll"></div>
+      <div id="endingRow" class="listenRow" hidden>
+        <button id="slowEnding" class="slow"></button>
+        <div><strong id="endingLabel"></strong><p id="endingHint"></p></div>
+        <button id="changeLead" class="inline">Come lo cambio sull’FM-1?</button>
+      </div>
+      <div class="scoreBottom">
+        <div class="notation" id="notation"></div>
+        <div class="scoreActions">
+          <button id="previewLead"></button>
+          <a id="midi" download><i data-icon="down"></i>Scarica MIDI</a>
+        </div>
+      </div>
+      <p class="sources">Confronta le fonti · <a id="sheetLink" href="https://www.pianosolo.it/wp-content/uploads/2019/09/Gigi-D-Agostino-L-Amour-Toujours-pdf.pdf#page=3" target="_blank" rel="noopener">Spartito di Marien Bosch</a> · <a href="https://midifind.com/files/d/d_other/dagostino_gigi_l_amour_toujours/901-1-0-25649" target="_blank" rel="noopener">MIDI di riferimento</a></p>
+    </section>
+    <p id="audioError" role="alert" hidden>Audio non disponibile. Riprova con il pulsante Suona.</p>
+    <footer>
+      <span>FM-1 · <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md#12-mix-levels-mute-solo-fills-tap-tempo" target="_blank" rel="noopener">SLOOP 2.8.5 <i data-icon="external"></i></a></span>
+      <button id="credits">Come è fatto il giro <i data-icon="external"></i></button>
+    </footer>
+  </main>
+  <dialog id="details">
+    <div class="detailBox">
+      <button class="icon" id="close" aria-label="Chiudi" autofocus><i data-icon="close"></i></button>
+      <section id="readout" hidden>
+        <h2>Display FM-1</h2>
+        <div class="glass"><canvas width="240" height="240" id="bigScreen" role="img" aria-label="Display ingrandito"></canvas></div>
+        <p id="readoutCaption"></p>
+      </section>
+      <section id="rescue" hidden>
+        <h2>Se sbagli</h2>
+        <h3>Una traccia non si sente</h3>
+        <p>Tieni GLO. I tasti 1–4 attivano o spengono le tracce. I tasti 5–8 le mettono in solo. Disattiva i solo bianchi e verifica che la traccia abbia il suo colore nella prima riga del mixer.</p>
+        <h3>Hai inserito una nota di troppo</h3>
+        <p>Tieni EDIT e tocca OCT− per annullare l’ultimo gesto. Per correggere solo un passo, verifica la pagina 1/2 o 2/2 e ripremi il passo con SEQ. Per la batteria scegli prima il suono.</p>
+        <h3>Vuoi svuotare una traccia</h3>
+        <p>Sceglila con ALGORITHM. Tieni REC per circa due secondi, fino a CLEARED. Lascia prima per annullare.</p>
+        <button id="openReset">Passa a un nuovo loop <i data-icon="right"></i></button>
+        <a class="openFaq" href="faq.html"><i data-icon="help"></i>Apri le FAQ guidate<i data-icon="right"></i></a>
+      </section>
+      <section id="freshLoop" hidden>
+        <h2>Da un loop al successivo</h2>
+        <p>Se hai visto <b>SAVED A</b>, il primo giro è nella sezione A. Puoi svuotare le quattro tracce insieme.</p>
+        <p>Il salvataggio automatico riguarda il giro di lavoro. Se hai usato solo quello, ferma la musica e tieni SAVE. Tocca 5 se A è libera, oppure 6, 7 o 8 per B, C o D. Se leggi AGAIN lascia SAVE e scegli una sezione libera.</p>
+        <a class="resetDemo" href="base.html#passo-28-aiuto-4-1">Guarda i tasti illuminati <i data-icon="right"></i></a>
+        <h3>1 · Prepara il giro nuovo</h3>
+        <p>Per una variazione puoi modificare il giro e salvarlo in B. Per partire da zero ferma la musica. Se compare SONG MODE tieni SAVE e tocca 13 per passare a LOOP MODE.</p>
+        <p>Da TRACKS tocca <b>ENV</b>, poi <b>SAVE</b>. Con <b>SELECT</b> vai a <b>TOOLS</b> e gira <b>KNOB 4</b> due scatti a destra entro 1,5 s. NEW svuota tutte le tracce di lavoro. Le sezioni salvate restano. Quando leggi NEW LOOP, A-D KEPT tocca HOME. Riparti a 90 BPM.</p>
+        <h3>2 · Salva il secondo giro in B</h3>
+        <p>Quando hai finito, ferma la musica. Se B è libera tieni SAVE, tocca 6 e lascia SAVE. Controlla che appaia SAVED B. Se leggi AGAIN lascia SAVE senza ripremere il tasto.</p>
+        <p>Per richiamare A usa SAVE + 1. Per B usa SAVE + 2. Salva prima le modifiche che vuoi conservare.</p>
+        <h3>Due canzoni complete</h3>
+        <p>L’FM-1 tiene un brano con quattro sezioni. Prima di riutilizzare le sezioni, apri <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" rel="noopener" target="_blank">l’editor SLOOP</a> e scegli Song &amp; sections → Export this song. Conserva un file .sloopsong per brano. Per salvare anche campioni e impostazioni usa Save a backup.</p>
+      </section>
+      <section id="songGuide" hidden>
+        <h2>Dall’arpeggio al tema</h2>
+        <p>Prepara tre sezioni da quattro battute a 139 BPM. Ogni sezione conserva anche le tracce spente. Lascia A per il loop base.</p>
+        <p><b>Usa solo sezioni libere.</b> Se leggi AGAIN lascia SAVE senza ripremere. Salva il lavoro prima di richiamare una sezione o usare NEW.</p>
+        <h3>1 · D per l’intro</h3>
+        <p>Da un giro vuoto programma l’arpeggio. Lascia attiva solo T3. A musica ferma usa <b>SAVE + 8</b> per salvare in D.</p>
+        <a class="resetDemo" href="intermedio.html?lead=arpeggio#passo-1">Crea l’arpeggio <i data-icon="right"></i></a>
+        <h3>2 · B per il tema semplice</h3>
+        <p>Se hai già salvato il tema semplice in B, richiamalo con <b>SAVE + 2</b>. Altrimenti, dopo aver salvato D, usa NEW e prepara B con la sola T3 attiva. Salva con <b>SAVE + 6</b>.</p>
+        <a class="resetDemo" href="intermedio.html?lead=intro#passo-1">Crea il tema semplice <i data-icon="right"></i></a>
+        <h3>3 · C per il tema completo</h3>
+        <p>Parti da B. Modifica i passi 27 e 28, accendi la batteria e lascia attive T3 e T4. Salva con <b>SAVE + 7</b> se C è libera.</p>
+        <a class="resetDemo" href="intermedio.html?lead=modifica#passo-1">Passa da B a C <i data-icon="right"></i></a>
+        <h3>Suona le tre sezioni</h3>
+        <p>In LOOP MODE, richiama D con <b>SAVE + 4</b> e premi PLAY. Durante la quarta battuta usa <b>SAVE + 2</b> per B. Nella quarta battuta di B usa <b>SAVE + 3</b> per C. I cambi avvengono alla battuta successiva.</p>
+        <p>Dopo quattro battute di C usa <b>GLO + 1</b> per il basso. Dopo altre quattro usa <b>GLO + 2</b> per il pad. Se avevi già salvato i giri, controlla il mixer prima di usare GLO.</p>
+      </section>
+      <section id="leadEdit" hidden>
+        <h2>Dal semplice al completo</h2>
+        <p>La differenza è nella quarta battuta. Il Si del passo 27 si accorcia e al passo 28 entra un La.</p>
+        <a id="editDemo" class="resetDemo" href="intermedio.html?lead=modifica#passo-1">Guarda gli 11 gesti <i data-icon="right"></i></a>
+        <h3>1 · Accorcia il Si</h3>
+        <p>Ferma la musica. Scegli <b>T3</b> con ALGORITHM, tocca <b>SEQ</b> e con SELECT vai a <b>NOTES</b>. Con <b>KNOB 1</b> cerca <b>27/32</b>. Gira <b>KNOB 3</b> di uno scatto a sinistra fino a <b>LEN 1</b>.</p>
+        <h3>2 · Inserisci il La</h3>
+        <p>Tocca <b>HOME</b>. Tieni <b>SEQ</b>, tocca il secondo tasto nero <b>N2</b> e lascia SEQ. Controlla <b>PAGE 2/2</b>. A ottava 0, tocca e lascia il tasto bianco <b>10</b> per il La4. Tieni <b>SEQ</b>, tocca solo il bianco <b>12</b> e rilascia. È il passo 28.</p>
+        <h3>3 · Conserva le due versioni</h3>
+        <p>Lascia attive T3 e T4. Se il giro semplice è già in B e C è libera, a musica ferma usa <b>SAVE + 7</b> per salvare il completo in C. Se compare AGAIN lascia SAVE senza ripremere.</p>
+        <p>La demo cambia melodia insieme alla batteria. Sull’FM-1 <b>GLO + 4</b> controlla solo la batteria. Per passare da B a C durante l’esecuzione, tieni <b>SAVE</b> e tocca <b>3</b> nella quarta battuta. C parte alla battuta successiva.</p>
+      </section>
+      <section id="aboutDance" hidden>
+        <h2>Come è fatto il giro</h2>
+        <p>Ogni parte dura quattro battute a 139 BPM. La demo parte con l’arpeggio, poi passa al tema semplice e al completo. Il motivo è una riduzione per FM-1 di un breve passaggio di <em>L’Amour Toujours</em> di Gigi D’Agostino.</p>
+        <p>Il basso suona in levare. Il pad tiene un accordo per battuta. La batteria 909 ripete lo stesso ritmo.</p>
+        <div class="chords"><b>Re</b><b>Fa♯</b><b>Si min</b><b>Sol</b></div>
+        <p>I suoni e le schermate sono stati generati dal simulatore SLOOP. Il browser riproduce quattro tracce sincronizzate. Sul tuo strumento segui «Costruisci il loop» per inserirle.</p>
+        <p>Il tema segue la voce superiore della traccia Spoor 1 del MIDI di riferimento, trasposta in Re. Il giro semplice riprende le battute 33–36 e quello completo le battute 37–40. Nella demo la batteria entra col tema completo. L’arpeggio segue le battute 10–13 dello spartito per piano. Ogni MIDI scaricabile contiene la sola parte T3.</p>
+        <p>Riferimenti musicali · <a href="https://truongca.com/images/sheet/pdf/gigi/gigi-d-agostino-l-amour-toujours-i-ll-fly-with-you-piano-by-marien-bosch-truongca.com.pdf" target="_blank" rel="noopener">Riduzione per piano di Marien Bosch</a> e <a href="https://szschlossmatt.ch/Faecher/Songs/L%27Amour%20Toujours.pdf" target="_blank" rel="noopener">accordi per tastiera</a>.</p>
+      </section>
+    </div>
+  </dialog>
+  <div id="announce" class="sr" role="status"></div>
+</body>
+</html>

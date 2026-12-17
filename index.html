@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <!-- seo -->
+  <title>SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni</title>
+  <meta name="description" content="Impara a usare SLOOP su M-VAVE FM-1. Segui i tasti illuminati, ascolta i loop e prova batteria, basso, synth, effetti e salvataggio passo per passo.">
+  <link rel="canonical" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/">
+  <link rel="alternate" hreflang="it" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/">
+  <link rel="alternate" hreflang="en" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/en.html">
+  <link rel="alternate" hreflang="ru" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/ru.html">
+  <link rel="alternate" hreflang="es" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/es.html">
+  <link rel="alternate" hreflang="x-default" href="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="SLOOP · FM-1">
+  <meta property="og:locale" content="it_IT">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:locale:alternate" content="ru_RU">
+  <meta property="og:locale:alternate" content="es_ES">
+  <meta property="og:title" content="SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni">
+  <meta property="og:description" content="Impara a usare SLOOP su M-VAVE FM-1. Segui i tasti illuminati, ascolta i loop e prova batteria, basso, synth, effetti e salvataggio passo per passo.">
+  <meta property="og:url" content="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/">
+  <meta property="og:image" content="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/assets/og-fm1-it.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pannello M-VAVE FM-1 con i tasti illuminati per il primo loop">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni">
+  <meta name="twitter:description" content="Impara a usare SLOOP su M-VAVE FM-1. Segui i tasti illuminati, ascolta i loop e prova batteria, basso, synth, effetti e salvataggio passo per passo.">
+  <meta name="twitter:image" content="https://aureliacodex5-sketch.github.io/fm1-sloop-guide/assets/og-fm1-it.jpg">
+  <meta name="twitter:image:alt" content="Pannello M-VAVE FM-1 con i tasti illuminati per il primo loop">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"CollectionPage","name":"SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni","description":"Impara a usare SLOOP su M-VAVE FM-1. Segui i tasti illuminati, ascolta i loop e prova batteria, basso, synth, effetti e salvataggio passo per passo.","url":"https://aureliacodex5-sketch.github.io/fm1-sloop-guide/","image":"https://aureliacodex5-sketch.github.io/fm1-sloop-guide/assets/og-fm1-it.jpg","inLanguage":"it","about":{"@type":"Thing","name":"SLOOP · M-VAVE FM-1"},"mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":1,"name":"Il tuo primo loop","url":"https://aureliacodex5-sketch.github.io/fm1-sloop-guide/base.html"},{"@type":"ListItem","position":2,"name":"L’Amour Toujours","url":"https://aureliacodex5-sketch.github.io/fm1-sloop-guide/intermedio.html"},{"@type":"ListItem","position":3,"name":"Touch in the Night","url":"https://aureliacodex5-sketch.github.io/fm1-sloop-guide/night.html"}]}}</script>
+  <!-- /seo -->
+  <script>
+    // The former home page was the beginner lesson. Keep previously shared links.
+    function openOldLesson(){
+      if(/^#passo-\d+(?:-aiuto-\d+-\d+)?$/.test(location.hash)||new URLSearchParams(location.search).has('schermate'))
+        location.replace('base.html'+location.search+location.hash);
+    }
+    openOldLesson();
+    window.addEventListener('hashchange',openOldLesson);
+  </script>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="menu.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="faq-topics.js"></script>
+  <script defer src="menu.js"></script>
+</head>
+<body class="home">
+  <header>
+    <div class="wrap menuHead">
+      <a class="brand" href="index.html" aria-label="SLOOP per FM-1 · Menu iniziale"><img src="assets/sloop.svg" alt="">SLOOP<span>FM-1</span></a>
+      <nav aria-label="Menu principale">
+        <a href="#lezioni" aria-current="location"><i data-icon="keys"></i>Lezioni</a>
+        <a href="#mini-guide"><i data-icon="blocks"></i>Mini guide</a>
+        <a href="base.html?schermate=home"><i data-icon="lcd"></i>Schermate</a>
+        <a href="faq.html"><i data-icon="help"></i>FAQ<span>guidate</span></a>
+      </nav>
+      <div role="search" class="searchBar">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+        <input id="search" type="search" placeholder="Cerca nel menu" aria-label="Cerca lezioni, mini guide e FAQ" autocomplete="off" spellcheck="false">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clear" hidden aria-label="Cancella ricerca"><i data-icon="close"></i></button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="lezioni" aria-labelledby="courseTitle">
+      <div class="row">
+        <h1 id="courseTitle">Lezioni di SLOOP per FM-1</h1>
+        <a id="resume" hidden><i data-icon="play"></i><strong>Riprendi</strong><span></span><i data-icon="right"></i></a>
+      </div>
+      <div class="courses">
+        <a href="base.html" class="course start" data-keywords="principiante iniziare prima traccia pattern kick charleston cassa rullante sequencer drum machine synth 16 passi">
+          <div class="art"><img src="assets/menu-fm1.webp" width="1128" height="702" alt="Pannello M-VAVE FM-1 con i tasti illuminati per il primo loop"></div>
+          <div class="courseInfo">
+            <div class="level"><i></i>Base<span>120 BPM</span></div>
+            <h2>Il tuo primo loop</h2>
+            <p>Batteria, basso e lead</p>
+            <b class="go"><i data-icon="right"></i></b>
+          </div>
+        </a>
+        <a href="intermedio.html" class="course dance" data-keywords="gigi dagostino gigi d agostino l'amour toujours dance eurodance italo intro arpeggio tema pad accordi">
+          <div class="art"><img src="assets/menu-disco.svg" width="512" height="512" alt=""></div>
+          <div class="courseInfo">
+            <div class="level"><i></i>Intermedio<span>139 BPM</span></div>
+            <h2>L’Amour Toujours</h2>
+            <p>Gigi D’Agostino</p>
+            <b class="go"><i data-icon="right"></i></b>
+          </div>
+        </a>
+        <a href="night.html" class="course night" data-keywords="crash version disco anni 80 italo puba basso ottave pizzicato lead 1 2 arrangiamento midi mp3">
+          <div class="art"><img src="assets/menu-cassetta.svg" width="560" height="364" alt=""></div>
+          <div class="courseInfo">
+            <div class="level"><i></i>Avanzato<span>120 BPM</span></div>
+            <h2>Touch in the Night</h2>
+            <p>Silent Circle</p>
+            <b class="go"><i data-icon="right"></i></b>
+          </div>
+        </a>
+      </div>
+    </section>
+    <a id="faqEntry" href="faq.html">
+      <i data-icon="help"></i><strong>FAQ guidate</strong><span>Qualcosa non funziona? Segui i controlli passo per passo.</span><i data-icon="right"></i>
+    </a>
+    <section id="faqResults" hidden aria-labelledby="faqTitle">
+      <div class="row"><h2 id="faqTitle">FAQ guidate</h2></div>
+      <div class="problems"></div>
+    </section>
+    <section id="mini-guide" aria-labelledby="miniTitle">
+      <div class="row">
+        <h2 id="miniTitle">Mini guide</h2>
+        <div class="filters" role="group" aria-label="Filtra le mini guide">
+          <button data-filter="all" aria-pressed="true">Tutte</button>
+          <button data-filter="play" aria-pressed="false">Suonare</button>
+          <button data-filter="fx" aria-pressed="false">Synth e FX</button>
+          <button data-filter="save" aria-pressed="false">Salvare e caricare</button>
+          <button data-filter="fix" aria-pressed="false">Correggere</button>
+        </div>
+      </div>
+      <div class="guides">
+        <a href="live.html#tracce" data-group="play" data-keywords="glo mute solo mixer live suona accendere spegnere volume"><i data-icon="sliders"></i><div><h3>Accendi e spegni le tracce</h3><p>Mute e Solo con GLO</p></div></a>
+        <a href="night-intro.html#prova" data-group="play" data-keywords="suonare registrazione live tastiera rec quantizza registrare silent circle touch in the night"><i data-icon="record"></i><div><h3>Registra il Lead 2</h3><p>Suona e riascolta la tua prova</p></div></a>
+        <a href="live.html#salva" data-group="save" data-keywords="save salvataggio loop salvare sezione again memoria"><i data-icon="save"></i><div><h3>Salva un giro</h3><p>Scegli una sezione da A a D</p></div></a>
+        <a href="live.html#sezioni" data-group="play" data-keywords="cambio intro scaletta cambiare save live touch in the night"><i data-icon="layers"></i><div><h3>Cambia sezione a tempo</h3><p>Suona l’intro di Touch in the Night</p></div></a>
+        <a href="avanzato.html" data-group="fx" data-keywords="touch in the night avanzato synth phaser chorus delay riverbero pluck echo eco t2"><i data-icon="wave"></i><div><h3>Effetti del Lead 2</h3><p>FM PLUCK con confronto A/B</p></div></a>
+        <a href="live.html#carica" data-group="save" data-keywords="caricamento load caricare save giro richiamo empty"><i data-icon="open"></i><div><h3>Richiama una sezione</h3><p>Carica un giro sul tuo FM-1</p></div></a>
+        <a href="night-intro.html#passo-59" data-group="fx" data-keywords="touch in the night silent circle 55% durata nota seq pattern knob 4 t3"><i data-icon="gate"></i><div><h3>GATE al 55% sul Lead 1</h3><p>Regola la durata del FAT LEAD</p></div></a>
+        <a href="lead.html" data-group="fx" data-keywords="gigi d agostino l amour toujours synth effetti detune chorus delay riverbero filtro cut release"><i data-icon="turn"></i><div><h3>Modifica il FAT LEAD</h3><p>Synth e FX di L’Amour Toujours</p></div></a>
+        <a href="live.html#salva-file" data-group="save" data-keywords="salva backup esportazione file salvare canzone computer editor song usb"><i data-icon="upload"></i><div><h3>Esporta il brano via USB</h3><p>Crea una copia .sloopsong</p></div></a>
+        <a href="base.html#passo-1-aiuto-1-1" data-group="fix" data-keywords="sbaglio errore annullare undo redo recupera edit"><i data-icon="undo"></i><div><h3>Annulla una modifica</h3><p>Usa EDIT con OCT− o OCT+</p></div></a>
+        <a href="base.html#passo-1-aiuto-2-1" data-group="fix" data-keywords="sbaglio errore togli cancella correggi sbagliata eliminare passo"><i data-icon="erase"></i><div><h3>Togli una nota o un colpo</h3><p>Correggi un passo con SEQ</p></div></a>
+        <a href="live.html#carica-file" data-group="save" data-keywords="caricamento caricare backup importare canzone file computer song editor midi"><i data-icon="download"></i><div><h3>Carica un brano via USB</h3><p>Importa un file .sloopsong</p></div></a>
+        <a href="base.html#passo-1-aiuto-3-1" data-group="fix" data-keywords="cancella cancellare elimina cancellazione reset rec"><i data-icon="trash"></i><div><h3>Svuota una traccia</h3><p>Conserva le altre parti del giro</p></div></a>
+        <a href="base.html#passo-28-aiuto-4-1" data-group="fix" data-keywords="cancella cancellare nuova canzone nuova traccia nuovo brano new reset azzerare giro tools"><i data-icon="reset"></i><div><h3>Azzera il loop</h3><p>Riparti con le sezioni salvate</p></div></a>
+        <a href="intermedio.html#stacco" data-group="fx" data-keywords="fa diesis fa# sequencer gate 30 note lunghe legate gigi agostino lead"><i data-icon="gate"></i><div><h3>Stacca i Fa♯ ripetuti</h3><p>Articola il lead di L’Amour Toujours</p></div></a>
+        <a href="night-intro.html#passo-13" data-group="play" data-keywords="anni 80 ottava ottave puba basso disco italo touch in the night silent circle"><i data-icon="keys"></i><div><h3>Suona il basso in ottave</h3><p>Il ritmo di Touch in the Night</p></div></a>
+        <a href="intermedio.html#variante" data-group="play" data-keywords="gigi d agostino intro versione variazione semplice completo arpeggio"><i data-icon="wave"></i><div><h3>Dal tema semplice al completo</h3><p>Le varianti di L’Amour Toujours</p></div></a>
+        <a href="base.html?schermate=menu&amp;schermo=menu1" data-group="fix" data-keywords="led illuminazione lights luci display schermate non si accendono luce tasti illuminati"><i data-icon="lights"></i><div><h3>Controlla le luci dei tasti</h3><p>Apri LIGHTS dal menu HOME</p></div></a>
+      </div>
+    </section>
+    <div class="noResults" hidden><i data-icon="lcd"></i><h2>Nessun risultato</h2><p>Prova con “basso”, “GATE” o “salva”.</p><button>Mostra tutto</button></div>
+    <div id="count" class="sr" role="status"></div>
+    <footer>
+      <span>M-VAVE FM-1 <b>·</b> SLOOP 2.8.5</span>
+      <a href="https://github.com/aureliacodex5-sketch/fm1-sloop-guide#crediti" target="_blank" rel="noopener">Guida indipendente · Crediti e codice<i data-icon="external"></i></a>
+      <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md" target="_blank" rel="noopener">Manuale del firmware <i data-icon="external"></i></a>
+    </footer>
+  </main>
+</body>
+</html>

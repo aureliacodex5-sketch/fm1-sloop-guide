@@ -1,0 +1,82 @@
+.identity,.languagePicker{display:flex;align-items:center;flex:none}
+.identity{gap:12px}
+.languagePicker{position:relative;cursor:pointer;background:#fff;border:1px solid #dcdad4;color:#4e4e49;gap:6px;border-radius:11px;height:39px;padding:0 11px;font-size:13px;font-weight:700;letter-spacing:-.02em}
+.languagePicker svg{width:17px;height:17px}
+.languagePicker:after{content:'';width:5px;height:5px;transform:rotate(45deg);border:solid currentColor;border-width:0 1.6px 1.6px 0;margin:-3px 1px 0 2px}
+.languagePicker:hover,.languagePicker:focus-within{color:var(--rust);background:#fffaf5;border-color:#ef965e}
+.languagePicker:focus-within{outline:2px solid #277bc6;outline-offset:2px}
+.languagePicker select{position:absolute;inset:0;cursor:pointer;opacity:0;width:100%;height:100%;font-size:16px}
+.menuHead .languagePicker{margin-left:-8px}
+.menuHead nav{flex:1;gap:clamp(12px,2vw,32px)}
+.menuHead .searchBar{flex-shrink:1;min-width:0}
+.menuHead nav a{white-space:nowrap}
+:lang(ru) body{font-family:Arial,sans-serif}
+html:not([lang=it]) .head nav{gap:clamp(9px,1.45vw,22px)}
+@media(max-width:1210px){
+  .identity{gap:7px}
+  .languagePicker{padding:0 8px;gap:4px;height:35px;font-size:12px}
+  .menuHead .languagePicker{margin-left:-6px}
+  .menuHead .brand span,.head .returnMenu b{display:none}
+}
+@media(min-width:781px) and (max-width:1060px){
+  .menuHead nav a span,.menuHead nav svg{display:none}
+  .menuHead .searchBar{width:172px}
+  .menuHead{gap:12px}
+}
+@media(max-width:935px){
+  .identity .returnMenu b{display:inline}
+  .head{padding-top:10px}
+}
+@media(max-width:780px){
+  .menuHead nav{flex-basis:100%}
+  .menuHead .searchBar{flex:1;max-width:310px;margin-left:auto}
+  .menuHead .languagePicker{margin:0}
+  .menuHead nav a{gap:5px}
+  .menuHead nav a span{display:none}
+}
+@media(max-width:660px){
+  .identity .returnMenu b{display:none}
+  .identity .returnMenu span{margin-left:0;font-size:13px}
+  .identity .returnMenu svg{display:none}
+  .identity .returnMenu img{width:25px;margin-right:6px}
+  .identity{gap:8px}
+  .languagePicker{height:34px}
+  .menuHead .searchBar{max-width:240px;padding:0 8px;gap:6px}
+  .menuHead .brand img{width:25px;margin-right:6px}
+  .menuHead .brand{font-size:21px}
+  html:not([lang=it]) .menuHead nav svg{display:none}
+}
+@media(max-width:510px){
+  .languagePicker{padding:0 6px;gap:4px}
+  .languagePicker:after{display:none}
+  .identity .languagePicker svg{display:none}
+  .menuHead{column-gap:8px}
+  .head .identity .returnMenu span{font-size:13px}
+  .menuHead nav{gap:6px}
+  .menuHead nav a{font-size:12px}
+  .faqHead{gap:9px}
+}
+@media(max-width:385px){
+  .menuHead .brand{font-size:18px}
+  .menuHead .brand img{width:22px}
+  .menuHead nav a{font-size:11.5px}
+  .menuHead .searchBar svg{display:none}
+  .menuHead .searchBar input::placeholder{font-size:12px}
+  .head .identity img{display:none}
+  .head .identity{gap:5px}
+  .head .utilities{gap:4px}
+  .head #helpBtn{padding-inline:7px}
+}
+.head{gap:10px}
+@media(min-width:936px){
+  .head nav{gap:clamp(10px,1.42vw,24px)}
+}
+@media(min-width:1071px) and (max-width:1460px){
+  .head .returnMenu b{display:none}
+}
+@media(max-width:935px){.head{gap:0}}
+@media(max-width:510px){
+  .home #courseTitle{font-size:clamp(19px,5.6vw,25px)}
+  .head .identity .returnMenu span{font-size:12px}
+  .head #helpBtn{font-size:12px;padding:8px 9px}
+}

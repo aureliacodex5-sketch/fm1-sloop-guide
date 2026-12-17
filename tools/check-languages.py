@@ -1,0 +1,116 @@
+"""Check the published four-language guide with Chrome and Playwright."""
+from pathlib import Path
+from urllib.parse import urljoin, urlsplit, parse_qs
+from playwright.sync_api import sync_playwright
+import hashlib, json, shutil, sys
+
+root=Path(__file__).resolve().parents[1]
+base=sys.argv[1] if len(sys.argv)>1 else (root/'public').as_uri()+'/'
+languages={'it':('Il tuo primo loop','non sento'),'en':('Your first loop','hear'),
+           'ru':('Ваш первый луп','слышно'),'es':('Tu primer bucle','oigo')}
+def link(rel):
+    return urljoin(base,rel)
+
+with sync_playwright() as pw:
+    browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),
+        args=['--disable-gpu','--disable-dev-shm-usage'])
+    errors=[]
+    def page(js=True):
+        p=browser.new_page(viewport=dict(width=1280,height=820),java_script_enabled=js,
+            reduced_motion='reduce')
+        p.set_default_timeout(12000)
+        p.on('pageerror',lambda e: errors.append(str(e)))
+        p.on('response', lambda r: errors.append(str(r.status)+' '+r.url) if r.status>=400 else None)
+        return p
+    plain=page(False)
+    p=page()
+    def switch(code):
+        with p.expect_navigation(wait_until='load'):
+            p.select_option('#language',code)
+        assert p.locator('html').get_attribute('lang')==code
+        assert p.locator('#language').input_value()==code
+    def layout(lang):
+        assert p.locator('#language').input_value()==lang,p.url
+        assert p.locator('#language option').count()==4
+        p.evaluate('document.fonts.ready')
+        for w in (320,390,800,1024,1366):
+            p.set_viewport_size(dict(width=w,height=810))
+            assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,w,p.url)
+    audio_files=set()
+    for lang,(name,term) in languages.items():
+        menu='index.html' if lang=='it' else lang+'.html'
+        plain.goto(link(menu))
+        assert plain.get_attribute('html','lang')==lang
+        assert plain.inner_text('.course.start h2')==name
+        assert plain.locator('h1').count()==1
+        assert plain.locator('link[hreflang]').count()==5
+        canonical=plain.get_attribute('link[rel=canonical]','href')
+        meta=lambda k: plain.get_attribute('meta[property="og:'+k+'"]','content')
+        assert canonical==meta('url')==plain.get_attribute('link[hreflang='+lang+']','href')
+        assert meta('title')==plain.title() and meta('description')==plain.get_attribute('meta[name=description]','content')
+        image='assets/og-fm1-'+lang+'.jpg'
+        assert meta('image')==urljoin(canonical,image)==plain.get_attribute('meta[name="twitter:image"]','content')
+        assert meta('locale').startswith(lang+'_') and meta('image:alt')
+        schema=json.loads(plain.text_content('script[type="application/ld+json"]'))
+        assert schema['inLanguage']==lang and schema['url']==canonical and len(schema['mainEntity']['itemListElement'])==3
+        p.goto(link(menu))
+        assert p.evaluate("""src=>new Promise(resolve=>{
+            const img=new Image();img.onload=()=>resolve([img.naturalWidth,img.naturalHeight]);
+            img.onerror=()=>resolve(null);img.src=src;})""",link(image))==[1200,630]
+        layout(lang)
+        p.fill('#search',term)
+        assert p.is_visible('#faqResults a[href$="#audio"]'),(lang,term)
+        p.click('#clear')
+        p.click('.course.start')
+        p.wait_for_selector('#next')
+        layout(lang)
+        p.click('#next')
+        assert p.url.endswith('#passo-2')
+        p.click('.returnMenu')
+        p.wait_for_selector('#courseTitle')
+        assert urlsplit(p.url).path.endswith('/'+menu)
+        for route in ['faq.html#traccia/t3/unmute3','night-intro.html#passo-59','night.html',
+                      'intermedio.html?lead=intro#passo-7','lead.html','live.html#tracce','avanzato.html']:
+            path,_,frag=route.partition('#')
+            p.goto(link(path+('&' if '?' in path else '?')+'lang='+lang+('#'+frag if frag else '')))
+            layout(lang)
+            if path=='faq.html':
+                assert p.get_attribute('#wizard','data-step')=='unmute3'
+                assert p.locator('#answers a').count()>0
+            elif path.startswith('intermedio'):
+                p.click('#next')
+                assert p.url.endswith('#passo-8')
+            elif path=='avanzato.html':
+                p.click('#export')
+                with p.expect_download() as downloading:
+                    p.click('#download')
+                file=downloading.value
+                assert file.suggested_filename=='touch-in-the-night-fx.sloopsong'
+                data=Path(file.path()).read_bytes()
+                assert len(data)>25000
+                song=json.loads(data)
+                song.pop('date')  # makeSong records the download time.
+                audio_files.add(hashlib.sha256(json.dumps(song,sort_keys=True).encode()).digest())
+        print(lang,'static HTML, metadata, image, search, lessons, FAQ, export and layout passed',flush=True)
+    assert len(audio_files)==1,'Localisation changed the FM-1 file'
+    p.goto(link('intermedio.html?lead=intro&lang=it#passo-7'))
+    for lang in ('en','ru','es'):
+        switch(lang)
+        assert parse_qs(urlsplit(p.url).query)['lead']==['intro'] and p.url.endswith('#passo-7')
+    p.click('#helpBtn')
+    p.click('.openFaq')
+    p.wait_for_selector('.problems a')
+    p.click('.problems a[href="#audio"]')
+    switch('en')
+    assert p.get_attribute('#wizard','data-step')=='audio'
+    p.click('#lessonLink')
+    p.wait_for_selector('#next')
+    assert p.url.endswith('#passo-7') and p.locator('#language').input_value()=='en'
+    p.click('.returnMenu')
+    p.wait_for_selector('#courseTitle')
+    for lang in ('ru','es','it','en'):
+        switch(lang)
+        assert p.inner_text('.course.start h2')==languages[lang][0]
+    assert not errors,errors[:8]
+    print('Saved choice, switching mid-lesson, FAQ return and identical song data passed')
+    browser.close()

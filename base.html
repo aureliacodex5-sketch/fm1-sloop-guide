@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Il tuo primo loop · SLOOP per FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="lcd.js"></script>
+  <script defer src="display.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="guide.js"></script>
+  <script defer src="screens.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav id="sections" aria-label="Capitoli"></nav>
+      <div class="utilities">
+        <a class="levelLink" href="intermedio.html" title="Livello intermedio · L’Amour Toujours">Intermedio<i data-icon="arrowUp"></i></a>
+        <button id="sound" aria-label="Suoni della guida" aria-pressed="true" title="Disattiva i suoni"></button>
+        <div id="help">
+          <button id="helpBtn" aria-expanded="false" aria-controls="helpPanel"><i data-icon="undo"></i>Se sbagli<i data-icon="down"></i></button>
+          <div id="helpPanel" hidden>
+            <div class="label">Cosa vuoi fare?</div>
+            <div id="options"></div>
+            <a class="openFaq" href="faq.html"><i data-icon="help"></i>Apri le FAQ guidate<i data-icon="right"></i></a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="stage">
+      <section id="demo" aria-label="Dimostrazione animata">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" role="img" aria-label="Pannello animato della M-VAVE FM-1 con i tasti inferiori numerati da 1 a 16"></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello" title="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <div class="legend"><span>Tocca</span><span>Tieni premuto</span><span><i data-icon="turn"></i>Gira</span></div>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog" aria-controls="viewer" title="Ingrandisci il display e sfoglia le schermate"><i data-icon="lcd"></i>Schermate</button>
+            <button id="again" aria-label="Rivedi" title="Ripeti l’animazione"><i data-icon="replay"></i>Rivedi</button>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" aria-label="Istruzioni passo per passo">
+        <div class="status">
+          <span class="label" id="progress"></span>
+          <div id="segments"></div>
+        </div>
+        <div aria-live="polite" aria-atomic="true">
+          <h1 id="title"></h1>
+          <p id="hint"></p>
+        </div>
+        <ol id="actions"></ol>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section class="player" aria-label="Schema dei sedici passi">
+      <div class="listen">
+        <h2>Il tuo primo loop</h2>
+        <div class="meta"><span><i data-icon="tempo"></i>120 BPM</span><b>·</b>16 passi</div>
+        <div class="playback">
+          <button id="fullLoop" class="listenBtn" aria-pressed="false"></button>
+          <button id="here" class="listenBtn" aria-pressed="false" hidden></button>
+        </div>
+      </div>
+      <div id="grid"></div>
+    </section>
+    <p id="audioError" role="alert" hidden>Audio non disponibile. Riprova con il pulsante Loop completo.</p>
+    <a class="nightLink" href="intermedio.html"><span><i data-icon="keys"></i>Prossima lezione</span><strong>Gigi D’Agostino · L’Amour Toujours</strong><i data-icon="right"></i></a>
+    <footer>
+      <span>Guida per M-VAVE FM-1 <b>·</b> <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05/GUIDE.md" target="_blank" rel="noopener">SLOOP 2.8.5 <i data-icon="external"></i></a></span>
+      <div>
+        <span>Tocca una casella colorata per rivedere il gesto</span>
+      </div>
+    </footer>
+  </main>
+  <dialog id="viewer" aria-labelledby="viewerTitle">
+    <div class="viewerBody">
+      <div class="viewerHead">
+        <h2 id="viewerTitle"><i data-icon="lcd"></i>Schermate FM-1</h2>
+        <button id="closeViewer" class="icon" aria-label="Chiudi e torna alla guida" autofocus><i data-icon="close"></i></button>
+      </div>
+      <div class="viewerGrid">
+        <div class="glass">
+          <canvas id="bigScreen" width="240" height="240" role="img"></canvas>
+          <div id="screenError" role="alert" hidden>Display non disponibile. Ricarica la pagina.</div>
+        </div>
+        <div class="screenInfo">
+          <div class="pickers">
+            <label><span class="label">Gruppo</span><select id="group"></select><i data-icon="down"></i></label>
+            <label><span class="label">Schermata</span><select id="screenList"></select><i data-icon="down"></i></label>
+          </div>
+          <div id="screenText" aria-live="polite" aria-atomic="true"></div>
+          <button id="pauseVis" hidden></button>
+        </div>
+      </div>
+      <div class="browse">
+        <button id="screenPrev"><i data-icon="left"></i>Indietro</button>
+        <span class="label" id="screenCount"></span>
+        <button id="screenNext">Avanti<i data-icon="right"></i></button>
+      </div>
+    </div>
+  </dialog>
+  <div class="sr" id="announce" role="status"></div>
+</body>
+</html>

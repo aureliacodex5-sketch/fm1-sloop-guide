@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Suona live, salva e carica · Touch in the Night · FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dance.css">
+  <link rel="stylesheet" href="live.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="night-data.js"></script>
+  <script defer src="song-data.js"></script>
+  <script defer src="song-audio.js"></script>
+  <script defer src="fx-values.js"></script>
+  <script defer src="fx-patch.js"></script>
+  <script defer src="live-data.js"></script>
+  <script defer src="live-lessons.js"></script>
+  <script defer src="live.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav aria-label="Lezioni dal vivo">
+        <button data-go="tracce"><i data-icon="sliders"></i>Tracce</button>
+        <button data-go="sezioni"><i data-icon="layers"></i>Sezioni</button>
+        <button data-go="salva"><i data-icon="save"></i>Salva</button>
+        <button data-go="carica"><i data-icon="down"></i>Carica</button>
+      </nav>
+      <div class="utilities">
+        <a class="levelLink" id="backSong" href="night.html"><i data-icon="left"></i>Brano</a>
+        <button id="helpBtn" aria-haspopup="dialog"><i data-icon="undo"></i>Se sbagli</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context"><span class="label">Live</span><strong>Touch in the Night</strong><small id="edition">120 BPM</small>
+      <a id="fxLink" href="avanzato.html">Effetti Lead 2 <i data-icon="right"></i></a>
+    </div>
+    <div class="stage">
+      <section id="demo" aria-label="Esempio sul pannello">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" role="img" aria-label="FM-1 con i tasti da premere"></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <div class="legend"><span>Tocca</span><span>Tieni premuto</span></div>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="again" aria-label="Rivedi il gesto"><i data-icon="replay"></i>Rivedi</button>
+          </div>
+        </div>
+        <div id="audioRow">
+          <button id="play"><i data-icon="play"></i>Suona</button>
+          <div class="meter">
+            <div class="status"><strong id="now"></strong><small id="bar"></small></div>
+            <div id="clock" aria-hidden="true"></div>
+          </div>
+        </div>
+        <p id="error" role="alert" hidden>Audio non disponibile. Riprova in un browser con Web Audio e WebAssembly.</p>
+      </section>
+      <section class="lesson" aria-label="Istruzioni passo per passo">
+        <div class="status">
+          <span id="category" class="label accent"></span>
+          <span id="count" class="label"></span>
+        </div>
+        <div id="scope" role="group" aria-label="Cosa vuoi conservare o richiamare?" hidden>
+          <button data-scope="loop">Giro su FM-1</button>
+          <button data-scope="file">Brano via USB</button>
+        </div>
+        <div id="slots" role="group" aria-label="Sezione dell’esempio" hidden></div>
+        <div aria-live="polite">
+          <h1 id="title"></h1>
+          <p id="hint"></p>
+          <ol id="actions"></ol>
+          <p id="tip"></p>
+        </div>
+        <div id="quick"></div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section class="console" id="mixer" aria-labelledby="mixTitle">
+      <div class="status">
+        <h2 id="mixTitle">Prova il mixer</h2>
+        <button id="reset"><i data-icon="undo"></i>Riattiva tutte</button>
+      </div>
+      <p class="sub">Tieni <kbd>GLO</kbd> sull’FM-1 e tocca i tasti bianchi indicati. Qui basta toccare i pulsanti.</p>
+      <div id="channels"></div>
+      <div class="status mixFoot">
+        <p id="mixStatus" aria-live="polite"></p>
+        <button id="guided" hidden>Torna al passo <i data-icon="replay"></i></button>
+      </div>
+      <details>
+        <summary>Come partire con il Lead 1 da solo</summary>
+        <p>Con D caricata, tutte le tracce attive e nessun SOLO, tieni <kbd>GLO</kbd> e tocca in ordine <kbd>1</kbd>, <kbd>2</kbd>, <kbd>4</kbd>. Lascia GLO e premi PLAY. Senti la T3 da sola. Puoi provare lo stesso ordine qui sopra prima di premere Suona.</p>
+        <p>Ogni due battute aggiungi una parte. Tieni <kbd>GLO</kbd> e usa prima <kbd>4</kbd> per la batteria, poi <kbd>1</kbd> per il basso e infine <kbd>2</kbd> per il Lead 2. Ogni tasto inverte lo stato della sua traccia.</p>
+      </details>
+      <details id="gateHelp">
+        <summary>Ho già il brano sull’FM-1. Come salvo il GATE al 55%?</summary>
+        <p>Il nuovo file della guida ha già il GATE al 55%. Se vuoi tenere le tue modifiche alla versione precedente, <a class="inline" href="#salva-file">esporta prima il tuo brano</a> e aggiorna le due sezioni che contengono il Lead 1.</p>
+        <ol>
+          <li>Con la musica ferma in LOOP MODE richiama C con <kbd>SAVE</kbd> + <kbd>3</kbd>.</li>
+          <li>Da TRACKS gira <kbd>ALGORITHM</kbd> fino a <b>T3 · FAT LEAD</b>. <a class="inline" href="night-intro.html#passo-59">Tocca SEQ e rilascialo</a>. Con SELECT cerca PATTERN 2/2. Gira <kbd>KNOB 4</kbd> fino a <b>GATE 55%</b>. Torna con HOME.</li>
+          <li>Per aggiornare C tieni <kbd>SAVE</kbd> e tocca <kbd>7</kbd>. Solo se leggi <b>AGAIN: C</b> e vuoi sostituire C, ripremi 7 entro tre secondi. Controlla <b>SAVED C</b>.</li>
+          <li>Ripeti su D. Richiama con <kbd>SAVE</kbd> + <kbd>4</kbd>, regola ancora il GATE sulla T3 e salva con <kbd>SAVE</kbd> + <kbd>8</kbd>. Conferma solo per D e verifica <b>SAVED D</b>.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="console" id="reference" aria-labelledby="refTitle" hidden>
+      <div class="status"><h2 id="refTitle">Le quattro sezioni</h2><span class="label">A–D</span></div>
+      <p class="sub" id="refHelp"></p>
+      <div id="banks"></div>
+      <p id="bankHint"></p>
+      <details id="cueSheet">
+        <summary>Come fare l’intro da 0:00 a 0:52</summary>
+        <p>Usa il file della guida in LOOP MODE a 120 BPM. Ogni battuta dura 2 secondi. Prepara il cambio durante la battuta precedente. Lascia SAVE fra un richiamo e il successivo.</p>
+        <ol>
+          <li><b>0:00 · A</b> — Da fermo richiama <kbd>SAVE</kbd> + <kbd>1</kbd> e premi PLAY. Conta 6 battute di batteria.</li>
+          <li><b>0:12 · B</b> — Nella sesta battuta di A usa <kbd>SAVE</kbd> + <kbd>2</kbd>. Entra il pizzicato.</li>
+          <li><b>0:20 · Ripeti B</b> — Nella quarta battuta di B richiama di nuovo <kbd>SAVE</kbd> + <kbd>2</kbd>. La B riparte dal primo passo. Questa volta lasciala suonare per 8 battute.</li>
+          <li><b>0:28 · Basso</b> — Alla quinta battuta della seconda B entra da solo il basso in ottave. Lascia i tasti liberi.</li>
+          <li><b>0:36 · C</b> — Nell’ottava battuta di B premi <kbd>SAVE</kbd> + <kbd>3</kbd>. Il Lead 1 suona per 8 battute.</li>
+          <li><b>0:52 · D</b> — Nell’ottava battuta di C premi <kbd>SAVE</kbd> + <kbd>4</kbd>. Ora puoi alternare i due lead con GLO + 2 e GLO + 3.</li>
+        </ol>
+      </details>
+    </section>
+    <section class="console" id="computer" hidden>
+      <h2>Un file per ogni canzone</h2>
+      <p class="sub">L’FM-1 tiene un brano alla volta. Un file <b>.sloopsong</b> conserva il giro di lavoro, le quattro sezioni A–D e il loro ordine. Salvalo con un nome diverso per ogni brano.</p>
+      <div class="usbLinks">
+        <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">Apri l’editor SLOOP <i data-icon="external"></i></a>
+        <a href="assets/touch-in-the-night.sloopsong" download><i data-icon="down"></i>Scarica il brano originale</a>
+        <a class="fxPath" href="avanzato.html">Vai a Salva B per la versione con effetti <i data-icon="right"></i></a>
+      </div>
+      <p class="warning">Prima di importare, esporta il tuo brano. Il caricamento sostituisce giro, sezioni e scaletta. Questa guida non scrive sullo strumento.</p>
+    </section>
+    <footer>
+      <a href="night-intro.html#passo-1">Programma il giro <i data-icon="right"></i></a>
+      <span><a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md#12-mix-levels-mute-solo-fills-tap-tempo" target="_blank" rel="noopener">Manuale SLOOP 2.8.5 <i data-icon="external"></i></a> · <a href="assets/sloop-LICENSE.txt">GPL 3.0</a></span>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="modalHeading">
+    <div class="detailBox">
+      <button id="close" class="icon" aria-label="Chiudi"><i data-icon="close"></i></button>
+      <h2 id="modalHeading"></h2>
+      <section id="readout" hidden>
+        <div class="glass"><canvas width="240" height="240" id="large" role="img" aria-label="Display ingrandito"></canvas></div>
+        <p id="caption"></p>
+      </section>
+      <section id="rescue" hidden>
+        <h3>Una traccia non si sente</h3>
+        <p>Tieni <kbd>GLO</kbd>. Controlla prima i SOLO accesi e spegnili toccando di nuovo i rispettivi tasti 5–8. Poi controlla i MUTE da 1 a 4. Una traccia muta rimane in silenzio anche se le dai SOLO.</p>
+        <p>Con GLO premuto, KNOB 1–4 regolano i volumi di T1–T4. Verifica anche la sezione. Il Lead 2 è in D, il pizzicato in B. In A trovi solo la batteria.</p>
+        <h3>Il mixer è rimasto aperto</h3>
+        <p>Se leggi LOCK, tocca <kbd>HOME</kbd> per uscire. Quando tieni GLO o SAVE, conta solo i tasti bianchi della fila inferiore partendo da sinistra.</p>
+        <h3>Hai letto AGAIN o EMPTY</h3>
+        <p><b>AGAIN</b> indica che il posto è occupato. Lascia SAVE e aspetta più di tre secondi senza ripremere. <b>EMPTY</b> indica una sezione vuota. Richiamane una già salvata.</p>
+        <p>Se hai già sostituito un giro, recuperalo da una sezione intatta o da una copia esportata. EDIT + OCT− serve alle modifiche delle note. Non ripristina una sezione sovrascritta.</p>
+        <a class="openFaq" href="faq.html"><i data-icon="help"></i>Apri le FAQ guidate<i data-icon="right"></i></a>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

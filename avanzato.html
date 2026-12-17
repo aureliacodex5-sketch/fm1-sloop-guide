@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Effetti Lead 2 · Avanzato · Touch in the Night</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dance.css">
+  <link rel="stylesheet" href="lead.css">
+  <link rel="stylesheet" href="advanced.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="advanced-data.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="fx-values.js"></script>
+  <script defer src="fx-patch.js"></script>
+  <script defer src="advanced.js"></script>
+  <script defer src="lead.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav class="fxNav" aria-label="Touch in the Night">
+        <a href="night.html#lead-2"><i data-icon="left"></i>Brano intero</a>
+        <a href="night-intro.html#passo-78"><i data-icon="keys"></i>Suona il Lead 2</a>
+        <button id="synthMode" aria-current="page"><i data-icon="sliders"></i>Effetti Lead 2</button>
+      </nav>
+      <div class="utilities">
+        <button id="helpBtn" aria-haspopup="dialog"><i data-icon="undo"></i>Se sbagli</button>
+        <button class="levelLink" id="export" aria-haspopup="dialog"><i data-icon="save"></i>Salva B</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="context"><span class="label">Avanzato</span><strong>Touch in the Night</strong><span>Lead 2 · 0:52</span><small>120 BPM · 2 battute</small></div>
+    <div class="stage">
+      <section id="demo" aria-label="Dimostrazione animata">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" data-notes role="img" aria-label="Pannello FM-1 con il gesto da ripetere"></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <button id="setup" aria-haspopup="dialog">Prepara T2 · FM PLUCK <i data-icon="external"></i></button>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="again" aria-label="Rivedi i gesti"><i data-icon="replay"></i>Rivedi</button>
+          </div>
+        </div>
+        <div class="audition">
+          <button id="play"><i data-icon="play"></i>Suona</button>
+          <div id="compare" role="group" aria-label="Confronta il timbro">
+            <button id="before" aria-pressed="false"><b>A</b> Originale</button>
+            <button id="after" aria-pressed="true"><b>B</b> Modificato</button>
+          </div>
+          <label class="auto"><input type="checkbox" id="mix"><span></span>Con base</label>
+        </div>
+        <div id="clock" aria-hidden="true"></div>
+        <p id="error" role="alert" hidden>Audio non disponibile. Riprova in un browser con Web Audio e WebAssembly.</p>
+      </section>
+      <section class="lesson" aria-label="Modifica il suono">
+        <div class="status">
+          <span id="category" class="label accent"></span>
+          <span id="count" class="label"></span>
+        </div>
+        <div aria-live="polite">
+          <h1 id="title"></h1>
+          <p id="hint"></p>
+          <ol id="actions"></ol>
+        </div>
+        <div class="control">
+          <div class="status">
+            <label id="parameter" for="slider"></label>
+            <output id="value" for="slider"></output>
+          </div>
+          <input type="range" min="0" max="127" step="1" id="slider">
+          <div class="status">
+            <button id="initial"></button>
+            <button id="target"></button>
+          </div>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <aside class="liveLinks" aria-label="Guida ai comandi dal vivo">
+      <a href="live.html#tracce"><i data-icon="sliders"></i>Suona live <span>· Accendi e spegni le tracce</span></a>
+      <a href="live.html#sezioni"><i data-icon="layers"></i>Sezioni</a>
+      <a href="live.html#salva"><i data-icon="save"></i>Salva</a>
+      <a href="live.html#carica"><i data-icon="down"></i>Carica</a>
+    </aside>
+    <section class="console" aria-labelledby="patchTitle">
+      <div class="patchHead">
+        <h2 id="patchTitle">Effetti del Lead 2 <b>B</b></h2>
+        <div class="tools">
+          <button id="reset"><i data-icon="undo"></i>Ripristina</button>
+          <button id="localOnly">Esempio solo T2</button>
+          <button id="example"><i data-icon="wave"></i>Esempio completo</button>
+        </div>
+      </div>
+      <div id="settings"></div>
+      <p class="mixTip" id="tip" aria-live="polite"></p>
+      <div class="echo">
+        <div>
+          <span class="label">Prima battuta · 120 BPM</span>
+          <h3 id="echoTime"></h3>
+          <p id="echoTip"></p>
+        </div>
+        <div class="echoGrid" aria-hidden="true">
+          <div class="beatScale"><b>1</b><b>2</b><b>3</b><b>4</b></div>
+          <div id="notes"></div>
+          <div id="taps"></div>
+          <div class="echoLegend"><span>Note del Lead 2</span><span>Echi del primo La</span></div>
+        </div>
+      </div>
+      <div class="fxActions">
+        <a id="listen" href="night.html#lead-2"><i data-icon="play"></i>Ascolta B nel brano · 0:52</a>
+        <button id="saveHelp" aria-haspopup="dialog"><i data-icon="save"></i>Salva B per FM-1</button>
+      </div>
+    </section>
+    <footer>
+      <span><a href="night-intro.html#prova">Registra il Lead 2 <i data-icon="external"></i></a></span>
+      <span>SLOOP 2.8.5 · <button id="credits" aria-haspopup="dialog">Suoni e fonti <i data-icon="external"></i></button></span>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialogTitle">
+    <div class="detailBox">
+      <button id="close" class="icon" aria-label="Chiudi"><i data-icon="close"></i></button>
+      <h2 id="dialogTitle"></h2>
+      <section id="start" hidden>
+        <p>Premi <b>Suona</b>. Ascolta il doppio La e la pausa alla fine della risposta. Passa da <b>A</b> a <b>B</b> e poi attiva <b>Con base</b> per aggiungere Lead 1, basso e batteria.</p>
+        <p>In B trovi già l’esempio completo. Per costruirlo da zero premi <b>Ripristina</b>. A ogni passo premi <b>Prova</b> sotto il cursore, ascolta e vai <b>Avanti</b>.</p>
+        <h3>Sull’FM-1</h3>
+        <p>1. Parti dal <a href="night-intro.html#passo-78">giro con entrambi i lead</a>. Se hai caricato il file della guida, fai prima una copia del tuo lavoro. Ferma la musica e da TRACKS tocca <kbd>SAVE</kbd>. Se leggi SONG MODE, usa <kbd>OCT−</kbd> per passare a LOOP MODE. Torna con <kbd>HOME</kbd>.</p>
+        <p>2. Solo se stai usando il file della guida, tieni <kbd>SAVE</kbd>, premi il tasto bianco <kbd>4</kbd> e rilascia entrambi. Così richiami la sezione <b>D</b> al posto del giro corrente. Nella sezione B la stessa traccia suona il pizzicato.</p>
+        <p>3. Da <b>TRACKS</b> gira <kbd>ALGORITHM</kbd> fino a <b>T2 · FM PLUCK</b>. Controlla che REC sia spento e premi <kbd>PLAY</kbd>. Tocca <kbd>FX</kbd> brevemente e rilascialo prima di girare <kbd>SELECT</kbd>.</p>
+        <p>4. Segui i gesti arancioni. Se la pagina è diversa, gira <kbd>SELECT</kbd> fino al numero indicato. Per intervenire soltanto sul Lead 2 fermati al passo 5.</p>
+      </section>
+      <section id="rescue" hidden>
+        <p><b>Nella demo</b> premi <b>Iniziale</b> per annullare una regolazione. <b>Ripristina</b> riporta tutti i valori di B all’originale. Passa ad A per ascoltare l’originale senza perdere B.</p>
+        <p><b>Sull’FM-1</b> torna alla pagina indicata e riporta il parametro al valore di partenza. Per togliere il phaser gira KNOB 1 su INSERT 4/7 fino a <b>OFF</b>. Se l’eco copre il secondo La, abbassa DLY su FX 1/7.</p>
+        <div id="defaults"></div>
+        <p>Da TIME in poi i valori sono condivisi con le altre tracce. <kbd>HOME</kbd> mantiene le modifiche. Puoi correggere gli effetti senza cancellare le note.</p>
+        <a class="openFaq" href="faq.html"><i data-icon="help"></i>Apri le FAQ guidate<i data-icon="right"></i></a>
+      </section>
+      <section id="save" hidden>
+        <p>Salvi una copia del <b>brano della guida</b> con gli effetti di B, anche se ora stai ascoltando A. I primi cinque controlli cambiano la T2 della sezione D. Gli altri cinque agiscono sul giro corrente e su tutte le sezioni.</p>
+        <p class="notice"><b>Prima di caricare il file sull’FM-1, esporta il tuo lavoro.</b> Il caricamento sostituisce il giro corrente, le sezioni A–D e il loro ordine. Il download lascia intatto lo strumento.</p>
+        <button id="download"><i data-icon="down"></i>Scarica B · .sloopsong</button>
+        <p id="downloadError" role="alert" hidden>File non valido. Ricarica la pagina e riprova.</p>
+        <p><a class="usbHelp" href="live.html#carica-file">Come caricare il file e suonare le tracce</a></p>
+        <h3>Carica la copia con l’editor</h3>
+        <p>1. Ferma l’FM-1, collegalo via USB e apri <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">l’editor SLOOP</a>. In <b>Song &amp; sections</b> scegli <b>Export this song</b> e conserva il file.</p>
+        <p>2. Scegli <b>Load a song file</b> e apri <b>touch-in-the-night-fx.sloopsong</b>. Da TRACKS premi <kbd>SAVE</kbd>. Se leggi LOOP MODE, premi <kbd>OCT−</kbd> per passare a SONG MODE. Premi <kbd>PLAY</kbd>.</p>
+        <h3>Hai girato le manopole sull’FM-1?</h3>
+        <p>Ferma la musica. Per aggiornare D con il giro corrente tieni <kbd>SAVE</kbd> e tocca <kbd>8</kbd>. Se appare AGAIN, ripeti il tasto 8 entro 3 secondi solo se vuoi sovrascrivere D. In SONG i parametri globali restano quelli del giro di lavoro.</p>
+        <p>Le lettere A e B del confronto audio sono indipendenti dalle sezioni del brano.</p>
+      </section>
+      <section id="readout" hidden>
+        <div class="glass"><canvas id="large" width="240" height="240" role="img" aria-label="Schermata dei parametri"></canvas></div>
+        <p id="readHint"></p>
+        <p>Controlla la pagina in basso a destra. Se è diversa, gira <kbd>SELECT</kbd> finché coincide.</p>
+      </section>
+      <section id="about" hidden>
+        <p>La risposta acuta di <a href="night.html#lead-2">Touch in the Night</a> entra a 0:52. Le due battute usano FM PLUCK sulla T2. I dieci valori di B sono una proposta per questo arrangiamento. Puoi cambiarli a orecchio.</p>
+        <p>Lo schema rappresenta i tempi degli echi della prima nota. Le altezze delle barre sono indicative. La demo riproduce l’audio nel browser e non invia comandi allo strumento.</p>
+        <p>Schermate del simulatore e motore audio dell’editor <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md">SLOOP 2.8.5</a>. Il display mostra le impostazioni. La barra sotto Suona segue il tempo.</p>
+        <p><a href="https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56">Codice sorgente del motore e strumenti di compilazione</a> · <a href="assets/sloop-LICENSE.txt">GPL 3.0</a> · <a href="assets/Apache-2.0-msfa.txt">msfa</a>.</p>
+        <p>Felucca © 2026 Leo Kuroshita e Hügelton Instruments. <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md">Crediti e licenze</a>. <a href="night.html">Fonti e arrangiamento</a>.</p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

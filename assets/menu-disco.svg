@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <defs>
+    <linearGradient id="vinyl" x1="0" x2="0.88" y1="0.1" y2="1">
+      <stop stop-color="#56525b"/><stop offset=".25" stop-color="#15131a"/><stop offset=".62" stop-color="#09090b"/><stop offset="1" stop-color="#37353b"/>
+    </linearGradient>
+    <linearGradient id="label" x2="1" y2="1"><stop stop-color="#eae1ff"/><stop offset="1" stop-color="#9174ef"/></linearGradient>
+    <path id="shine" d="M0 0L-238 -63A246 246 0 0 1 -162 -185Z" fill="#dbd9fc" opacity=".16"/>
+    <g id="band" fill="none" stroke="#bab5c9" stroke-width=".92" opacity=".49">
+      <circle r="228"/><circle r="224"/><circle r="220"/><circle r="216"/><circle r="212"/><circle r="208"/>
+      <circle r="204"/><circle r="200"/><circle r="196"/><circle r="192"/><circle r="188"/><circle r="184"/>
+      <circle r="180"/><circle r="176"/><circle r="172"/><circle r="168"/><circle r="164"/><circle r="160"/>
+      <circle r="156"/><circle r="152"/><circle r="148"/><circle r="144"/><circle r="140"/><circle r="136"/>
+      <circle r="132"/><circle r="128"/><circle r="124"/><circle r="120"/>
+    </g>
+    <g id="reflection">
+      <use href="#shine" transform="rotate(-14)"/><use href="#shine" opacity=".5" transform="rotate(-31)"/>
+      <use href="#shine" opacity=".55" transform="rotate(-4)"/>
+      <use href="#shine" opacity=".32" transform="rotate(8)"/>
+      <use href="#shine" opacity=".26" transform="rotate(30)"/>
+      <path d="M0 0L-222 -102A245 245 0 0 1 -211 -124Z" fill="#f3edff" opacity=".15"/>
+    </g>
+    <mask id="hole"><path fill="white" d="M0 0H512V512H0Z"/><circle cx="256" cy="256" r="8"/></mask>
+  </defs>
+  <g mask="url(#hole)">
+    <circle cx="256" cy="258" r="251" fill="#080709"/>
+    <g transform="translate(256 254)">
+      <circle r="250" fill="url(#vinyl)" stroke="#26212f" stroke-width="2"/>
+      <circle r="246" fill="none" stroke="#b0a7c7" stroke-width="2" opacity=".45"/>
+      <circle r="240" fill="none" stroke="#020103" stroke-width="5"/>
+      <circle r="236" fill="none" stroke="#8e869f" stroke-width="1"/>
+      <use href="#reflection"/><use href="#reflection" transform="rotate(180)"/>
+      <g transform="rotate(91)" opacity=".42"><use href="#reflection"/><use href="#reflection" transform="rotate(180)"/></g>
+      <use href="#band"/><use href="#band" transform="scale(1.009)" opacity=".42"/>
+      <g fill="none" stroke="#0a090e" stroke-width="4" opacity=".64">
+        <circle r="194"/><circle r="154"/><circle r="126"/>
+      </g>
+      <circle r="110" fill="#131117" stroke="#5a5661"/>
+      <circle r="100" fill="url(#label)" stroke="#08060c" stroke-width="4"/>
+      <circle r="93" fill="none" stroke="#574383" stroke-width="1"/>
+      <g transform="rotate(-12)" fill="#20172f">
+        <path d="M0 -36C-5 -43 -27 -50 -27 -65C-27 -82 -8 -84 0 -71C8 -84 27 -82 27 -65C27 -50 5 -43 0 -36Z"/>
+        <path d="M-78 -9H-49V-6H-78ZM-78 -2H-59V1H-78ZM-78 5H-53V8H-78ZM48 -9H78V-6H48ZM53 -2H78V1H53ZM62 5H78V8H62Z"/>
+        <text y="54" text-anchor="middle" font-family="Arial,sans-serif" letter-spacing="3" font-weight="bold" font-size="15">SLOOP</text>
+        <path d="M-30 65H30" stroke="#302545" stroke-width="2"/>
+      </g>
+      <circle r="31" fill="none" stroke="#756595" stroke-width="1.5"/>
+      <circle r="12" cy="2" fill="#332850"/>
+    </g>
+  </g>
+</svg>

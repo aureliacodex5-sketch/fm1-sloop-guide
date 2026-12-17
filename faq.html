@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>FAQ guidate · Pronto soccorso FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="faq.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="faq-topics.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="audio.js"></script>
+  <script defer src="faq-data.js"></script>
+  <script defer src="live-data.js"></script>
+  <script defer src="faq-steps.js"></script>
+  <script defer src="faq.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap faqHead">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <a id="lessonLink" hidden><i data-icon="left"></i>Torna alla lezione</a>
+      <a class="all" href="#" aria-label="FAQ guidate · Tutti i problemi"><i data-icon="help"></i>FAQ guidate</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="choose" aria-labelledby="faqHeading">
+      <div class="welcome">
+        <div class="label"><i data-icon="help"></i>Pronto soccorso FM-1</div>
+        <h1 id="faqHeading" tabindex="-1">Dove ti sei bloccato?</h1>
+        <p>Scegli il problema. Segui i tasti illuminati e rispondi in base a quello che vedi o senti.</p>
+        <div class="illustration"><img src="assets/menu-fm1.webp" width="1128" height="702" alt=""></div>
+      </div>
+      <div class="problems"></div>
+    </section>
+    <section id="wizard" hidden aria-labelledby="topic">
+      <div class="path">
+        <a href="#"><i data-icon="left"></i>Tutti i problemi</a>
+        <h1 id="topic"></h1>
+        <button id="restart"><i data-icon="replay"></i>Ricomincia</button>
+      </div>
+      <div class="stage">
+        <div id="demo">
+          <div class="desk">
+            <canvas width="2070" height="1288" id="panel" role="img" aria-label="Esempio sul pannello FM-1"></canvas>
+          </div>
+          <div class="tools">
+            <button id="replay"><i data-icon="replay"></i>Rivedi</button>
+            <button id="lcd" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="expand" aria-haspopup="dialog"><i data-icon="expand"></i>Ingrandisci</button>
+          </div>
+          <div id="keyLegend" hidden><span>Tieni premuto</span><span>Tocca o gira</span></div>
+        </div>
+        <article class="lesson">
+          <div class="status">
+            <span class="label" id="counter"></span>
+            <button id="prevCheck"><i data-icon="left"></i>Indietro</button>
+          </div>
+          <div aria-live="polite" aria-atomic="true">
+            <h2 tabindex="-1" id="title"></h2>
+            <p id="action"></p>
+            <p id="clue"></p>
+          </div>
+          <button id="trySound" hidden></button>
+          <p id="audioError" role="alert" hidden>Audio non disponibile. Riapri la pagina e riprova.</p>
+          <a id="related" hidden></a>
+          <p id="question"></p>
+          <div id="answers" role="group" aria-labelledby="question"></div>
+        </article>
+      </div>
+    </section>
+    <footer>
+      <span>La guida mostra esempi e non invia comandi all’FM-1.</span>
+      <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md" target="_blank" rel="noopener">Manuale SLOOP 2.8.5 <i data-icon="external"></i></a>
+    </footer>
+  </main>
+  <dialog id="detail" aria-labelledby="detailTitle">
+    <div class="status"><h2 id="detailTitle"></h2><button class="icon" id="close" aria-label="Chiudi"><i data-icon="close"></i></button></div>
+    <div class="glass"><canvas width="240" height="240" id="large" role="img" aria-label="Esempio di schermata SLOOP"></canvas></div>
+    <canvas id="bigPanel" role="img" width="2070" height="1288" aria-label="Pannello con i tasti evidenziati"></canvas>
+    <p id="caption"></p>
+  </dialog>
+</body>
+</html>

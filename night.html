@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Touch in the Night · Crash Version · SLOOP per FM-1</title>
+  <script>if(/^#(passo-\d+|prova)$/.test(location.hash))location.replace('night-intro.html'+location.hash)</script>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dance.css">
+  <link rel="stylesheet" href="song.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="night-data.js"></script>
+  <script defer src="song-data.js"></script>
+  <script defer src="song-audio.js"></script>
+  <script defer src="fx-values.js"></script>
+  <script defer src="fx-patch.js"></script>
+  <script defer src="song.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav class="lessonNav" aria-label="Touch in the Night">
+        <button id="whole" aria-current="page"><i data-icon="wave"></i>Brano intero</button>
+        <button id="device" aria-current="false"><i data-icon="layers"></i>Su FM-1</button>
+        <button id="intro"><i data-icon="keys"></i>Passo per passo</button>
+        <a class="nextSong" href="avanzato.html"><span>Avanzato</span><strong>Effetti Lead 2</strong><i data-icon="right"></i></a>
+      </nav>
+      <div class="utilities">
+        <a class="levelLink" href="intermedio.html"><i data-icon="left"></i>Intermedio</a>
+        <button id="helpBtn"><i data-icon="save"></i>File</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <aside id="fxNotice" hidden>
+      <strong>Lead 2 · Effetti B</strong>
+      <a href="avanzato.html">Modifica B <i data-icon="sliders"></i></a>
+      <a href="night.html#lead-2">Torna all’originale <i data-icon="undo"></i></a>
+    </aside>
+    <section id="entries" aria-label="Ascolta le quattro entrate">
+      <div class="entryIntro"><strong>Crash Version</strong><small>Ascolta le entrate</small></div>
+      <button data-jump="pizzicato"><small>0:12</small><b>Pizzicato</b><i data-icon="play"></i></button>
+      <button data-jump="basso"><small>0:28</small><b>Basso</b><i data-icon="play"></i></button>
+      <button data-jump="lead-1"><small>0:36</small><b>Lead 1</b><i data-icon="play"></i></button>
+      <button data-jump="lead-2"><small>0:52</small><b>Lead 2</b><i data-icon="play"></i></button>
+    </section>
+    <div class="stage">
+      <section id="demo" aria-label="Tasti della traccia selezionata">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" data-notes role="img" aria-label="Tasti della traccia selezionata sull’FM-1"></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <span id="following"></span>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="again" aria-label="Riparti dalla battuta"><i data-icon="replay"></i>Battuta</button>
+          </div>
+        </div>
+      </section>
+      <section class="lesson" aria-label="Riproduzione">
+        <div class="status">
+          <span class="label accent">SILENT CIRCLE</span>
+          <span id="edition" class="label">4 TRACCE · 165 BATTUTE</span>
+        </div>
+        <h1>Touch in the Night</h1>
+        <div id="sectionNow">
+          <div class="status">
+            <span class="label" id="where"></span>
+            <span id="bar"></span>
+          </div>
+          <h2 id="partTitle"></h2>
+          <p id="guide"></p>
+        </div>
+        <button id="fileGuide" hidden>Carica le sezioni A–D <i data-icon="right"></i></button>
+        <div id="stems" aria-label="Attiva o disattiva le tracce"></div>
+        <div id="studyTools" class="status">
+          <a id="lessonLink" href="night-intro.html#passo-3"><span>Come si suona</span> <i data-icon="right"></i></a>
+          <button id="solo">Ascolta da sola</button>
+        </div>
+        <div class="status" id="settings">
+          <div class="rates"><button data-bpm="90">90 BPM</button><button data-bpm="120">120 BPM</button></div>
+          <label class="auto"><input type="checkbox" id="repeat"><span></span>Ripeti parte</label>
+        </div>
+        <div class="status" id="timebar">
+          <span id="elapsed"></span><input id="seek" type="range" min="0" max="1319" value="0" step="1" aria-label="Posizione nel brano"><span id="duration"></span>
+        </div>
+        <div class="navigate">
+          <button id="previous" title="Parte precedente" aria-label="Parte precedente"><i data-icon="left"></i></button>
+          <button id="play"></button>
+          <button id="stop" title="Torna all’inizio" aria-label="Torna all’inizio"><i data-icon="stop"></i></button>
+          <button id="forward" title="Parte successiva" aria-label="Parte successiva"><i data-icon="right"></i></button>
+        </div>
+      </section>
+    </div>
+    <div id="error" role="alert" hidden>Audio non disponibile nel browser. <a class="inline" href="assets/touch-in-the-night.mp3">Ascolta l’MP3 completo</a>.</div>
+    <aside class="liveLinks" aria-label="Guida ai comandi dal vivo">
+      <a href="live.html#tracce"><i data-icon="sliders"></i>Suona live <span>· Accendi e spegni le tracce</span></a>
+      <a href="live.html#sezioni"><i data-icon="layers"></i>Sezioni</a>
+      <a href="live.html#salva"><i data-icon="save"></i>Salva</a>
+      <a href="live.html#carica"><i data-icon="down"></i>Carica</a>
+    </aside>
+    <section class="console" id="map">
+      <div class="scoreTop">
+        <h2>Scaletta</h2>
+        <p id="mapTip"></p>
+      </div>
+      <div id="parts"></div>
+    </section>
+    <section class="console" id="sheet">
+      <div class="scoreTop">
+        <div class="selectTrack"><h2 id="phraseTitle">Tasti da suonare</h2>
+          <select id="follow" aria-label="Traccia da seguire">
+            <option value="auto">Auto · Segui il giro</option><option value="0">T1 · Basso</option>
+            <option value="1">T2 · Pizzicato / Lead 2</option><option value="2">T3 · Lead 1</option><option value="3">T4 · Batteria</option>
+          </select></div>
+        <div class="barTools">
+          <button id="backBar" aria-label="Battuta precedente"><i data-icon="left"></i></button>
+          <b id="pair"></b>
+          <button id="nextBar" aria-label="Battuta successiva"><i data-icon="right"></i></button>
+          <button id="study" aria-pressed="false"><i data-icon="replay"></i>Ripeti 2 battute</button>
+        </div>
+      </div>
+      <div id="piano"></div>
+      <div class="footline">
+        <p id="legendText">Segui i numeri dei tasti bianchi da sinistra. La linea indica una nota tenuta, il punto una pausa. Tocca una casella per ripartire dall’ottavo corrispondente.</p>
+        <button id="backing">Senza i due lead</button>
+      </div>
+    </section>
+    <section class="console" id="downloads">
+      <div>
+        <h2>Porta con te il brano</h2>
+        <p>MP3 e MIDI contengono la versione estesa. Il file per FM-1 riutilizza le sezioni A–D.</p>
+      </div>
+      <div class="files">
+        <a href="assets/touch-in-the-night.mp3" download target="_blank" rel="noopener"><i data-icon="down"></i>MP3 · 5:30</a>
+        <a href="assets/fm1-touch-completo.mid" download><i data-icon="down"></i>MIDI</a>
+        <button id="getSong"><i data-icon="save"></i>File FM-1</button>
+      </div>
+    </section>
+    <footer>
+      <a class="openFaq" href="faq.html"><i data-icon="help"></i>FAQ guidate</a>
+      <button id="credits">Fonti e arrangiamento <i data-icon="external"></i></button>
+      <a href="night-intro.html#prova">Registra la risposta acuta <i data-icon="right"></i></a>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="modalHeading">
+    <div class="detailBox">
+      <button id="close" class="icon" aria-label="Chiudi"><i data-icon="close"></i></button>
+      <h2 id="modalHeading"></h2>
+      <section id="readout" hidden>
+        <div class="glass"><canvas width="240" height="240" id="bigScreen" role="img" aria-label="Display ingrandito"></canvas></div>
+        <p id="caption"></p>
+      </section>
+      <section id="export" hidden>
+        <p>Il file contiene il giro di lavoro, le quattro sezioni e i 16 passaggi in modalità SONG. Dura 165 battute come la versione estesa. Alcune frasi si ripetono per stare nei quattro slot.</p>
+        <p class="notice"><strong>Il caricamento sullo strumento sostituisce il giro corrente, le sezioni A–D e il loro ordine.</strong> Prima esporta il tuo brano. Scaricare il file qui non modifica lo strumento.</p>
+        <a class="download" href="assets/touch-in-the-night.sloopsong" download target="_blank" rel="noopener"><i data-icon="down"></i>Scarica il file .sloopsong</a>
+        <p><a class="usbHelp" href="live.html#carica-file">Segui il caricamento passo per passo</a></p>
+        <h3>Caricalo con l’editor SLOOP</h3>
+        <p>1. Ferma la musica. Collega l’FM-1 via USB e apri <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">l’editor SLOOP</a>. In <b>Song &amp; sections</b> scegli <b>Export this song</b> e conserva il file del tuo brano.</p>
+        <p>2. Scegli <b>Load a song file</b> e apri <b>touch-in-the-night.sloopsong</b>. Conferma solo dopo il salvataggio del tuo lavoro.</p>
+        <p>3. Torna a <b>TRACKS</b>. Tocca <kbd>SAVE</kbd> per vedere SONG. Se leggi <b>LOOP MODE</b>, tocca <kbd>OCT−</kbd> per passare a <b>SONG MODE</b>. Premi <kbd>PLAY</kbd>.</p>
+        <h3>Come leggere le 16 righe</h3>
+        <p>A è la batteria. B contiene il pizzicato e aggiunge il basso nella seconda metà. La prima riga B dura quattro battute, la successiva otto. C introduce il primo lead, D fa entrare anche il secondo.</p>
+        <p>Da fermo, nella schermata SONG, gira <kbd>KNOB 1</kbd> per spostarti. <kbd>KNOB 2</kbd> sceglie A–D, <kbd>KNOB 3</kbd> imposta le battute e <kbd>KNOB 4</kbd> il numero di righe. Le impostazioni sono già nel file.</p>
+        <p>Prova prima il pulsante <b>Su FM-1</b> nella guida. Il display mostra la scaletta nel simulatore SLOOP 2.8.5. Il file è stato verificato nel simulatore, senza collegare un dispositivo fisico.</p>
+      </section>
+      <section id="about" hidden>
+        <p>Studio strumentale a quattro tracce basato sulla <a href="https://www.youtube.com/watch?v=pcI3vfSaCF0" target="_blank" rel="noopener">Crash Version dei Silent Circle</a>. Ho confrontato i due riff con la <a href="https://midifind.com/files/s/s_other/silent_circle_touch_in_the_night/1778-1-0-72679" target="_blank" rel="noopener">trascrizione MIDI 72679</a>. A 120 BPM gli ingressi cadono a 0:12, 0:28, 0:36 e 0:52.</p>
+        <p>La T2 passa dal pizzicato alla risposta acuta. La T3 suona il riff principale anche sotto la risposta. Le parti di canto e i pad sono esclusi.</p>
+        <p><b>Brano intero</b> sviluppa queste frasi per 165 battute con stacchi, variazioni e una coda didattica. L’MP3 è generato con il motore SLOOP. Il MIDI indica timbri General MIDI approssimativi.</p>
+        <p><b>Su FM-1</b> fa ascoltare i quattro motivi della riduzione A–D nello stesso ordine del file per lo strumento. I suoni possono variare leggermente nei cambi di sezione.</p>
+        <p>Audio dall’editor <a href="https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56" target="_blank" rel="noopener">SLOOP 2.8.5 · sorgente</a>. <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md#14-song-mode-sections-chains-songs">Manuale SONG</a> · <a href="assets/sloop-LICENSE.txt">GPL 3.0</a> · <a href="assets/Apache-2.0-msfa.txt">msfa</a>.</p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>

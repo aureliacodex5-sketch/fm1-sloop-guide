@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Synth e FX · FAT LEAD · SLOOP per FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="dance.css">
+  <link rel="stylesheet" href="lead.css">
+  <link rel="stylesheet" href="language.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-data.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="lead.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <nav class="lessonNav" aria-label="Livello intermedio">
+        <button id="liveMode" aria-current="false"><i data-icon="sliders"></i>Suona live</button>
+        <button id="buildMode" aria-current="false"><i data-icon="layers"></i>Costruisci il loop</button>
+        <button id="synthMode" aria-current="page"><i data-icon="wave"></i>Synth e FX</button>
+        <a class="nextSong" href="night.html"><span>Brano successivo</span><strong>Touch in the Night</strong><i data-icon="right"></i></a>
+      </nav>
+      <div class="utilities">
+        <a class="levelLink" href="base.html"><i data-icon="left"></i>Guida base</a>
+        <button id="helpBtn" aria-haspopup="dialog"><i data-icon="undo"></i>Se sbagli</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="stage">
+      <section id="demo" aria-label="Dimostrazione animata">
+        <div class="desk">
+          <canvas width="2070" height="1288" id="panel" data-notes role="img" aria-label="Pannello FM-1 con il gesto da ripetere"></canvas>
+          <button id="zoom" class="icon" aria-label="Ingrandisci il pannello"><i data-icon="expand"></i></button>
+        </div>
+        <div class="transport">
+          <button id="setup" aria-haspopup="dialog">Prepara T3 · FAT LEAD <i data-icon="external"></i></button>
+          <div class="demoTools">
+            <button id="screens" aria-haspopup="dialog"><i data-icon="lcd"></i>Display</button>
+            <button id="again" aria-label="Rivedi i gesti"><i data-icon="replay"></i>Rivedi</button>
+          </div>
+        </div>
+        <div class="audition">
+          <button id="play"><i data-icon="play"></i>Suona</button>
+          <div id="compare" role="group" aria-label="Confronta il timbro">
+            <button id="before" aria-pressed="false"><b>A</b> Originale</button>
+            <button id="after" aria-pressed="true"><b>B</b> Modificato</button>
+          </div>
+          <label class="auto"><input type="checkbox" id="mix"><span></span>Con base</label>
+        </div>
+        <div id="clock" aria-hidden="true"></div>
+        <p id="error" role="alert" hidden>Audio non disponibile. Riprova in un browser con Web Audio e WebAssembly.</p>
+      </section>
+      <section class="lesson" aria-label="Modifica il suono">
+        <div class="status">
+          <span id="category" class="label accent"></span>
+          <span id="count" class="label"></span>
+        </div>
+        <div aria-live="polite">
+          <h1 id="title"></h1>
+          <p id="hint"></p>
+          <ol id="actions"></ol>
+        </div>
+        <div class="control">
+          <div class="status">
+            <label id="parameter" for="slider"></label>
+            <output id="value" for="slider"></output>
+          </div>
+          <input type="range" min="0" max="127" step="1" id="slider">
+          <div class="status">
+            <button id="initial"></button>
+            <button id="target"></button>
+          </div>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section class="console" aria-labelledby="patchTitle">
+      <div class="patchHead">
+        <h2 id="patchTitle">Il tuo lead <b>B</b></h2>
+        <div class="tools">
+          <button id="reset"><i data-icon="undo"></i>Ripristina</button>
+          <button id="example"><i data-icon="wave"></i>Esempio completo</button>
+        </div>
+      </div>
+      <div id="settings"></div>
+      <p class="mixTip" id="tip" aria-live="polite"></p>
+    </section>
+    <a class="nightLink" href="night.html"><span><i data-icon="keys"></i>Brano completo · 4 tracce</span><strong>Silent Circle · Touch in the Night</strong><i data-icon="right"></i></a>
+    <footer>
+      <span><a href="intermedio.html#stacco">Stacco del lead <i data-icon="external"></i></a> · <button id="saveHelp" aria-haspopup="dialog">Come lo salvo?</button></span>
+      <span>SLOOP 2.8.5 · <button id="credits" aria-haspopup="dialog">Suoni e fonti <i data-icon="external"></i></button></span>
+    </footer>
+  </main>
+  <dialog id="details" aria-labelledby="dialogTitle">
+    <div class="detailBox">
+      <button id="close" class="icon" aria-label="Chiudi"><i data-icon="close"></i></button>
+      <h2 id="dialogTitle"></h2>
+      <section id="start" hidden>
+        <p>La demo è pronta. Premi <b>Suona</b> e alterna <b>A</b> e <b>B</b> sullo stesso giro di quattro battute. Attiva <b>Con base</b> per aggiungere batteria, basso e pad.</p>
+        <h3>Sull’FM-1</h3>
+        <p>1. Salva il loop in una sezione libera prima di fare prove. Se sei in una pagina di modifica, tocca <kbd>HOME</kbd> per tornare a <b>TRACKS</b>.</p>
+        <p>2. Gira <kbd>ALGORITHM</kbd> fino alla traccia <b>3</b>, gialla. Se serve, gira <kbd>PRESETS</kbd> fino a <b>FAT LEAD</b>. Controlla che sul display compaia <b>ANALOG</b>.</p>
+        <p>3. Con <b>REC spento</b>, avvia il giro con <kbd>PLAY</kbd>. Segui i gesti in arancione. Tocca brevemente i tasti e rilasciali prima di girare le manopole.</p>
+        <p>Le pagine restano in memoria. Se il numero in basso a destra è diverso, gira <kbd>SELECT</kbd> fino alla pagina indicata. Se sei già lì, passa alla manopola.</p>
+        <p>Per chorus, delay e riverbero resta su <b>FX 1/7</b>. Qui regoli la quantità di effetto sulla traccia 3. Le pagine DLY e REV/CHO cambiano le impostazioni per tutto il giro.</p>
+        <p><a href="intermedio.html#passo-1">Programma il giro da zero</a></p>
+      </section>
+      <section id="rescue" hidden>
+        <p><b>Nella demo</b> tocca il valore iniziale sotto il cursore per correggere un singolo parametro in B. <b>Ripristina</b> rimette tutti e sei ai valori del preset. Passare ad A lascia intatte le tue modifiche.</p>
+        <p><b>Sull’FM-1</b> gira la stessa manopola in senso inverso. Se sei partito da FAT LEAD, usa questi valori.</p>
+        <div id="defaults"></div>
+        <p><kbd>HOME</kbd> esce dalla pagina e mantiene le modifiche. Puoi correggere il suono senza cancellare le note del giro.</p>
+        <p>Se i Fa♯ si confondono, abbassa prima <b>REL</b>, poi <b>DLY</b> e <b>REV</b>. Verifica anche il <a href="intermedio.html#stacco">GATE al 30%</a>.</p>
+        <a class="openFaq" href="faq.html"><i data-icon="help"></i>Apri le FAQ guidate<i data-icon="right"></i></a>
+      </section>
+      <section id="save" hidden>
+        <p>La demo resta nel browser. Ricopia i valori di <b>B</b> sulla T3 dell’FM-1. Ferma il giro con <kbd>PLAY</kbd>.</p>
+        <p>Per conservare il loop con gli effetti, scegli una <b>sezione libera</b>. Tieni <kbd>SAVE</kbd> e tocca <kbd>5</kbd> per A, <kbd>6</kbd> per B, <kbd>7</kbd> per C o <kbd>8</kbd> per D.</p>
+        <p>Se appare <b>AGAIN</b>, lo spazio è già occupato. Lascia SAVE e scegli un altro spazio. Se hai riempito A–D, fai un <a href="intermedio.html#nuovo">backup</a> prima di sostituire un giro.</p>
+        <p>A e B nella demo confrontano due timbri. Sono indipendenti dalle sezioni della canzone.</p>
+      </section>
+      <section id="readout" hidden>
+        <div class="glass"><canvas id="large" width="240" height="240" role="img" aria-label="Schermata dei parametri"></canvas></div>
+        <p id="readHint"></p>
+        <p>Controlla la pagina in basso a destra. Se è diversa, gira <kbd>SELECT</kbd> finché coincide.</p>
+      </section>
+      <section id="about" hidden>
+        <p>Il tema completo del livello intermedio suona a 139 BPM. Questi sei valori sono un esempio per FAT LEAD. Regolali a orecchio. La demo non invia comandi all’FM-1.</p>
+        <p>Schermate del simulatore e motore audio dell’editor <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md">SLOOP 2.8.5</a>. Il display mostra le impostazioni. La barra sotto Suona segue il tempo.</p>
+        <p><a href="https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56">Codice sorgente del motore e strumenti di compilazione</a> · <a href="assets/sloop-LICENSE.txt">GPL 3.0</a> · <a href="assets/Apache-2.0-msfa.txt">msfa</a>.</p>
+        <p>Felucca © 2026 Leo Kuroshita e Hügelton Instruments. <a href="https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md">Crediti e licenze</a>. <a href="intermedio.html#note">Note e fonti del tema</a>.</p>
+      </section>
+    </div>
+  </dialog>
+</body>
+</html>
