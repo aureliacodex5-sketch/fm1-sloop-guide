@@ -62,10 +62,11 @@ with sync_playwright() as pw:
         assert p.is_visible('#faqResults a[href$="#audio"]'),(lang,term)
         p.click('#clear')
         p.click('.course.start')
-        p.wait_for_selector('#next')
+        # The button is in the initial HTML. Wait for the deferred lesson script.
+        p.wait_for_selector('#actions .active')
         layout(lang)
         p.click('#next')
-        assert p.url.endswith('#passo-2')
+        p.wait_for_url('**#passo-2')
         p.click('.returnMenu')
         p.wait_for_selector('#courseTitle')
         assert urlsplit(p.url).path.endswith('/'+menu)
@@ -79,7 +80,7 @@ with sync_playwright() as pw:
                 assert p.locator('#answers a').count()>0
             elif path.startswith('intermedio'):
                 p.click('#next')
-                assert p.url.endswith('#passo-8')
+                p.wait_for_url('**#passo-8')
             elif path=='avanzato.html':
                 p.click('#export')
                 with p.expect_download() as downloading:
@@ -104,7 +105,7 @@ with sync_playwright() as pw:
     switch('en')
     assert p.get_attribute('#wizard','data-step')=='audio'
     p.click('#lessonLink')
-    p.wait_for_selector('#next')
+    p.wait_for_selector('#language')
     assert p.url.endswith('#passo-7') and p.locator('#language').input_value()=='en'
     p.click('.returnMenu')
     p.wait_for_selector('#courseTitle')
