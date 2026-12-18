@@ -8,7 +8,7 @@ url=sys.argv[1] if len(sys.argv)>1 else (root/'index.html').as_uri()
 widths=[320,360,375,390,430,480,550,640,665,666,750,768,780,781,800,860,920,1024,1071,1101,1150,1180,1200,1366,1920]
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--disable-gpu','--disable-dev-shm-usage'])
-    page=browser.new_page(viewport=dict(width=1366,height=818),reduced_motion='reduce')
+    page=browser.new_page(locale='it-IT',viewport=dict(width=1366,height=818),reduced_motion='reduce')
     page.set_default_timeout(12000)
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))

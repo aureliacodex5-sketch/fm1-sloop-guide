@@ -10,7 +10,7 @@ parsed=urlsplit(site)
 if parsed.scheme not in ('http','https') or not parsed.hostname or parsed.query or parsed.fragment or parsed.username:
     raise ValueError('SITE_URL must be an absolute site directory URL')
 langs={'it':'it_IT','en':'en_US','ru':'ru_RU','es':'es_ES'}
-urls={lang:site+('' if lang=='it' else lang+'.html') for lang in langs}
+urls={lang:site+lang+'.html' for lang in langs}
 labels={
 'it':('SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni',
       'Impara a usare SLOOP su M-VAVE FM-1. Segui i tasti illuminati, ascolta i loop e prova batteria, basso, synth, effetti e salvataggio passo per passo.',
@@ -24,10 +24,10 @@ labels={
 'es':('SLOOP para M-VAVE FM-1 | Guía interactiva y lecciones',
       'Aprende a usar SLOOP en el M-VAVE FM-1. Sigue las teclas iluminadas, escucha los bucles y prueba la batería, el bajo, los efectos y el guardado paso a paso.',
       'Lecciones de SLOOP para FM-1','M-VAVE FM-1 con las teclas iluminadas para tu primer bucle','Guía interactiva')}
-def meta(lang):
+def meta(lang,auto=False):
     title,description,_,alt,guide=labels[lang]
     image=site+'assets/og-fm1-'+lang+'.jpg'
-    canonical=urls[lang]
+    canonical=site if auto else urls[lang]
     tags=['<title>'+escape(title)+'</title>','<meta name="description" content="'+escape(description)+'">',
           '<link rel="canonical" href="'+escape(canonical)+'">']
     for code,url in {**urls,'x-default':site}.items():
@@ -43,13 +43,13 @@ def meta(lang):
     schema={'@context':'https://schema.org','@type':'CollectionPage','name':title,'description':description,'url':canonical,
             'image':image,'inLanguage':lang,'about':{'@type':'Thing','name':'SLOOP · M-VAVE FM-1'},
             'mainEntity':{'@type':'ItemList','itemListElement':[
-                {'@type':'ListItem','position':i+1,'name':name,'url':site+page+('?lang='+lang if lang!='it' else '')}
+                {'@type':'ListItem','position':i+1,'name':name,'url':site+page+('' if auto else '?lang='+lang)}
                 for i,(page,name) in enumerate(zip(['base.html','intermedio.html','night.html'],
                     [{'it':'Il tuo primo loop','en':'Your first loop','es':'Tu primer bucle','ru':'Ваш первый луп'}[lang],
                      'L’Amour Toujours','Touch in the Night']))]}}
     tags.append('<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>')
     return '\n  '.join(tags)
-def render(html,lang):
+def render(html,lang,auto=False):
     phrases={}
     if lang!='it':
         # Each line of the text catalogue is a JSON property.
@@ -65,24 +65,32 @@ def render(html,lang):
         if v and match.string[:match.start()].endswith('data-keywords="'):
             v=s+' '+v
         return raw if v is None else raw.replace(raw.strip(),escape(v))
-    html=re.sub(r'<!-- seo -->.*?<!-- /seo -->',lambda _: '<!-- seo -->\n  '+meta(lang)+'\n  <!-- /seo -->',html,flags=re.S)
+    html=re.sub(r'<!-- seo -->.*?<!-- /seo -->',lambda _: '<!-- seo -->\n  '+meta(lang,auto)+'\n  <!-- /seo -->',html,flags=re.S)
     head,body=html.split('<body',1)
+    edition='' if auto else f' data-edition="{lang}"'
+    head=head.replace('<html lang="it">',f'<html data-static lang="{lang}"{edition}>')
+    if auto:
+        # Keep the source inert until the browser has selected a language.
+        original=body[body.index('<header>'):body.index('</main>')+len('</main>')]
     if lang!='it':
-        head=head.replace('<html lang="it">','<html lang="'+lang+'" data-edition="'+lang+'">')
         body=re.sub(r'(?<=>)[^<>]+(?=<)|(?<=aria-label=")[^"]+|(?<=placeholder=")[^"]+|(?<=alt=")[^"]+|(?<=data-keywords=")[^"]+',local,body)
+    if not auto:
         body=body.replace('href="index.html"',f'href="{lang}.html"')
         # Preserve the selected language when the first link is opened in another tab.
         body=re.sub(r'href="(base|intermedio|night|night-intro|avanzato|lead|live|faq)\.html([?#])?',lambda m:'href="'+m[1]+'.html?lang='+lang+('&amp;' if m[2]=='?' else m[2] or ''),body)
     body=re.sub('(<h1 id="courseTitle">).*?(</h1>)',lambda m:m[1]+labels[lang][2]+m[2],body)
     body=re.sub('(<img src="assets/menu-fm1[^"]+"[^>]*alt=")[^"]*',lambda m:m[1]+labels[lang][3],body)
+    if auto:
+        template=f'<template id="menu-source" data-title="{escape(labels["it"][0])}">{original}</template>'
+        body=body.replace('</main>', '</main>\n  '+template, 1)
     return head+'<body'+body
 if __name__=='__main__':
     folder=root/'public'
     source=(folder/'index.html').read_text()
-    for lang in langs:
-        dest=folder/('index.html' if lang=='it' else lang+'.html')
+    for name in ['index',*langs]:
+        dest=folder/(name+'.html')
         tmp=dest.with_suffix('.html.tmp')
-        tmp.write_text(render(source,lang).replace('<html lang=','<html data-static lang=',1))
+        tmp.write_text(render(source,'en',auto=True) if name=='index' else render(source,name))
         tmp.replace(dest)
 
     # Project sites live under a subdirectory. List only canonical URLs.

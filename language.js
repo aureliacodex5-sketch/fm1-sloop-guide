@@ -11,13 +11,23 @@ const i18n=(()=>{
   try{stored=localStorage.getItem(key)}catch{portable=true}
   const edition=document.documentElement.dataset.edition;
   const choice=edition||addr.searchParams.get('lang');
-  const lang=locales.includes(choice)?choice:locales.includes(stored)?stored:'it';
+  function preferredLanguage(saved){
+    if(locales.includes(saved))return saved;
+    const preferences=navigator.languages?.length?navigator.languages:[navigator.language];
+    for(const tag of preferences){
+      const code=tag?.toLowerCase().split('-')[0];
+      if(locales.includes(code))return code;
+    }
+    return 'en';
+  }
+  const explicit=locales.includes(choice);
+  const lang=explicit?choice:preferredLanguage(stored);
   const index=locales.indexOf(lang);
   document.documentElement.lang=lang;
   function save(value){
     try{localStorage.setItem(key,value)}catch{portable=true}
   }
-  if(choice===lang)save(lang);
+  if(explicit)save(lang);
   function translate(s){
     if(!index||typeof s!=='string')return s;
     const plain=s.trim(),id=plain.replace(/\s+/g,' ');
@@ -30,7 +40,16 @@ const i18n=(()=>{
       if(typeof r[field]==='string')r[field]=translate(r[field]);
     }
   };
-  if(index&&!edition){
+  // The shared home is English without JS. Other languages start from the
+  // original Italian catalogue, just like the unbuilt, offline guide.
+  const source=document.getElementById('menu-source');
+  if(source&&lang!=='en'){
+    document.title=source.dataset.title;
+    document.querySelector('header').replaceWith(source.content.querySelector('header'));
+    document.querySelector('main').replaceWith(source.content.querySelector('main'));
+  }
+  source?.remove();
+  if(index&&!edition&&!(source&&lang==='en')){
     document.title=translate(document.title);
     const walker=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);
     while(walker.nextNode()){
@@ -45,7 +64,8 @@ const i18n=(()=>{
     }
   }
   const menu=document.querySelector('.returnMenu');
-  if(index&&menu&&document.documentElement.hasAttribute('data-localized-menu')){
+  if(menu&&document.documentElement.hasAttribute('data-localized-menu')&&
+      (explicit||locales.includes(stored))){
     menu.href=lang+'.html';
   }
   const header=document.querySelector('header .wrap');
@@ -71,23 +91,23 @@ const i18n=(()=>{
     save(select.value);
     const target=new URL(location.href);
     if(document.documentElement.hasAttribute('data-static')){
-      target.pathname=target.pathname.replace(/[^/]*$/,select.value==='it'?'index.html':select.value+'.html');
+      target.pathname=target.pathname.replace(/[^/]*$/,select.value+'.html');
       target.searchParams.delete('lang');
     }else target.searchParams.set('lang',select.value);
     location.replace(target.href);
   };
   // Standalone file:// pages can have separate storage areas.
-  if(portable&&index)document.addEventListener('click',event=>{
+  if(portable&&(explicit||locales.includes(stored)))document.addEventListener('click',event=>{
     const a=event.target.closest('a[href]');
     if(!a||!/^[-a-z]+\.html(?:[?#]|$)/.test(a.getAttribute('href')))return;
     const to=new URL(a.href);
-    if(to.searchParams.has('lang')||/\/(en|ru|es)\.html$/.test(to.pathname))return;
+    if(to.searchParams.has('lang')||/\/(it|en|ru|es)\.html$/.test(to.pathname))return;
     to.searchParams.set('lang',lang);
     a.href=to.href;
   });
   window.addEventListener('pageshow',e=>{
-    if(e.persisted&&!addr.searchParams.has('lang')&&!portable){
-      try{if((localStorage.getItem(key)||'it')!==lang)location.reload()}catch{}
+    if(e.persisted&&!explicit&&!portable){
+      try{if(preferredLanguage(localStorage.getItem(key))!==lang)location.reload()}catch{}
     }
   });
   return translate;

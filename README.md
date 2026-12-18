@@ -1,6 +1,6 @@
 # SLOOP per FM-1 · Lezioni e mini guide
 
-[Italiano](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/) · [English](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/en.html) · [Русский](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/ru.html) · [Español](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/es.html)
+[Lingua automatica](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/) · [Italiano](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/it.html) · [English](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/en.html) · [Русский](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/ru.html) · [Español](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/es.html)
 
 [![Pannello della M-VAVE FM-1 con i tasti illuminati](assets/og-fm1-it.jpg)](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/)
 
@@ -13,7 +13,7 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 | Intermedio | [L’Amour Toujours](intermedio.html) | Fai entrare le quattro tracce o [programma il giro](intermedio.html#passo-1) |
 | Avanzato | [Touch in the Night](night.html) | Segui il brano, [costruisci l’intro](night-intro.html#passo-1) e [regola il Lead 2](avanzato.html) |
 
-- Dal selettore in alto scegli **Italiano, English, Русский o Español**. Il browser ricorda la lingua. Durante una lezione numerata puoi cambiarla e restare sullo stesso passo. Le etichette dei tasti e del display seguono quelle del firmware.
+- Al primo accesso la guida usa la prima lingua del browser fra **Italiano, English, Русский ed Español**. Se nessuna è disponibile, usa l’inglese. Il selettore in alto permette di cambiare lingua e ricordare la scelta. Durante una lezione numerata puoi cambiarla e restare sullo stesso passo. Le etichette dei tasti e del display seguono quelle del firmware.
 - Apri [Mini guide](index.html#mini-guide) per trovare un comando. Puoi filtrare per attività o cercare un termine come GATE, USB, Mute o LED. Premi **/** per scrivere nella ricerca ed **Esc** per svuotarla.
 - Apri le [FAQ guidate](faq.html) dal menu o da **Se sbagli**. Scegli il problema e rispondi dopo ciascun controllo. Il blu indica il tasto da tenere premuto, l’arancione quello da toccare o la manopola da girare. Con **Display** puoi confrontare il tuo schermo con l’esempio del simulatore. Da una lezione puoi tornare al passo di partenza.
 - Per andare subito a un problema scegli [audio](faq.html#audio), [traccia muta](faq.html#traccia), [sequencer fermo](faq.html#play), [registrazione cancellata](faq.html#recupero), [luci dei tasti](faq.html#luci), [suono diverso](faq.html#suono) o [giro salvato](faq.html#salvataggio). La prova audio del browser riproduce due colpi di cassa solo quando la avvii.
@@ -281,7 +281,7 @@ bash tools/static.sh
 python3 tools/check-site.py
 ```
 
-Per una destinazione diversa imposta `SITE_URL` prima di entrambi i comandi, ad esempio `export SITE_URL=https://example.org/guida/`. Le home in `public/` sono `index.html`, `en.html`, `ru.html` ed `es.html`. I testi, i metadati Open Graph e Twitter, gli URL canonici, le lingue alternative e i dati strutturati sono presenti nell’HTML iniziale. La build genera anche la [sitemap](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/sitemap.xml). Le immagini da 1200 × 630 px si trovano in `assets/og-fm1-*.jpg`.
+Per una destinazione diversa imposta `SITE_URL` prima di entrambi i comandi, ad esempio `export SITE_URL=https://example.org/guida/`. In `public/`, `index.html` sceglie la lingua del visitatore e presenta l’inglese nelle anteprime social e senza JavaScript. Le quattro edizioni con lingua esplicita sono `it.html`, `en.html`, `ru.html` ed `es.html`. I testi, i metadati Open Graph e Twitter, gli URL canonici, le lingue alternative e i dati strutturati sono presenti nell’HTML iniziale. La build genera anche la [sitemap](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/sitemap.xml). Le immagini da 1200 × 630 px si trovano in `assets/og-fm1-*.jpg`.
 
 ### Cloudflare Web Analytics
 
@@ -289,12 +289,13 @@ Per misurare le visite alla guida su GitHub Pages, aggiungi `aureliacodex5-sketc
 
 In GitHub, apri **Settings → Secrets and variables → Actions → Variables**. Imposta `CLOUDFLARE_WEB_ANALYTICS_TOKEN` con il solo valore pubblico di `token` presente in `data-cf-beacon`. Non inserire chiavi API. Avvia il workflow **GitHub Pages** per applicare la modifica. Per disattivare la raccolta, elimina la variabile e avvia di nuovo il workflow.
 
-La build include lo script nelle quattro home e in tutte le lezioni e mini guide. L'opzione `spa: false` evita di contare come nuove pagine i singoli passi di una lezione. Per isolare la guida nel pannello, filtra i percorsi che iniziano con `/fm1-sloop-guide/`. La copia offline e le build senza variabile restano prive dello script.
+La build include lo script nella home automatica, nelle quattro edizioni e in tutte le lezioni e mini guide. L'opzione `spa: false` evita di contare come nuove pagine i singoli passi di una lezione. Per isolare la guida nel pannello, filtra i percorsi che iniziano con `/fm1-sloop-guide/`. La copia offline e le build senza variabile restano prive dello script.
 
 ## Lingue e anteprime social
 
 - Modifica le etichette della home e i metadati in `tools/home.py`. Mantieni coerente la sezione SEO di `index.html` per la copia sorgente.
 - In `translations.js` ogni riga contiene il testo italiano seguito da inglese, russo e spagnolo. Mantieni i nomi dei tasti tra parentesi quadre e gli evidenziatori del testo. Le istruzioni dinamiche usano `i18n()` in `language.js`.
+- Il link generale mantiene la scelta salvata. In sua assenza, la guida segue le preferenze del browser in ordine, riconoscendo anche le varianti regionali come `es-MX`. Il rilevamento automatico non scrive una preferenza permanente. Un link con la lingua esplicita ha la precedenza e aggiorna la preferenza.
 - Per condividere una lezione in una lingua precisa puoi usare ad esempio `intermedio.html?lead=intro&lang=es#passo-7`. Il selettore memorizza la preferenza in `sloop.guide.language` quando il browser lo consente. La guida è statica e funziona anche offline.
 - Dopo la pubblicazione verifica le quattro versioni con `python3 tools/check-languages.py` usando Chrome e Playwright. Il test usa `public/` oppure l’URL della cartella pubblica passato come argomento. Verifica anche le anteprime senza JavaScript, la ricerca, i collegamenti, l’impaginazione e i dati del file SLOOP scaricato.
 

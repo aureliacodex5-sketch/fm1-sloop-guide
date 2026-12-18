@@ -8,7 +8,7 @@ url=sys.argv[1] if len(sys.argv)>1 else (root/'index.html').as_uri()
 faq=urljoin(url,'faq.html')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--disable-gpu','--disable-dev-shm-usage'])
-    page=browser.new_page(viewport=dict(width=1280,height=800),reduced_motion='reduce')
+    page=browser.new_page(locale='it-IT',viewport=dict(width=1280,height=800),reduced_motion='reduce')
     page.set_default_timeout(10000)
     errors=[]
     page.on('pageerror',lambda e: errors.append(str(e)))

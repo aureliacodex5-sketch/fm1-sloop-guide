@@ -15,8 +15,8 @@ with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),
         args=['--disable-gpu','--disable-dev-shm-usage'])
     errors=[]
-    def page(js=True):
-        p=browser.new_page(viewport=dict(width=1280,height=820),java_script_enabled=js,
+    def page(js=True,locale="en-US"):
+        p=browser.new_page(viewport=dict(width=1280,height=820),java_script_enabled=js,locale=locale,
             reduced_motion='reduce')
         p.set_default_timeout(12000)
         p.on('pageerror',lambda e: errors.append(str(e)))
@@ -36,9 +36,46 @@ with sync_playwright() as pw:
         for w in (320,390,800,1024,1366):
             p.set_viewport_size(dict(width=w,height=810))
             assert p.evaluate('document.documentElement.scrollWidth<=innerWidth'),(lang,w,p.url)
+    # The generic URL follows browser preferences, including regional tags.
+    plain.goto(link('index.html'))
+    assert plain.get_attribute('html','lang')=='en'
+    assert plain.inner_text('.course.start h2')==languages['en'][0]
+    assert plain.get_attribute('meta[property="og:locale"]','content')=='en_US'
+    for locale,expected in [('it-CH','it'),('es-MX','es'),('ru-RU','ru'),('en-GB','en'),('fr-FR','en')]:
+        fresh=page(locale=locale)
+        fresh.goto(link('index.html#mini-guide'))
+        assert fresh.get_attribute('html','lang')==expected,locale
+        assert fresh.inner_text('.course.start h2')==languages[expected][0]
+        assert fresh.url.endswith('#mini-guide')
+        assert fresh.evaluate("localStorage.getItem('sloop.guide.language')") is None
+        fresh.click('.course.start')
+        fresh.wait_for_selector('#actions .active')
+        assert fresh.locator('#language').input_value()==expected
+        fresh.close()
+    ordered=page(locale='fr-CA')
+    ordered.add_init_script("Object.defineProperty(navigator,'languages',{value:['fr-CA','es-AR','it']})")
+    ordered.goto(link('index.html'))
+    assert ordered.locator('#language').input_value()=='es'
+    ordered.goto(link('base.html?lang=ru#passo-7'))
+    assert ordered.locator('#language').input_value()=='ru'
+    ordered.goto(link('index.html'))
+    assert ordered.locator('#language').input_value()=='ru'
+    ordered.goto(link('en.html'))
+    assert ordered.locator('#language').input_value()=='en'
+    ordered.close()
+    blocked=page(locale='de-DE')
+    blocked.add_init_script("Object.defineProperty(window,'localStorage',{get(){throw new Error('disabled')}})")
+    blocked.goto(link('index.html'))
+    assert blocked.locator('#language').input_value()=='en'
+    blocked.goto(link('index.html?lang=it'))
+    blocked.click('.course.start')
+    blocked.wait_for_selector('#actions .active')
+    assert blocked.locator('#language').input_value()=='it'
+    blocked.close()
+    print('Browser preferences, English fallback, explicit links and blocked storage passed',flush=True)
     audio_files=set()
     for lang,(name,term) in languages.items():
-        menu='index.html' if lang=='it' else lang+'.html'
+        menu=lang+'.html'
         plain.goto(link(menu))
         assert plain.get_attribute('html','lang')==lang
         assert plain.inner_text('.course.start h2')==name

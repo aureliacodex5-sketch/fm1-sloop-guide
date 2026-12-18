@@ -8,7 +8,7 @@ root = Path(__file__).resolve().parents[1]
 url = sys.argv[1] if len(sys.argv)>1 else (root/'intermedio.html').as_uri()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=['--disable-gpu','--disable-dev-shm-usage'])
-    page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce')
+    page=browser.new_page(locale='it-IT',viewport={'width':1366,'height':768},reduced_motion='reduce')
     errors=[]
     page.on('pageerror',lambda exc:errors.append(str(exc)))
     page.on('response', lambda res: errors.append(str(res.status)+' '+res.url) if res.status>=400 else None)

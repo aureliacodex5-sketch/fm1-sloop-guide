@@ -50,7 +50,7 @@ class Document(HTMLParser):
 
 
 assert site.startswith(('https://', 'http://')), site
-assert len(pages) >= 12, 'Missing pages'
+assert {'index', *urls} <= {p.stem for p in pages}, 'Missing home pages'
 for page in pages:
     doc = Document()
     doc.feed(page.read_text(encoding='utf-8'))
@@ -63,13 +63,15 @@ for page in pages:
         assert json.loads(scripts[0]['data-cf-beacon']) == {'token': token, 'spa': False}, page
     if page.stem not in {'index', *urls}:
         continue
-    lang = 'it' if page.stem == 'index' else page.stem
+    auto = page.stem == 'index'
+    lang = 'en' if auto else page.stem
+    expected_url = site if auto else urls[lang]
     assert ('html', lang) in [(t, a.get('lang')) for t, a in doc.tags]
     meta = {a.get('property', a.get('name')): a.get('content') for t, a in doc.tags if t == 'meta'}
     alternates = {a['hreflang']: a['href'] for t, a in doc.tags if t == 'link' and 'hreflang' in a}
     canonical = [a['href'] for t, a in doc.tags if t == 'link' and a.get('rel') == 'canonical']
     assert alternates == {**urls, 'x-default': site}
-    assert canonical == [urls[lang]] == [meta['og:url']] == [doc.schema['url']]
+    assert canonical == [expected_url] == [meta['og:url']] == [doc.schema['url']]
     assert doc.schema['inLanguage'] == lang and meta['description']
     image = site + f'assets/og-fm1-{lang}.jpg'
     assert image == meta['og:image'] == meta['twitter:image'] == doc.schema['image']
