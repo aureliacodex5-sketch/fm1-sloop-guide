@@ -22,6 +22,15 @@ cp assets/audio/*.js public/assets/audio/
 python3 - <<'PY'
 from pathlib import Path
 from hashlib import sha256
+import json
+import os
+import re
+
+# The Pages workflow supplies the public site ID. Offline builds omit the script.
+token = os.getenv('CLOUDFLARE_WEB_ANALYTICS_TOKEN', '').strip()
+if token and not re.fullmatch(r'[0-9a-fA-F]{32}', token):
+    raise ValueError('Expected the 32 hex digits from data-cf-beacon in Cloudflare Web Analytics')
+
 root = Path('public')
 audio = root/'audio.js'
 version = sha256()
@@ -44,6 +53,11 @@ for page in ('faq.html','base.html','live.html','avanzato.html','night-intro.htm
     for path in [*root.glob('*.css'),*root.glob('*.js')]:
         key = sha256(path.read_bytes()).hexdigest()[:12]
         html = html.replace('"'+path.name+'"','"'+path.name+'?v='+key+'"')
+    if token:
+        # Steps within a lesson update browser history without loading a new page.
+        config = json.dumps({'token': token, 'spa': False})
+        beacon = f"""  <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{config}'></script>"""
+        html = html.replace('</body>', beacon + '\n</body>')
     tmp = root/('.'+page+'.tmp')
     tmp.write_text(html)
     tmp.replace(root/page)

@@ -283,6 +283,14 @@ python3 tools/check-site.py
 
 Per una destinazione diversa imposta `SITE_URL` prima di entrambi i comandi, ad esempio `export SITE_URL=https://example.org/guida/`. Le home in `public/` sono `index.html`, `en.html`, `ru.html` ed `es.html`. I testi, i metadati Open Graph e Twitter, gli URL canonici, le lingue alternative e i dati strutturati sono presenti nell’HTML iniziale. La build genera anche la [sitemap](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/sitemap.xml). Le immagini da 1200 × 630 px si trovano in `assets/og-fm1-*.jpg`.
 
+### Cloudflare Web Analytics
+
+Per misurare le visite alla guida su GitHub Pages, aggiungi `aureliacodex5-sketch.github.io` in [Cloudflare Web Analytics](https://developers.cloudflare.com/web-analytics/get-started/) come sito esterno. Il sito resta su GitHub Pages e il DNS resta invariato.
+
+In GitHub, apri **Settings → Secrets and variables → Actions → Variables**. Imposta `CLOUDFLARE_WEB_ANALYTICS_TOKEN` con il solo valore pubblico di `token` presente in `data-cf-beacon`. Non inserire chiavi API. Avvia il workflow **GitHub Pages** per applicare la modifica. Per disattivare la raccolta, elimina la variabile e avvia di nuovo il workflow.
+
+La build include lo script nelle quattro home e in tutte le lezioni e mini guide. L'opzione `spa: false` evita di contare come nuove pagine i singoli passi di una lezione. Per isolare la guida nel pannello, filtra i percorsi che iniziano con `/fm1-sloop-guide/`. La copia offline e le build senza variabile restano prive dello script.
+
 ## Lingue e anteprime social
 
 - Modifica le etichette della home e i metadati in `tools/home.py`. Mantieni coerente la sezione SEO di `index.html` per la copia sorgente.

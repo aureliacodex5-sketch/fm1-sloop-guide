@@ -27,6 +27,7 @@ jobs:
       - name: Build and verify the four editions
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
+          CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
         run: |
           bash tools/static.sh
           python3 tools/check-site.py

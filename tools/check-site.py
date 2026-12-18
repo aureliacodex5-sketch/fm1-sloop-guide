@@ -1,6 +1,7 @@
 """Check static assets and Pages URLs without a browser or external services."""
 from html.parser import HTMLParser
 import json
+import os
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree as ET
 from home import site, urls, root
@@ -8,6 +9,8 @@ from home import site, urls, root
 folder = root / 'public'
 pages = sorted(folder.glob('*.html'))
 links = set()
+token = os.getenv('CLOUDFLARE_WEB_ANALYTICS_TOKEN', '').strip()
+beacon = 'https://static.cloudflareinsights.com/beacon.min.js'
 
 
 class Document(HTMLParser):
@@ -52,6 +55,12 @@ for page in pages:
     doc = Document()
     doc.feed(page.read_text(encoding='utf-8'))
     doc.close()
+    scripts = [a for t, a in doc.tags if t == 'script' and
+               (a.get('src') == beacon or 'data-cf-beacon' in a)]
+    assert len(scripts) == (1 if token else 0), (page, 'Unexpected analytics script count')
+    if token:
+        assert scripts[0].get('src') == beacon and scripts[0].get('type') == 'module', page
+        assert json.loads(scripts[0]['data-cf-beacon']) == {'token': token, 'spa': False}, page
     if page.stem not in {'index', *urls}:
         continue
     lang = 'it' if page.stem == 'index' else page.stem
