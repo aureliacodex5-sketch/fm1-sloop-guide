@@ -7,6 +7,35 @@
   // Content lives in the links, so the entire catalogue works without a server.
   const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/ё/g,'е').replace(/♯/g,'#').replace(/\s+/g,' ').trim();
   const terms=new Map([...courses,...problems,...guides].map(a=>[a,normalize([a.dataset.keywords,...Array.from(a.querySelectorAll('h2,h3,p,.level'),n=>n.textContent)].join(' '))]));
+  // Share one audio element. The home never loads the synth or audio until a click.
+  const clip=new Audio();
+  let active;
+  function reset(){
+    if(!active)return;
+    clip.pause();
+    button(active,i18n('Ascolta')+' · '+active.dataset.title,'play');
+    active=null;
+  }
+  clip.onended=reset;
+  clip.onerror=()=>{
+    if(active)active.hidden=true;
+    reset();
+  };
+  window.addEventListener('pagehide',reset);
+  for(const el of $$('.preview')){
+    el.hidden=false;
+    el.dataset.title=el.previousElementSibling.querySelector('h2').textContent;
+    button(el,i18n('Ascolta')+' · '+el.dataset.title,'play');
+    el.onclick=()=>{
+      const stop=active===el;
+      reset();
+      if(stop)return;
+      active=el;
+      button(el,'Stop · '+el.dataset.title,'stop');
+      clip.src=el.dataset.audio;
+      clip.play().catch(()=>{if(active===el)reset()});
+    };
+  }
   let category='all';
   function render(){
     const tokens=normalize(input.value).split(' ').filter(Boolean);
@@ -16,6 +45,8 @@
       a.hidden=(!tokens.length&&problems.includes(a))||!inGroup||!tokens.every(t=>text.includes(t));
       if(!a.hidden)total++;
     }
+    for(const box of $$('.teaser'))box.hidden=box.querySelector('.course').hidden;
+    if(active?.parentElement.hidden)reset();
     for(const b of filters)b.setAttribute('aria-pressed',category===b.dataset.filter);
     $('#lezioni').hidden=!courses.some(c=>!c.hidden);
     $('#faqEntry').hidden=!!tokens.length;
@@ -68,7 +99,7 @@
       const data=JSON.parse(localStorage.getItem(resumeKey));
       if(!data)return;
       const {page,step,lead}=data;
-      const course=['base.html','intermedio.html','night-intro.html'].indexOf(page);
+      const course=['base.html','intermedio.html','night-intro.html','children.html','smalltown-boy.html'].indexOf(page);
       if(course<0||!Number.isInteger(step)||step<2||step>500)return;
       const variant=course===1&&['arpeggio','intro','modifica'].includes(lead)?'?lead='+lead:'';
       resume.href=page+variant+'#passo-'+step;

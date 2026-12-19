@@ -19,8 +19,8 @@ function loadPreview({module,globals,tracks}){
 function leadDSP(options,position){
   const {w,samples,frames}=loadPreview(options);
   const {ids,track=2,shared=[]}=options;
-  let cursor=frames,playing=false,previous=-1;
-  function set({values,mix,run}){
+  let cursor=frames,playing=false,previous=-1,silent=false;
+  function set({values,mix,run,mask,bpm}){
     if(!run&&playing){
       w.preview_panic();
       w.preview_render();
@@ -28,7 +28,9 @@ function leadDSP(options,position){
     }
     if(run){
       ids.forEach((id,i)=>shared[i]?w.preview_global(id,values[i]):w.preview_param(track,id,values[i]));
-      w.preview_select(track,mix?0:1<<track);
+      if(bpm)w.preview_global(0,bpm);
+      silent=mask===0;
+      w.preview_select(track,mask??(mix?0:1<<track));
       if(!playing)w.preview_play(1);
     }
     if(run!==playing)cursor=frames;
@@ -38,8 +40,8 @@ function leadDSP(options,position){
     if(!playing){left.fill(0);right.fill(0);return}
     for(let i=0;i<left.length;i++){
       if(cursor===frames){w.preview_render();cursor=0}
-      left[i]=samples[2*cursor];
-      right[i]=samples[2*cursor+1];
+      left[i]=silent?0:samples[2*cursor];
+      right[i]=silent?0:samples[2*cursor+1];
       cursor++;
     }
     const now=w.preview_position(track);
@@ -61,12 +63,13 @@ function registerLead(){
   }
   registerProcessor('sloop-lead',LeadProcessor);
 }
-function leadAudio(position,onError){
+function leadAudio(position,onError,score=lab){
   let context,ready,node,send,desired={run:false};
   async function connect(){
     const bytes=Uint8Array.from(atob(previewBytes),c=>c.charCodeAt(0));
     const module=await WebAssembly.compile(bytes);
-    const options={module,globals:lab.globals,tracks:lab.tracks,track:lab.track??2,ids:lab.controls.map(c=>c.id),shared:lab.controls.map(c=>!!c.global)};
+    const {globals,tracks,track=2,controls=[]}=score;
+    const options={module,globals,tracks,track,ids:controls.map(c=>c.id),shared:controls.map(c=>!!c.global)};
     if(context.audioWorklet){
       const blob=new Blob([loadPreview.toString(),'\n',leadDSP.toString(),'\n(',registerLead.toString(),')();'],{type:'text/javascript'});
       const url=URL.createObjectURL(blob);

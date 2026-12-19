@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Children · Robert Miles · SLOOP FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/children-lcd.webp" as="image" id="atlas">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="language.css">
+  <link rel="stylesheet" href="study.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="children-data.js"></script>
+  <script defer src="study.js"></script>
+</head>
+<body class="children">
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <a class="openFaq" href="faq.html"><i data-icon="undo"></i>Se sbagli</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview">
+      <div>
+        <p class="byline">Robert Miles <span>·</span> <span>Intermedio</span></p>
+        <h1>Children</h1>
+      </div>
+      <div class="controls">
+        <button id="tempo" aria-pressed="false"><i data-icon="tempo"></i>90 BPM</button>
+        <button id="play"><i data-icon="play"></i>Ascolta</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="instrument">
+        <div class="desk">
+          <canvas width="1880" height="1170" id="panel" data-notes role="img" aria-label="FM-1. I tasti bianchi in basso vanno da 1 a 16. N1 – N11 sono i tasti neri."></canvas>
+        </div>
+        <div class="legend">
+          <span><i></i>Tieni premuto</span><span><i></i>Tocca o gira</span>
+          <button id="screen"><i data-icon="expand"></i>Display FM-1</button>
+        </div>
+      </div>
+      <section class="studyCard" aria-label="Passo per passo">
+        <div class="progressHead">
+          <select id="chapter" aria-label="Passo per passo"></select>
+          <span id="counter"></span>
+        </div>
+        <input id="scrub" aria-label="Passo per passo" type="range" min="1" value="1">
+        <div id="copy" aria-live="polite">
+          <p id="topic"></p>
+          <h2 id="stepName"></h2>
+          <p id="instruction"></p>
+          <p id="tip"></p>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="replay" aria-label="Ripeti l’animazione" title="Ripeti l’animazione"><i data-icon="replay"></i></button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section class="mixDesk" aria-label="Tracce">
+      <div class="mixHead">
+        <h2><i data-icon="sliders"></i>Suona live</h2>
+        <div id="scenes" role="group" aria-label="Sezioni"></div>
+        <span id="bar"></span>
+      </div>
+      <div id="parts"></div>
+      <p id="mixHint"></p>
+      <p hidden id="audioError" role="alert">Audio non disponibile</p>
+    </section>
+    <details class="project">
+      <summary><i data-icon="save"></i>Salva e carica il brano</summary>
+      <p id="saveInfo"></p>
+      <p><strong>Il caricamento sostituisce il giro corrente, le sezioni A–D e il loro ordine. Il download lascia intatto lo strumento.</strong></p>
+      <p id="loadInfo"></p>
+      <div><a href="assets/children.sloopsong" download><i data-icon="download"></i>Children.sloopsong</a>
+      <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">SLOOP Editor<i data-icon="external"></i></a>
+      <a href="live.html#salva-file">Brano via USB<i data-icon="right"></i></a></div>
+    </details>
+    <div class="studyLinks">
+      <span><b>SLOOP 2.8.5</b> · <span>Esercizio strumentale</span> · <a href="https://www.hooktheory.com/theorytab/view/robert-miles/children" target="_blank" rel="noopener">Hooktheory</a> · <a href="https://bitmidi.com/robert_miles-children-mid" target="_blank" rel="noopener">BitMidi</a></span>
+      <a href="smalltown-boy.html">Smalltown Boy<i data-icon="right"></i></a>
+    </div>
+  </main>
+  <dialog id="zoomLCD" aria-label="Display FM-1">
+    <button id="closeLCD" aria-label="Chiudi"><i data-icon="close"></i></button>
+    <canvas id="bigScreen" width="240" height="240"></canvas>
+  </dialog>
+</body>
+</html>

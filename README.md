@@ -11,6 +11,8 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 | --- | --- | --- |
 | Base | [Il tuo primo loop](base.html) | Batteria, basso e lead in 28 gesti |
 | Intermedio | [L’Amour Toujours](intermedio.html) | Fai entrare le quattro tracce o [programma il giro](intermedio.html#passo-1) |
+| Intermedio | [Children](children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
+| Intermedio | [Smalltown Boy](smalltown-boy.html) | Riff sincopato, ottave e accordi in 92 gesti |
 | Avanzato | [Touch in the Night](night.html) | Segui il brano, [costruisci l’intro](night-intro.html#passo-1) e [regola il Lead 2](avanzato.html) |
 
 - Al primo accesso la guida usa la prima lingua del browser fra **Italiano, English, Русский ed Español**. Se nessuna è disponibile, usa l’inglese. Il selettore in alto permette di cambiare lingua e ricordare la scelta. Durante una lezione numerata puoi cambiarla e restare sullo stesso passo. Le etichette dei tasti e del display seguono quelle del firmware.
@@ -20,6 +22,33 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 - Apri [Schermate](base.html?schermate=home) per sfogliare i display del simulatore e leggere la sequenza di tasti.
 - Da ogni pagina il pulsante **Menu** in alto a sinistra riporta all’indice. Quando lasci una lezione numerata dal secondo passo in poi, **Riprendi** conserva nel browser il riferimento all’ultimo passo e alla variante del lead. Il segnalibro usa la memoria locale del browser, se disponibile. Per le note e i suoni usa i comandi di salvataggio del dispositivo.
 - I collegamenti precedenti come `index.html#passo-12` e `?schermate=mix` continuano ad aprire la guida base al punto richiesto.
+
+## Robert Miles e Bronski Beat · Due esercizi per quattro tracce
+
+Dal menu premi ▶ sulla scheda per sentire un giro oppure apri il titolo per seguire le istruzioni. Con **Avanti** e **Indietro** segui i tasti fisici. Il selettore sopra la barra porta direttamente a una parte. **Ascolta** riproduce il giro, **90 BPM** lo rallenta senza cambiare l’intonazione. Premi **S** per isolare una traccia e premi di nuovo **S** per ripristinare il mix.
+
+- [Children](children.html) a 137 BPM riprende il tema della *Dream Version*. Il piano M1 PIANO su T3 dura otto battute. T1 suona in levare, T2 tiene gli accordi di WARM PAD e T4 usa il kit 909. La risalita finale è semplificata in ottavi. Ho confrontato la [parte di piano](https://bitmidi.com/robert_miles-children-mid) e il [giro armonico](https://www.hooktheory.com/theorytab/view/robert-miles/children).
+- [Smalltown Boy](smalltown-boy.html) a 135 BPM usa quattro battute. FM BASS su T1 alterna fondamentale e ottava, con un Re di passaggio prima di tornare al Do. SAW PAD su T2 sostiene il riff di FM PLUCK su T3. T4 usa il kit 80S. La risposta Fa–Sol–Sol chiude il giro. Riferimenti per il [riff strumentale](https://bitmidi.com/bronsky-beat-smalltown-boys-k-mid) e la [tonalità](https://www.hooktheory.com/theorytab/view/bronski-beat/smalltown-boy).
+
+Sono riduzioni strumentali per esercitarsi. Tutto l’audio proviene dal motore di SLOOP. Le schermate sono acquisizioni del simulatore, comprese le pagine del sequencer e la riproduzione a 90 BPM.
+
+| Progetto | A | B | C | D | Scaletta nel file |
+| --- | --- | --- | --- | --- | --- |
+| [Children](assets/children.sloopsong) | Piano | Piano e pad | Aggiungi batteria | Tutte | A → B → C → D → B → D · 48 battute |
+| [Smalltown Boy](assets/smalltown-boy.sloopsong) | Basso e pad | Aggiungi riff | Tutte | Tutte tranne il pad | A → B → C → D → B → C · 24 battute |
+
+Nella guida **A–D** cambiano subito il mix. Sul dispositivo, a musica ferma, tieni **SAVE** e tocca **1–4** per richiamare una sezione. Con **SAVE + 13** passa da LOOP a SONG e premi **PLAY** per l’intera scaletta del file. I passi di salvataggio manuale insegnano a memorizzare le quattro sezioni. La scaletta è già programmata nei due download.
+
+**Prima di caricare un file, esporta il tuo lavoro.** Nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/) usa **Song & sections → Export this song**. **Load a song file** sostituisce il giro di lavoro, A–D e il loro ordine.
+
+Per rigenerare display, suoni e file usa il checkout SLOOP 2.8.5 con gli header già generati da `tools/simulate.sh`, un compilatore C, Python con Pillow, Node e libmp3lame. Il test nel browser richiede Playwright e Google Chrome.
+
+```sh
+python3 tools/studies.py /percorso/sloop-fm1
+bash tools/static.sh
+python3 tools/check-site.py
+python3 tools/check-studies.py
+```
 
 ## Silent Circle · Touch in the Night · Crash Version
 

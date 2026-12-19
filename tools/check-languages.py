@@ -89,7 +89,7 @@ with sync_playwright() as pw:
         assert meta('image')==urljoin(canonical,image)==plain.get_attribute('meta[name="twitter:image"]','content')
         assert meta('locale').startswith(lang+'_') and meta('image:alt')
         schema=json.loads(plain.text_content('script[type="application/ld+json"]'))
-        assert schema['inLanguage']==lang and schema['url']==canonical and len(schema['mainEntity']['itemListElement'])==3
+        assert schema['inLanguage']==lang and schema['url']==canonical and len(schema['mainEntity']['itemListElement'])==5
         p.goto(link(menu))
         assert p.evaluate("""src=>new Promise(resolve=>{
             const img=new Image();img.onload=()=>resolve([img.naturalWidth,img.naturalHeight]);

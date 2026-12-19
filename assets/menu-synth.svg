@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="460" height="300" viewBox="0 0 460 300">
+ <defs>
+  <linearGradient id="c" x2=".2" y2="1"><stop stop-color="#525363"/><stop offset="1" stop-color="#252333"/></linearGradient>
+  <linearGradient id="s" x2="0" y2="1"><stop stop-color="#fff"/><stop offset="1" stop-color="#a8acba"/></linearGradient>
+  <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.6" fill="#161720"/></pattern>
+  <g id="p"><circle r="17" cy="4" fill="#121321"/><circle r="16" fill="#2a2934" stroke="#696783" stroke-width="2"/><path d="M-6 -14L-2 -5" stroke="white" stroke-width="3"/></g>
+  <g id="pad"><rect width="43" height="37" rx="7" y="5" fill="#131221"/><rect width="43" height="36" rx="6" stroke="#161623" stroke-width="2" fill="currentColor"/><path d="M6 3H37" stroke="#fff" opacity=".5" stroke-width="2"/></g>
+  <g id="group"><use href="#pad"/><use href="#pad" x="51"/><use href="#pad" x="102"/><use href="#pad" x="153"/></g>
+ </defs>
+ <rect x="5" y="12" width="450" height="282" rx="24" fill="#151421"/>
+ <rect x="5" y="4" width="450" height="279" rx="23" fill="url(#c)" stroke="#7d7692" stroke-width="3"/>
+ <rect x="30" y="25" width="110" height="54" rx="6" fill="#151525" stroke="#817e87" stroke-width="2"/>
+ <text x="85" y="66" font-size="40" font-weight="bold" text-anchor="middle" font-family="monospace" fill="#fa6346">135</text>
+ <path d="M30 98H140" stroke="#f4796d" stroke-width="6"/><path d="M30 111H140" stroke="#ffc244" stroke-width="6"/>
+ <g transform="translate(184 46)"><use href="#p"/><use href="#p" x="52" transform="rotate(58 52 0)"/><use href="#p" x="104"/><use href="#p" y="50" transform="rotate(65 0 50)"/><use href="#p" x="52" y="50"/><use href="#p" x="104" y="50" transform="rotate(15 104 50)"/></g>
+ <rect x="322" y="27" width="108" height="87" rx="6" fill="url(#dots)"/>
+ <path d="M28 140H430M28 202H430" stroke="#a3a1af" stroke-width="3" stroke-dasharray="9 42" stroke-dashoffset="-17"/>
+ <g transform="translate(29 151)"><use href="#group" color="#ff6a5a"/><use href="#group" x="204" color="#ffb940"/><use href="#group" y="62" color="#f0ebc1"/><use href="#group" x="204" y="62" color="#8cd9e9"/></g>
+</svg>

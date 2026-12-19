@@ -9,6 +9,6 @@ const code=[chunk('const CRC_TABLE =','const IMA_STEP ='),chunk('const B64 =','f
 const parsed=vm.runInNewContext(code+'\nsongObjects(item);',{item});
 assert.equal(parsed.objects.size,5);
 assert.equal(parsed.order.length,36);
-assert.equal(parsed.order[0],16);
+assert.equal(parsed.order[0],Number(process.argv[4]||16));
 assert.equal(parsed.order[1],0);
-console.log('SLOOP editor validated working loop, A-D and 16 song entries');
+console.log('SLOOP editor validated working loop, A-D and',parsed.order[0],'song entries');

@@ -202,3 +202,36 @@
 }
 @media(max-width:425px){.menuHead nav svg{display:none}}
 .home footer{flex-wrap:wrap;gap:12px 20px}
+
+/* Each preview is a sibling of the lesson link, usable independently. */
+.moreSongs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:20px}
+.moreSongs:not(:has(.teaser:not([hidden]))),.courses:not(:has(.course:not([hidden]))){display:none}
+.courses:not(:has(.course:not([hidden])))+.moreSongs{margin-top:0}
+.teaser{position:relative;min-width:0}
+.teaser .course{display:flex;align-items:stretch;height:100%}
+.course.piano{--shade:#185998;--high:#d6edff;--low:#83bbea;--angle:-9deg}
+.course.synth{--shade:#a7335b;--high:#ffe1ed;--low:#f49ab7;--angle:8deg}
+.teaser .art{aspect-ratio:auto;width:33%;flex:none;min-height:110px}
+.teaser .art img{width:77%;height:auto;max-height:86%;object-fit:contain}
+.teaser .courseInfo{padding-right:60px;align-self:center}
+.teaser h2{margin-right:0}
+.teaser .level i{mask:linear-gradient(to right,#000 68%,#0003 68%)}
+.preview{position:absolute;right:17px;top:calc(50% - 21px);height:42px;width:42px;border-radius:100%;background:#f3f3ef;color:var(--ink);border:1px solid #eae8df}
+.preview:hover,.preview[title^="Stop"]{background:var(--ink);color:white}
+.preview svg{width:17px}
+@media(max-width:1100px){
+  .moreSongs{gap:12px;margin-top:12px}
+  .teaser .art{width:29%}
+  .teaser .courseInfo{padding-right:54px}
+  .preview{right:12px;width:36px;height:36px;top:calc(50% - 18px)}
+}
+@media(max-width:870px){
+  .teaser .level{flex-wrap:wrap;row-gap:2px}
+  .teaser .level span:before{display:none}
+}
+@media(max-width:665px){
+  .moreSongs{grid-template-columns:1fr;gap:10px;margin-top:10px}
+  .teaser .art{width:32%;min-height:106px}
+  .teaser .courseInfo{padding-right:48px}
+  .preview{right:9px}
+}

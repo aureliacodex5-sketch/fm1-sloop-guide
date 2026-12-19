@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="510" height="288" viewBox="0 0 510 288">
+ <defs>
+  <linearGradient id="top" x2="0" y2="1"><stop stop-color="#455971"/><stop offset="1" stop-color="#162431"/></linearGradient>
+  <linearGradient id="ivory" x2="0" y2="1"><stop stop-color="#c5c6c8"/><stop offset=".18" stop-color="#fff"/><stop offset="1" stop-color="#f2f1e7"/></linearGradient>
+  <linearGradient id="ebony" x2=".2" y2="1"><stop stop-color="#091322"/><stop offset=".8" stop-color="#34445a"/><stop offset="1" stop-color="#172435"/></linearGradient>
+  <g id="w"><rect width="29.5" height="161" rx="4" fill="#b9bbbc"/><rect width="29.5" height="152" rx="4" fill="url(#ivory)"/></g>
+  <g id="b"><path d="M-10 0H12L17 108H-8Z" opacity=".17"/><rect x="-10" width="21" height="106" rx="3" fill="#040912"/><rect x="-8" width="17" height="96" rx="2" fill="url(#ebony)" stroke="#4c5363"/></g>
+  <g id="oct"><use href="#w"/><use href="#w" x="31"/><use href="#w" x="62"/><use href="#w" x="93"/><use href="#w" x="124"/><use href="#w" x="155"/><use href="#w" x="186"/><use href="#b" x="29"/><use href="#b" x="64"/><use href="#b" x="121"/><use href="#b" x="154"/><use href="#b" x="188"/></g>
+  <g id="pot"><circle r="18" cy="3" fill="#0b1014"/><circle r="16" stroke="#64788c" stroke-width="2" fill="#202830"/><path d="M-4 -13L-2 -6" stroke="white" stroke-width="3"/></g>
+  <pattern id="grill" width="6" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.65" fill="#121c26"/></pattern>
+ </defs>
+ <rect x="4" y="13" width="502" height="270" rx="21" fill="#101620"/>
+ <rect x="4" y="5" width="502" height="264" rx="19" fill="url(#top)" stroke="#75859c" stroke-width="3"/>
+ <rect x="37" y="91" width="436" height="169" rx="5" fill="#121924"/>
+ <use href="#oct" x="39" y="95"/><use href="#oct" x="256" y="95"/>
+ <path d="M37 92H473" stroke="#ff6853" stroke-width="5"/>
+ <use href="#pot" x="56" y="48"/><use href="#pot" x="107" y="48"/>
+ <rect x="160" y="26" width="92" height="44" rx="5" fill="#0d1b25" stroke="#798490"/>
+ <text x="206" y="60" font-family="monospace" font-size="33" fill="#76def9" text-anchor="middle">137</text>
+ <path d="M273 43h19m9 0h19" stroke="#8dd7ec" stroke-width="13"/><path d="M273 63h19m9 0h19" stroke="#f87d53" stroke-width="10"/>
+ <rect x="347" y="21" width="126" height="53" rx="8" fill="url(#grill)"/>
+</svg>

@@ -13,7 +13,7 @@ static const char *sound(void){
     if(is_drum(TSEL))return DRUM_KIT_NAMES[drum_kit()];
     return ENGINES[TSEL->eng_req]->presets[TSEL->preset].name;
 }
-#if defined(LEAD_CAPTURE) || defined(NIGHT_CAPTURE)
+#if defined(LEAD_CAPTURE) || defined(NIGHT_CAPTURE) || defined(STUDY_CAPTURE)
 #include "preview.h"
 #endif
 #ifdef NIGHT_CAPTURE
@@ -170,6 +170,59 @@ int main(int argc,char **argv){
         line[strcspn(line,"\r\n")]=0;
         char *op=strtok(line," "),*v=strtok(NULL,"\n");
         int a=v?atoi(v):0, seq=0,keep=0;
+#ifdef STUDY_CAPTURE
+        if(!strcmp(op,"snapshot")){
+            FILE *f=export_tracks();fprintf(f,"]}\n");fclose(f);
+            mixer_tiles();
+            turn(EN_ALGO,-1);assert(song.sel==2);
+            const int tempo=song.g[G_BPM];
+            for(int slow=0;slow<2;slow++){
+                if(slow)turn(EN_SELECT,90-tempo);
+                tap(B_PLAY);frames(3);
+                int next=0;
+                for(int j=0;j<2100&&next<TSEL->p[P_SLEN];j++){
+                    frame();
+                    if(TSEL->seq_idx==next){
+                        char id[16];snprintf(id,sizeof id,"%s%d",slow?"slow":"play",next++);
+                        capture_lcd(id);
+                    }
+                }
+                assert(next==TSEL->p[P_SLEN]);
+                tap(B_PLAY);frames(8);assert(!song.playing);
+            }
+            turn(EN_SELECT,tempo-90);assert(song.g[G_BPM]==tempo);
+            turn(EN_ALGO,1);assert(song.sel==3);
+            continue;
+        }
+        if(!strcmp(op,"finish")){
+            assert(!song.playing && !song.rec && sec_stores==4);
+            for(int n=1;n<=4;n++){
+                press(B_SAVE);frames(26);key(white[n]);frames(6);assert(live_sec==n-1);
+                char id[16];snprintf(id,sizeof id,"recall%d",n);capture_lcd(id);
+                release(B_SAVE);frames(12);
+            }
+            return 0;
+        }
+        if(!strcmp(op,"span")){
+            assert(cur_page()->scope==SC_STEP);
+            turn(EN_K3,a-note_span(TSEL,ui.cursor));
+            assert(note_span(TSEL,ui.cursor)==a);
+        }else if(!strcmp(op,"fx")){
+            tap(B_FX);frames(8);assert(!strcmp(cur_page()->title,"FX"));
+        }else if(!strcmp(op,"delay")||!strcmp(op,"reverb")||!strcmp(op,"chorus")){
+            int param=*op=='d'?P_DLY:*op=='r'?P_REV:P_CHOR;
+            turn(*op=='d'?EN_K3:*op=='r'?EN_K4:EN_K2,a-TSEL->p[param]);
+            assert(TSEL->p[param]==a);
+        }else if(!strcmp(op,"store")){
+            int mask=0;
+            for(int j=0;j<4;j++)if(!trk_silent(&trk[j]))mask|=1<<j;
+            assert(mask==atoi(strchr(v,' ')+1) && !(occupied_sections&(1<<a)));
+            press(B_SAVE);frames(26);tile(i,0);
+            key(white[5+a]);frames(5);assert(live_sec==a);
+            occupied_sections|=1u<<a;tile(i,1);
+            release(B_SAVE);frames(12);ui.msg_t=0;continue;
+        }else
+#endif
 #ifdef LEAD_CAPTURE
         if(!strcmp(op,"workshop")){check_score();capture_lead();return 0;}
 #endif
@@ -204,7 +257,7 @@ int main(int argc,char **argv){
             assert(song.sel==a-1);
         }else if(!strcmp(op,"preset")){
             int n=0;
-            while(strcmp(v,sound())&&n++<170)turn(EN_PRESET,1);
+            while(strcmp(v,sound())&&n++<170)turn(EN_PRESET,!strcmp(v,"M1 PIANO")?-1:1);
             assert(!strcmp(sound(),v));printf("%s after %d clicks\n",sound(),n);
         }else if(!strcmp(op,"length")){
             turn(EN_K3,a-TSEL->p[P_SLEN]);assert(TSEL->p[P_SLEN]==a);
@@ -213,11 +266,11 @@ int main(int argc,char **argv){
         }else if(!strcmp(op,"oct")){
             tap(a>0?B_OCTUP:B_OCTDN);frames(4);keep=1;
         }else if(!strcmp(op,"page")){
-            press(B_SEQ);frames(26);seq=1;key(a==1?1:3);frames(4);assert(ui.step_page==a-1);
+            press(B_SEQ);frames(26);seq=1;assert(a>=1 && a<=4);key((int[]){0,1,3,5,8}[a]);frames(4);assert(ui.step_page==a-1);
         }else if(!strcmp(op,"note")){
             uint32_t mask=0;
             for(char *s=strtok(v," ");s;s=strtok(NULL," "))mask|=1u<<atoi(s);
-#ifndef NIGHT_CAPTURE
+#if !defined(NIGHT_CAPTURE) && !defined(STUDY_CAPTURE)
             audition(i,mask);
 #endif
             fm1_in.notes=mask;frames(9);fm1_in.notes=0;frames(6);
@@ -231,7 +284,7 @@ int main(int argc,char **argv){
         }else if(!strcmp(op,"level"))turn(EN_K2,a-TSEL->p[P_LEVEL]);
         else if(!strcmp(op,"notes")){
             tap(B_SEQ);frames(8);
-#ifdef NIGHT_CAPTURE
+#if defined(NIGHT_CAPTURE) || defined(STUDY_CAPTURE)
             // SEQ remembers the last page. Follow the lesson's SELECT instruction.
             if(cur_page()->scope!=SC_STEP)turn(EN_SELECT,-1);
             assert(cur_page()->scope==SC_STEP);
@@ -242,7 +295,7 @@ int main(int argc,char **argv){
             assert(cur_page()->scope==SC_STEP);
         }else if(!strcmp(op,"cursor")){
             assert(cur_page()->scope==SC_STEP);
-            for(int j=0;j<32&&ui.cursor+1!=a;j++)turn(EN_K1,1);
+            for(int j=0;j<64&&ui.cursor+1!=a;j++)turn(EN_K1,1);
             assert(ui.cursor+1==a && step_on(&TSEL->step[ui.cursor]));
         }else if(!strcmp(op,"shorten")){
             assert(cur_page()->scope==SC_STEP && ui.cursor+1==a && note_span(TSEL,ui.cursor)==2);

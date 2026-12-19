@@ -20,7 +20,11 @@ int main(void){
     _Static_assert(G_COUNT==50 && P_COUNT==71 && sizeof(step_t)==10,"SLOOP 2.8.5");
     assert(P_SLEN==29 && P_SDIV==30 && P_SGATE==32);
     read_bytes(song.g,G_COUNT*2);
+#ifdef STUDY_CAPTURE
+    assert(P_MUTE==40 && (song.g[G_BPM]==137 || song.g[G_BPM]==135));
+#else
     assert(song.g[G_BPM]==120);
+#endif
     song.sel=2;
     for(int s=0;s<4;s++){
         for(int k=0;k<4;k++){
@@ -34,6 +38,9 @@ int main(void){
         }
         proj_capture(&proj_slot[s]);
         assert(proj_ok(&proj_slot[s]));
+#ifdef STUDY_CAPTURE
+        for(int k=0;k<4;k++)assert(pt_get(&proj_slot[s].t[k],P_MUTE)==trk[k].p[P_MUTE]);
+#else
         assert(pt_get(&proj_slot[s].t[2],P_SGATE)==70);
         const track_t *bass=&trk[0];
         assert(bass->p[P_SDIV]==1 && bass->p[P_SLEN]%2==0);
@@ -42,13 +49,18 @@ int main(void){
             if(!s||(s==1&&i<32)){assert(low->n==0 && high->n==0);continue;}
             assert(low->n==1 && high->n==1 && high->note[0]==low->note[0]+12);
         }
+#endif
         char name[2]={'0'+s,0};
         save_bytes(name,&proj_slot[s],sizeof(project_t));
         printf("%c · %u bars · %zu bytes\n",'A'+s,section_bars(s),sizeof(project_t));
     }
     arr_defaults(&arrangement);
     arrangement.count=getchar();
+#ifdef STUDY_CAPTURE
+    assert(arrangement.count==6);
+#else
     assert(arrangement.count==16);
+#endif
     read_bytes(arrangement.entry,arrangement.count*sizeof(arr_entry_t));
     assert(getchar()==EOF && arrangement_ready()==15);
     save_bytes("order",&arrangement,sizeof arrangement);
@@ -70,6 +82,11 @@ int main(void){
         }
         else if(i){end=i;break;}
     }
+#ifdef STUDY_CAPTURE
+    int bars=(song.g[G_BPM]==137?8:4)*6;
+    assert(seen==63 && abs(end-(int)(FS*240.0*bars/song.g[G_BPM]))<=2*CTL);
+    printf("Verified all 6 entries and automatic stop at %.3f s\n",(double)end/FS);
+#else
     const int expected[]={28,12,36,52};
     for(int k=0;k<4;k++){
         printf("Entry %d at %.3f s\n",k,first[k]/(double)FS);
@@ -77,4 +94,5 @@ int main(void){
     }
     assert(seen==(1u<<16)-1 && abs(end-(int)(FS*240.0*165/120))<=2*CTL);
     printf("Verified all 16 entries and automatic stop at %.3f s\n",(double)end/FS);
+#endif
 }
