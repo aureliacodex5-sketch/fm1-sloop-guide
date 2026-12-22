@@ -38,6 +38,15 @@
         <button id="play"><i data-icon="play"></i>Ascolta</button>
       </div>
     </div>
+    <section id="introPlayer" aria-label="Intro strumentale">
+      <button id="introPlay" aria-pressed="false"><i data-icon="play"></i>Ascolta l’intro</button>
+      <ol id="buildUp">
+        <li><b>A</b><span>Basso</span></li>
+        <li><b>B</b><span>Pad</span></li>
+        <li><b>C</b><span>Riff</span></li>
+        <li><b>D</b><span>Batteria</span></li>
+      </ol>
+    </section>
     <div class="studio">
       <div class="instrument">
         <div class="desk">
@@ -46,6 +55,13 @@
         <div class="legend">
           <span><i></i>Tieni premuto</span><span><i></i>Tocca o gira</span>
           <button id="screen"><i data-icon="expand"></i>Display FM-1</button>
+        </div>
+        <a id="openTune" href="#tuning"><i data-icon="wave"></i>Il suono del riff<i data-icon="right"></i></a>
+        <div id="compare" role="group" aria-label="Confronta il suono" hidden>
+          <button data-tone="before"><span>Prima</span></button>
+          <button data-tone="step"><span>Questo passo</span></button>
+          <button data-tone="after"><span>Dopo</span></button>
+          <button id="fullMix" aria-pressed="false"><i data-icon="sliders"></i>Mix</button>
         </div>
       </div>
       <section class="studyCard" aria-label="Passo per passo">
@@ -75,19 +91,22 @@
       </div>
       <div id="parts"></div>
       <p id="mixHint"></p>
+      <p id="liveIntro"></p>
       <p hidden id="audioError" role="alert">Audio non disponibile</p>
     </section>
     <details class="project">
       <summary><i data-icon="save"></i>Salva e carica il brano</summary>
       <p id="saveInfo"></p>
+      <p id="riffSave"></p>
       <p><strong>Il caricamento sostituisce il giro corrente, le sezioni A–D e il loro ordine. Il download lascia intatto lo strumento.</strong></p>
       <p id="loadInfo"></p>
-      <div><a href="assets/smalltown-boy.sloopsong" download><i data-icon="download"></i>Smalltown Boy.sloopsong</a>
+      <div><a href="assets/smalltown-boy-base.sloopsong" download="smalltown-boy-base.sloopsong"><i data-icon="download"></i>Versione base · .sloopsong</a>
+      <a href="assets/smalltown-boy.sloopsong" download="smalltown-boy.sloopsong"><i data-icon="download"></i>Dopo il tuning · .sloopsong</a>
       <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">SLOOP Editor<i data-icon="external"></i></a>
       <a href="live.html#salva-file">Brano via USB<i data-icon="right"></i></a></div>
     </details>
     <div class="studyLinks">
-      <span><b>SLOOP 2.8.5</b> · <span>Esercizio strumentale</span> · <a href="https://www.hooktheory.com/theorytab/view/bronski-beat/smalltown-boy" target="_blank" rel="noopener">Hooktheory</a> · <a href="https://bitmidi.com/bronsky-beat-smalltown-boys-k-mid" target="_blank" rel="noopener">BitMidi</a></span>
+      <span><b>SLOOP 2.8.5</b> · <span>Intro strumentale</span> · <a href="https://www.hooktheory.com/theorytab/view/bronski-beat/smalltown-boy" target="_blank" rel="noopener">Hooktheory</a> · <a href="https://bitmidi.com/bronsky-beat-smalltown-boys-k-mid" target="_blank" rel="noopener">BitMidi</a></span>
       <a href="children.html">Children<i data-icon="right"></i></a>
     </div>
   </main>

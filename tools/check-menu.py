@@ -27,7 +27,7 @@ with sync_playwright() as pw:
             assert not issue,(name,w,issue)
         page.set_viewport_size(dict(width=1366,height=818))
     page.goto(url)
-    assert ev("$$('.course').length===5 && $$('.guides a').length===18")
+    assert ev("$$('.course').length===5 && $$('.guides a').length===19")
     assert ev("[...document.images].every(i=>i.complete && i.naturalWidth)")
     assert not ev("performance.getEntriesByType('resource').some(e=>/lab-engine|audio.js|data.js|lcd.js/.test(e.name))")
     assert not page.is_visible('#resume')
@@ -36,17 +36,17 @@ with sync_playwright() as pw:
     for f in ('play','fx','save','fix','all'):
         click('[data-filter='+f+']')
         visible=ev("$$('.guides a:not([hidden])').map(a=>a.dataset.group)")
-        assert visible and (set(visible)=={f} if f!='all' else len(visible)==18)
+        assert visible and (set(visible)=={f} if f!='all' else len(visible)==19)
     click('nav a[href="#lezioni"]')
     page.keyboard.press('/')
     assert ev('document.activeElement.id==="search"')
-    for term,result in [('Robert Miles','children.html'),('small town boy','smalltown-boy.html'),('GATE 55%','night-intro.html#passo-59'),('usb','live.html#salva-file'),('puba','night-intro.html#passo-13'),("l'amour",'intermedio.html')]:
+    for term,result in [('mdec','smalltown-boy.html#tuning'),('Robert Miles','children.html'),('small town boy','smalltown-boy.html'),('GATE 55%','night-intro.html#passo-59'),('usb','live.html#salva-file'),('puba','night-intro.html#passo-13'),("l'amour",'intermedio.html')]:
         page.fill('#search',term)
         assert page.locator('a[href="'+result+'"]').first.is_visible(),term
     page.fill('#search','noresult987')
     assert page.is_visible('.noResults')
     click('.noResults button')
-    assert ev("$$('.guides a:not([hidden])').length===18")
+    assert ev("$$('.guides a:not([hidden])').length===19")
     print('Menu, images, search, filters and empty state passed')
     checked=set()
     for href in ev("$$('.course,.guides a,nav a[href*=schermate]').map(a=>a.getAttribute('href'))"):
@@ -56,7 +56,8 @@ with sync_playwright() as pw:
         page.wait_for_selector('header .returnMenu',state='attached')
         assert page.locator('header .returnMenu').get_attribute('href')=='index.html'
         path=urlsplit(href).path
-        if '?schermate=' in href:
+        if href=='smalltown-boy.html#tuning':assert page.is_visible('#compare')
+        elif '?schermate=' in href:
             page.wait_for_selector('#viewer[open] #bigScreen[data-loaded]')
             if 'menu1' in href:assert ev("$('#bigScreen').dataset.screen==='menu1'")
             click('#closeViewer')
@@ -76,7 +77,7 @@ with sync_playwright() as pw:
         page.wait_for_selector('#courseTitle')
         assert not errors,errors[:3]
     assert len(checked)==9
-    print('24 destinations and returns, 10 pages at',len(widths),'widths passed')
+    print('25 destinations and returns, 10 pages at',len(widths),'widths passed')
     for suffix in ['#passo-12','#passo-28-aiuto-4-1','?schermate=mix#passo-2']:
         page.goto(url+suffix)
         page.wait_for_url(urljoin(url,'base.html'+suffix))

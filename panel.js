@@ -167,7 +167,7 @@ const panel = (() => {
       if(id==='SELECT')angle=-1.4+(bpm-90)*.098;
       if(id==='ALGORITHM')angle=-2.16+(track-1)*1.4;
       if(id===knob&&knob!=='ALGORITHM'&&!(knob==='SELECT'&&index===0&&fix<0)){
-        angle+=fix===3&&gesture===2?(p>.35?.52:0)+(p>.72?.52:0):clamp01(p*1.35)*3.1;
+        angle+=fix===3&&gesture===2?(p>.35?.52:0)+(p>.72?.52:0):(direction||1)*clamp01(p*1.35)*3.1;
       }
       pointer(x,y,display.angle?display.angle(id,angle):angle);
     }

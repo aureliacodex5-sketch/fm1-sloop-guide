@@ -7,7 +7,7 @@ cp assets/menu-* assets/og-fm1-*.jpg public/assets/
 cp translations.js language.js language.css public/
 cp menu.css menu.js faq.css faq.js faq-topics.js faq-data.js faq-steps.js public/
 cp study.css study.js children-data.js smalltown-boy-data.js public/
-cp assets/{children,smalltown-boy}{-lcd.webp,.sloopsong} public/assets/
+cp assets/{children,smalltown-boy}{-lcd.webp,.sloopsong} assets/smalltown-boy-base.sloopsong public/assets/
 cp live.css live.js live-lessons.js live-data.js public/
 cp song.css song.js song-data.js song-audio.js public/
 cp assets/touch-in-the-night.{mp3,sloopsong} public/assets/

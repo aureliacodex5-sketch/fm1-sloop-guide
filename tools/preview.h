@@ -2,9 +2,9 @@
 static void capture_lcd(const char *id){
     ui.hot_t=0;ui.msg_t=0;ui.force=1;ui_draw();ppm(id);
 }
-static FILE *export_tracks(void){
+static FILE *export_tracks_to(const char *file){
     char path[512];
-    snprintf(path,sizeof path,"%s/state.json",outdir);
+    snprintf(path,sizeof path,"%s/%s",outdir,file);
     FILE *f=fopen(path,"w");assert(f);
     fprintf(f,"{\"globals\":[");
     for(int i=0;i<G_COUNT;i++)fprintf(f,"%s%d",i?",":"",song.g[i]);
@@ -25,4 +25,7 @@ static FILE *export_tracks(void){
         fprintf(f,"]}");
     }
     return f;
+}
+static FILE *export_tracks(void){
+    return export_tracks_to("state.json");
 }

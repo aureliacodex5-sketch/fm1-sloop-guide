@@ -159,6 +159,41 @@ static void section_tiles(void){
         release(B_SAVE);frames(16);ui.msg_t=0;
     }
 }
+#ifdef STUDY_CAPTURE
+static void playback_tiles(int tuned){
+    const int tempo=song.g[G_BPM];
+    for(int slow=0;slow<2;slow++){
+        if(slow)turn(EN_SELECT,90-tempo);
+        tap(B_PLAY);frames(3);
+        int next=0;
+        for(int j=0;j<2100&&next<TSEL->p[P_SLEN];j++){
+            frame();
+            if(TSEL->seq_idx==next){
+                char id[24];snprintf(id,sizeof id,"%s%d",slow?"slow":"play",next);
+                if(!tuned)capture_lcd(id);
+                if(tempo==135){
+                    // Show A–D at the same clock tick. The first two
+                    // sections follow the bass until the riff enters.
+                    int section=live_sec;
+                    for(int scene=tuned?2:0;scene<4;scene++){
+                        live_sec=scene;
+                        song.sel=scene<2?0:2;
+                        for(int k=0;k<4;k++)trk[k].p[P_MUTE]=k>scene;
+                        snprintf(id,sizeof id,"%s%d-%d-%d",tuned?"final":"intro",slow,scene,next);
+                        capture_lcd(id);
+                    }
+                    live_sec=section;
+                }
+                next++;
+            }
+        }
+        assert(next==TSEL->p[P_SLEN]);
+        tap(B_PLAY);frames(8);assert(!song.playing);
+    }
+    turn(EN_SELECT,tempo-90);assert(song.g[G_BPM]==tempo);
+}
+#endif
+
 int main(int argc,char **argv){
     assert(argc==2 || argc==3);outdir=argv[1];
     intro=argc==3&&!strcmp(argv[2],"--intro");
@@ -175,27 +210,17 @@ int main(int argc,char **argv){
             FILE *f=export_tracks();fprintf(f,"]}\n");fclose(f);
             mixer_tiles();
             turn(EN_ALGO,-1);assert(song.sel==2);
-            const int tempo=song.g[G_BPM];
-            for(int slow=0;slow<2;slow++){
-                if(slow)turn(EN_SELECT,90-tempo);
-                tap(B_PLAY);frames(3);
-                int next=0;
-                for(int j=0;j<2100&&next<TSEL->p[P_SLEN];j++){
-                    frame();
-                    if(TSEL->seq_idx==next){
-                        char id[16];snprintf(id,sizeof id,"%s%d",slow?"slow":"play",next++);
-                        capture_lcd(id);
-                    }
-                }
-                assert(next==TSEL->p[P_SLEN]);
-                tap(B_PLAY);frames(8);assert(!song.playing);
-            }
-            turn(EN_SELECT,tempo-90);assert(song.g[G_BPM]==tempo);
+            playback_tiles(0);
             turn(EN_ALGO,1);assert(song.sel==3);
             continue;
         }
         if(!strcmp(op,"finish")){
             assert(!song.playing && !song.rec && sec_stores==4);
+            if(song.g[G_BPM]==135){
+                assert(song.sel==2 && live_sec==3 && !strcmp(sound(),"FM PLUCK"));
+                FILE *f=export_tracks_to("tuned.json");fprintf(f,"]}\n");fclose(f);
+                playback_tiles(1);
+            }
             for(int n=1;n<=4;n++){
                 press(B_SAVE);frames(26);key(white[n]);frames(6);assert(live_sec==n-1);
                 char id[16];snprintf(id,sizeof id,"recall%d",n);capture_lcd(id);
@@ -203,12 +228,51 @@ int main(int argc,char **argv){
             }
             return 0;
         }
-        if(!strcmp(op,"span")){
+        if(!strcmp(op,"ops")){
+            tap(B_EDIT);frames(8);
+            if(!strcmp(cur_page()->title,"EDIT 2"))turn(EN_SELECT,-1);
+            assert(!strcmp(cur_page()->title,"EDIT 1"));
+        }else if(!strcmp(op,"mod")){
+            turn(EN_SELECT,1);assert(!strcmp(cur_page()->title,"EDIT 2"));
+        }else if(!strcmp(op,"echo")){
+            turn(EN_SELECT,5);assert(!strcmp(cur_page()->title,"DLY"));
+        }else if(!strcmp(op,"room")){
+            turn(EN_SELECT,1);assert(!strcmp(cur_page()->title,"REV/CHO"));
+        }else if(!strcmp(op,"tweak")){
+            // Read the actual label and value from the selected engine.
+            int knob,base,target;
+            assert(sscanf(v,"%d %d %d",&knob,&base,&target)==3);
+            assert((song.sel==2 && (!strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO"))) ||
+                   (song.sel==1 && !strcmp(sound(),"NYLON GTR")) ||
+                   (song.sel==0 && !strcmp(sound(),"SAW BASS")));
+            int home=ui.home || cur_page()->scope==SC_TRK;
+            int id=home?P_LEVEL:cur_page()->id[knob-1];
+            assert(!home || knob==2);
+            int global=!home && cur_page()->scope==SC_GLOBAL;
+            int16_t *value=global?&song.g[id]:&TSEL->p[id];
+            if(*value!=base)fprintf(stderr,"Step %d, %s, expected %d, got %d (id %d)\n",i+1,cur_page()->title,base,*value,id);
+            assert(*value==base);
+            frames(90); // allow encoder acceleration from the previous page to expire
+            turn((int[]){EN_K1,EN_K2,EN_K3,EN_K4}[knob-1],target-base);
+            assert(*value==target);
+            const param_desc_t *d=global?&GP[id]:id>=P_E0?&ENGINES[TSEL->eng_req]->edit[id-P_E0]:&TP[id];
+            char path[512],val[24];const char *unit="";
+            if(home)snprintf(val,sizeof val,"%d",target*100/127);
+            else param_format(d,target,val,&unit);
+            snprintf(path,sizeof path,"%s/tweak%d.txt",outdir,i);
+            FILE *file=fopen(path,"w");assert(file);
+            fprintf(file,"%s %d %s %s%s",global?"global":"track",id,home?"LEVEL":d->label,val,unit?unit:"");
+            fclose(file);
+        }else if(!strcmp(op,"span")){
             assert(cur_page()->scope==SC_STEP);
             turn(EN_K3,a-note_span(TSEL,ui.cursor));
             assert(note_span(TSEL,ui.cursor)==a);
+        }else if(!strcmp(op,"env")){
+            tap(B_ENV);frames(8);assert(!strcmp(cur_page()->title,"ENV"));
         }else if(!strcmp(op,"fx")){
-            tap(B_FX);frames(8);assert(!strcmp(cur_page()->title,"FX"));
+            tap(B_FX);frames(8);
+            for(int j=0;j<7 && strcmp(cur_page()->title,"FX");j++)turn(EN_SELECT,-1);
+            assert(!strcmp(cur_page()->title,"FX"));
         }else if(!strcmp(op,"delay")||!strcmp(op,"reverb")||!strcmp(op,"chorus")){
             int param=*op=='d'?P_DLY:*op=='r'?P_REV:P_CHOR;
             turn(*op=='d'?EN_K3:*op=='r'?EN_K4:EN_K2,a-TSEL->p[param]);
@@ -255,9 +319,9 @@ int main(int argc,char **argv){
         }else if(!strcmp(op,"track")){
             for(int j=0;j<4&&song.sel!=a-1;j++)turn(EN_ALGO,song.sel<a-1?1:-1);
             assert(song.sel==a-1);
-        }else if(!strcmp(op,"preset")){
-            int n=0;
-            while(strcmp(v,sound())&&n++<170)turn(EN_PRESET,!strcmp(v,"M1 PIANO")?-1:1);
+        }else if(!strcmp(op,"preset")||!strcmp(op,"preset-back")){
+            int n=0,dir=!strcmp(op,"preset-back")?-1:1;
+            while(strcmp(v,sound())&&n++<170)turn(EN_PRESET,dir);
             assert(!strcmp(sound(),v));printf("%s after %d clicks\n",sound(),n);
         }else if(!strcmp(op,"length")){
             turn(EN_K3,a-TSEL->p[P_SLEN]);assert(TSEL->p[P_SLEN]==a);

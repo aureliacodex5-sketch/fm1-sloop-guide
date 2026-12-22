@@ -57,7 +57,7 @@ int main(void){
     arr_defaults(&arrangement);
     arrangement.count=getchar();
 #ifdef STUDY_CAPTURE
-    assert(arrangement.count==6);
+    assert(arrangement.count==(song.g[G_BPM]==137?6:4));
 #else
     assert(arrangement.count==16);
 #endif
@@ -83,9 +83,9 @@ int main(void){
         else if(i){end=i;break;}
     }
 #ifdef STUDY_CAPTURE
-    int bars=(song.g[G_BPM]==137?8:4)*6;
-    assert(seen==63 && abs(end-(int)(FS*240.0*bars/song.g[G_BPM]))<=2*CTL);
-    printf("Verified all 6 entries and automatic stop at %.3f s\n",(double)end/FS);
+    int bars=(song.g[G_BPM]==137?8:4)*arrangement.count;
+    assert(seen==(1u<<arrangement.count)-1 && abs(end-(int)(FS*240.0*bars/song.g[G_BPM]))<=2*CTL);
+    printf("Verified all %u entries and automatic stop at %.3f s\n",arrangement.count,(double)end/FS);
 #else
     const int expected[]={28,12,36,52};
     for(int k=0;k<4;k++){

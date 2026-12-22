@@ -20,7 +20,16 @@ function leadDSP(options,position){
   const {w,samples,frames}=loadPreview(options);
   const {ids,track=2,shared=[]}=options;
   let cursor=frames,playing=false,previous=-1,silent=false;
-  function set({values,mix,run,mask,bpm}){
+  // Switch intro sections in the audio thread, even with a hidden tab.
+  // The FM-1 renders at 44.1 kHz. At both lesson tempos a four-bar
+  // section contains an integral number of the engine's 32-frame blocks.
+  let sequence,scene,blockCount,blocksLeft;
+  function set({values,mix,run,mask,bpm,arrangement}){
+    sequence=arrangement;
+    if(sequence&&!playing){
+      scene=0;
+      blockCount=blocksLeft=Math.round(44100*240*sequence.bars/bpm/frames);
+    }
     if(!run&&playing){
       w.preview_panic();
       w.preview_render();
@@ -30,7 +39,7 @@ function leadDSP(options,position){
       ids.forEach((id,i)=>shared[i]?w.preview_global(id,values[i]):w.preview_param(track,id,values[i]));
       if(bpm)w.preview_global(0,bpm);
       silent=mask===0;
-      w.preview_select(track,mask??(mix?0:1<<track));
+      w.preview_select(track,sequence?sequence.masks[scene]:mask??(mix?0:1<<track));
       if(!playing)w.preview_play(1);
     }
     if(run!==playing)cursor=frames;
@@ -39,13 +48,30 @@ function leadDSP(options,position){
   function render(left,right){
     if(!playing){left.fill(0);right.fill(0);return}
     for(let i=0;i<left.length;i++){
-      if(cursor===frames){w.preview_render();cursor=0}
-      left[i]=silent?0:samples[2*cursor];
-      right[i]=silent?0:samples[2*cursor+1];
+      if(cursor===frames){
+        if(sequence){
+          if(!blocksLeft){
+            if(++scene===sequence.masks.length){
+              set({run:false});
+              left.fill(0,i);right.fill(0,i);
+              position({end:true});
+              return;
+            }
+            w.preview_select(track,sequence.masks[scene]);
+            blocksLeft=blockCount;
+          }
+          blocksLeft--;
+        }
+        w.preview_render();cursor=0;
+      }
+      const gain=silent?0:sequence&&scene===sequence.masks.length-1
+        ?Math.min(1,((blocksLeft+1)*frames-cursor)/1764):1;
+      left[i]=gain*samples[2*cursor];
+      right[i]=gain*samples[2*cursor+1];
       cursor++;
     }
     const now=w.preview_position(track);
-    if(now!==previous){position(now);previous=now}
+    if(now!==previous){position(sequence?{scene,step:now}:now);previous=now}
   }
   return {set,render};
 }
