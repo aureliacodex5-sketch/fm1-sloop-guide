@@ -264,17 +264,21 @@ def menu_clip(slug,tmp):
     subprocess.run(['node','tools/render-study.js',slug,tmp/'clip.pcm'],cwd=root,check=True)
     subprocess.run([sys.executable,'tools/encode-song.py',tmp/'clip.pcm',root/f'assets/menu-{slug}.mp3'],cwd=root,check=True)
 
+def build_host(tmp,pack=False):
+    harness=(src/'tests/ui_pages_test.c').read_text().replace(
+        'static uint32_t arrangement_ready(void) { return 3; }',
+        'static uint32_t occupied_sections = 0; static uint32_t arrangement_ready(void) { return occupied_sections; }')
+    (tmp/'ui_pages_test.c').write_text(harness)
+    cc=['cc','-O2','-fwrapv','-fno-strict-aliasing','-w','-DSTUDY_CAPTURE','-I'+str(tmp),
+        '-Ibuild/gen','-Ifirmware/src','-Ifirmware/hal','-Itests']
+    subprocess.run(cc+[root/'tools/dance.c','-lm','-o',tmp/'study'],cwd=src,check=True)
+    if pack:
+        subprocess.run(cc+[root/'tools/song.c','-lm','-o',tmp/'pack'],cwd=src,check=True)
+
 if __name__=='__main__':
     with tempfile.TemporaryDirectory() as folder:
         tmp=Path(folder)
-        harness=(src/'tests/ui_pages_test.c').read_text().replace(
-            'static uint32_t arrangement_ready(void) { return 3; }',
-            'static uint32_t occupied_sections = 0; static uint32_t arrangement_ready(void) { return occupied_sections; }')
-        (tmp/'ui_pages_test.c').write_text(harness)
-        cc=['cc','-O2','-fwrapv','-fno-strict-aliasing','-w','-DSTUDY_CAPTURE','-I'+folder,
-            '-Ibuild/gen','-Ifirmware/src','-Ifirmware/hal','-Itests']
-        subprocess.run(cc+[root/'tools/dance.c','-lm','-o',tmp/'study'],cwd=src,check=True)
-        subprocess.run(cc+[root/'tools/song.c','-lm','-o',tmp/'pack'],cwd=src,check=True)
+        build_host(tmp,pack=True)
         for slug,data in scores.items():
             initial,state=capture(slug,data,tmp)
             if slug=='smalltown-boy':export_song(slug,data,initial,tmp,base=True)

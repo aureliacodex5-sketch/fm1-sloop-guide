@@ -235,3 +235,20 @@
   .teaser .courseInfo{padding-right:48px}
   .preview{right:9px}
 }
+.course.pulse{--shade:#6438ae;--high:#efe5ff;--low:#b494f7;--angle:-7deg}
+@media(min-width:666px){
+  .moreSongs{grid-template-columns:repeat(3,minmax(0,1fr))}
+  .teaser .art{width:24%}
+  .teaser .courseInfo{padding:16px 51px 16px 14px;min-width:0}
+  .teaser .level{flex-wrap:wrap;row-gap:2px;letter-spacing:0;font-size:11px}
+  .teaser h2{font-size:clamp(17px,1.8vw,22px)}
+  .teaser p{font-size:13px}
+  .preview{right:10px;width:36px;height:36px;top:calc(50% - 18px)}
+}
+@media(min-width:666px) and (max-width:980px){
+  .teaser .art{display:none}
+  .teaser .course{border-top:4px solid var(--low)}
+  .teaser .courseInfo{padding:14px 43px 14px 11px}
+  .teaser .level{font-size:10px;gap:4px}
+  .preview{right:7px;width:31px;height:31px;top:calc(50% - 15px)}
+}

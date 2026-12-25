@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230">
+  <defs>
+    <linearGradient id="case" x2="0" y2="1">
+      <stop stop-color="#484355"/><stop offset="1" stop-color="#231e32"/>
+    </linearGradient>
+    <pattern id="grid" width="17" height="17" patternUnits="userSpaceOnUse">
+      <path d="M17 0H0V17" fill="none" stroke="#483e6d" stroke-width="2"/>
+    </pattern>
+    <g id="dial">
+      <circle r="19" fill="#14111b" cy="5"/><circle r="18" fill="#e7e2ee"/>
+      <circle r="14" fill="#faf7ff"/><path d="M0 -16V-6" stroke="#292337" stroke-width="4"/>
+    </g>
+  </defs>
+  <rect x="11" y="16" width="198" height="207" rx="22" fill="#14101e"/>
+  <rect x="11" y="7" width="198" height="205" rx="22" fill="url(#case)" stroke="#14101e" stroke-width="4"/>
+  <rect x="26" y="23" width="168" height="106" rx="11" fill="#151125" stroke="#0a0913" stroke-width="5"/>
+  <rect x="28" y="25" width="164" height="102" fill="url(#grid)" rx="10"/>
+  <path d="M36 99H51V51H90V99H129V51H168V99H184" stroke="#c19cff" stroke-width="12" opacity=".23" fill="none"/>
+  <path d="M36 99H51V51H90V99H129V51H168V99H184" stroke="#e0c3ff" stroke-width="6" fill="none"/>
+  <use href="#dial" transform="translate(55 170) rotate(-35)"/>
+  <use href="#dial" transform="translate(110 170) rotate(44)"/>
+  <use href="#dial" transform="translate(165 170) rotate(105)"/>
+</svg>

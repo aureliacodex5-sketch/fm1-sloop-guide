@@ -19,30 +19,38 @@ function loadPreview({module,globals,tracks}){
 function leadDSP(options,position){
   const {w,samples,frames}=loadPreview(options);
   const {ids,track=2,shared=[]}=options;
-  let cursor=frames,playing=false,previous=-1,silent=false;
+  let cursor=frames,playing=false,previous=-1,silent=false,held=0;
   // Switch intro sections in the audio thread, even with a hidden tab.
   // The FM-1 renders at 44.1 kHz. At both lesson tempos a four-bar
   // section contains an integral number of the engine's 32-frame blocks.
   let sequence,scene,blockCount,blocksLeft;
-  function set({values,mix,run,mask,bpm,arrangement}){
+  function set({values,mix,run,mask,bpm,arrangement,note=0}){
+    // A held key runs the firmware's ARP with the sequencer stopped.
+    // Release every voice before switching between live keys and a demo.
+    if(playing&&(!run||!!held!==!!note)){
+      w.preview_panic();
+      w.preview_render();
+      playing=false;held=0;previous=-1;
+    }
     sequence=arrangement;
     if(sequence&&!playing){
       scene=0;
       blockCount=blocksLeft=Math.round(44100*240*sequence.bars/bpm/frames);
-    }
-    if(!run&&playing){
-      w.preview_panic();
-      w.preview_render();
-      previous=-1;
     }
     if(run){
       ids.forEach((id,i)=>shared[i]?w.preview_global(id,values[i]):w.preview_param(track,id,values[i]));
       if(bpm)w.preview_global(0,bpm);
       silent=mask===0;
       w.preview_select(track,sequence?sequence.masks[scene]:mask??(mix?0:1<<track));
-      if(!playing)w.preview_play(1);
+      if(note){
+        if(held!==note){
+          w.preview_note(track,note,1);
+          if(held)w.preview_note(track,held,0);
+        }
+      }else if(!playing)w.preview_play(1);
     }
     if(run!==playing)cursor=frames;
+    held=run?note:0;
     playing=run;
   }
   function render(left,right){

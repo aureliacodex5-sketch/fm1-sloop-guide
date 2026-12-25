@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Just Dance · Lady Gaga · SLOOP FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/just-dance-lcd.webp" as="image" id="atlas">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="language.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="just-dance.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="just-dance-data.js"></script>
+  <script defer src="just-dance.js"></script>
+</head>
+<body class="just-dance">
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <a class="openFaq" href="faq.html"><i data-icon="undo"></i>Se sbagli</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview">
+      <div>
+        <p class="byline">Lady Gaga <span>·</span> <span>Lezione breve</span></p>
+        <h1>Just Dance</h1>
+      </div>
+      <div class="controls">
+        <button id="tempo" aria-pressed="false"><i data-icon="tempo"></i>90 BPM</button>
+        <button id="play"><i data-icon="play"></i>Ascolta</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="instrument">
+        <div class="desk">
+          <canvas width="1880" height="1170" id="panel" data-notes role="img" aria-label="FM-1. I tasti bianchi in basso vanno da 1 a 16. N1 – N11 sono i tasti neri."></canvas>
+        </div>
+        <div class="legend">
+          <span><i></i>Tieni premuto</span><span><i></i>Tocca o gira</span>
+          <button id="screen"><i data-icon="expand"></i>Display FM-1</button>
+        </div>
+        <div id="compare" role="group" aria-label="Confronta il suono">
+          <button data-tone="before">FAT LEAD</button>
+          <button data-tone="step">Questo passo</button>
+          <button data-tone="after">Suono finale</button>
+        </div>
+        <p hidden id="audioError" role="alert">Audio non disponibile</p>
+      </div>
+      <section class="studyCard" aria-label="Passo per passo">
+        <div class="progressHead">
+          <select id="chapter" aria-label="Passo per passo"></select>
+          <span id="counter"></span>
+        </div>
+        <input id="scrub" aria-label="Passo per passo" type="range" min="1" value="1">
+        <div id="copy" aria-live="polite">
+          <p id="topic"></p>
+          <h2 id="stepName"></h2>
+          <p id="instruction"></p>
+          <p id="tip"></p>
+          <a id="resetHelp" href="base.html#passo-28-aiuto-4-1">Come iniziare un nuovo loop</a>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="replay" aria-label="Ripeti l’animazione" title="Ripeti l’animazione"><i data-icon="replay"></i></button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section id="phrase" aria-labelledby="phraseTitle">
+      <div class="phraseHead">
+        <h2 id="phraseTitle">Suona il riff</h2>
+        <span id="meter"></span>
+      </div>
+      <div id="pads"></div>
+      <p>Tieni premuto un tasto del riff per provare ARP. Scorri al successivo per cambiare nota. Ogni punto vale una ripetizione.</p>
+    </section>
+    <details class="project">
+      <summary><i data-icon="download"></i>Prova la patch sul tuo FM-1</summary>
+      <p>Salva prima il tuo lavoro. Collega l’FM-1 via USB, seleziona T3 e imposta 119 BPM. In SLOOP Editor apri Library → Import e scegli il file JSON.</p>
+      <p>Seleziona JUST DANCE e premi Audition. Cambia il suono della traccia selezionata e attiva ARP. La sequenza e le sezioni A–D restano intatte. Tieni premuto il tasto 7 per iniziare.</p>
+      <div><a href="assets/just-dance.json" download="just-dance.json"><i data-icon="download"></i>Just Dance · ARP · .json</a>
+      <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">SLOOP Editor<i data-icon="external"></i></a></div>
+    </details>
+    <div class="studyLinks">
+      <span><b>SLOOP 2.8.5</b> · <span>Intro strumentale</span> · <a href="https://www.hooktheory.com/theorytab/view/lady-gaga/just-dance" target="_blank" rel="noopener">Hooktheory</a> · <a href="https://www.midiworld.com/search/?q=just+dance" target="_blank" rel="noopener">MIDIWorld</a> · <a href="https://music.apple.com/us/song/1440818653" target="_blank" rel="noopener">Apple Music</a></span>
+      <a href="smalltown-boy.html">Smalltown Boy<i data-icon="right"></i></a>
+    </div>
+  </main>
+  <dialog id="zoomLCD" aria-label="Display FM-1">
+    <button id="closeLCD" aria-label="Chiudi"><i data-icon="close"></i></button>
+    <canvas id="bigScreen" width="240" height="240"></canvas>
+  </dialog>
+</body>
+</html>

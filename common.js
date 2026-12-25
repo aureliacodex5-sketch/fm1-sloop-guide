@@ -52,7 +52,7 @@ if(document.querySelector('.returnMenu')){
   window.addEventListener('pagehide',()=>{
     const page=location.pathname.split('/').pop();
     const step=location.hash.match(/^#passo-(\d+)$/);
-    if(!['base.html','intermedio.html','night-intro.html','children.html','smalltown-boy.html'].includes(page)||!step||+step[1]<2)return;
+    if(!['base.html','intermedio.html','night-intro.html','children.html','smalltown-boy.html','just-dance.html'].includes(page)||!step||+step[1]<2)return;
     const lead=page==='intermedio.html'?new URLSearchParams(location.search).get('lead'):null;
     try{localStorage.setItem(resumeKey,JSON.stringify({page,step:+step[1],lead}))}catch{}
   });

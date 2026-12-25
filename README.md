@@ -11,6 +11,7 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 | --- | --- | --- |
 | Base | [Il tuo primo loop](base.html) | Batteria, basso e lead in 28 gesti |
 | Intermedio | [L’Amour Toujours](intermedio.html) | Fai entrare le quattro tracce o [programma il giro](intermedio.html#passo-1) |
+| Breve | [Just Dance](just-dance.html) | Il synth iniziale con ARP REPEAT in 8 passi |
 | Intermedio | [Children](children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
 | Intermedio | [Smalltown Boy](smalltown-boy.html) | Intro strumentale in 104 passi e 19 passi finali per il timbro del riff |
 | Avanzato | [Touch in the Night](night.html) | Segui il brano, [costruisci l’intro](night-intro.html#passo-1) e [regola il Lead 2](avanzato.html) |
@@ -22,6 +23,16 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 - Apri [Schermate](base.html?schermate=home) per sfogliare i display del simulatore e leggere la sequenza di tasti.
 - Da ogni pagina il pulsante **Menu** in alto a sinistra riporta all’indice. Quando lasci una lezione numerata dal secondo passo in poi, **Riprendi** conserva nel browser il riferimento all’ultimo passo e alla variante del lead. Il segnalibro usa la memoria locale del browser, se disponibile. Per le note e i suoni usa i comandi di salvataggio del dispositivo.
 - I collegamenti precedenti come `index.html#passo-12` e `?schermate=mix` continuano ad aprire la guida base al punto richiesto.
+
+## Lady Gaga · Just Dance
+
+[Apri la lezione](just-dance.html) e premi **Ascolta** per sentire le due battute a 119 BPM. Con **FAT LEAD**, **Questo passo** e **Suono finale** confronti lo stesso giro mentre cambi GATE, onda, rilascio ed effetti. Il tasto **90 BPM** rallenta la demo. Al [passo 8](just-dance.html#passo-8) puoi seguire i tasti illuminati o provare i cinque gruppi tenendo premuti i pulsanti del riff.
+
+Con ARP su **REPEA** e RATE su **1/8**, il firmware ripete l’ultimo tasto premuto. A ottava 0 tieni **7** per quattro colpi, **N7** per quattro, **N5** per tre, **10** per quattro e **N7** per uno. Il simulatore verifica tasti e ripetizioni a sequencer fermo. La demo automatica usa una sequenza equivalente di 16 ottavi. Suonando i pulsanti del riff azioni direttamente l’arpeggiatore di SLOOP.
+
+Scarica la [patch JSON](assets/just-dance.json) per provare il timbro. Salva il tuo lavoro, seleziona T3 a 119 BPM e usa **Library → Import → JUST DANCE → Audition** nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/). Cambia il suono della traccia selezionata. Il tempo, il pattern e le sezioni A–D rimangono invariati.
+
+Per questa interpretazione ho confrontato [l’intro](https://music.apple.com/us/song/1440818653) con [MIDIWorld](https://www.midiworld.com/search/?q=just+dance) e [Hooktheory](https://www.hooktheory.com/theorytab/view/lady-gaga/just-dance). Il suono è generato con SLOOP. Per ricreare schermate, patch e anteprima usa `python3 tools/just-dance.py /percorso/sloop-fm1` con i prerequisiti degli altri esercizi.
 
 ## Robert Miles e Bronski Beat · Due esercizi per quattro tracce
 

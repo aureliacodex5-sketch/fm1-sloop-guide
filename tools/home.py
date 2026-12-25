@@ -44,9 +44,9 @@ def meta(lang,auto=False):
             'image':image,'inLanguage':lang,'about':{'@type':'Thing','name':'SLOOP · M-VAVE FM-1'},
             'mainEntity':{'@type':'ItemList','itemListElement':[
                 {'@type':'ListItem','position':i+1,'name':name,'url':site+page+('' if auto else '?lang='+lang)}
-                for i,(page,name) in enumerate(zip(['base.html','intermedio.html','night.html','children.html','smalltown-boy.html'],
+                for i,(page,name) in enumerate(zip(['base.html','intermedio.html','night.html','children.html','smalltown-boy.html','just-dance.html'],
                     [{'it':'Il tuo primo loop','en':'Your first loop','es':'Tu primer bucle','ru':'Ваш первый луп'}[lang],
-                     'L’Amour Toujours','Touch in the Night','Children','Smalltown Boy']))]}}
+                     'L’Amour Toujours','Touch in the Night','Children','Smalltown Boy','Just Dance']))]}}
     tags.append('<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>')
     return '\n  '.join(tags)
 def render(html,lang,auto=False):
@@ -77,7 +77,7 @@ def render(html,lang,auto=False):
     if not auto:
         body=body.replace('href="index.html"',f'href="{lang}.html"')
         # Preserve the selected language when the first link is opened in another tab.
-        body=re.sub(r'href="(base|intermedio|night|night-intro|avanzato|lead|live|faq|children|smalltown-boy)\.html([?#])?',lambda m:'href="'+m[1]+'.html?lang='+lang+('&amp;' if m[2]=='?' else m[2] or ''),body)
+        body=re.sub(r'href="(base|intermedio|night|night-intro|avanzato|lead|live|faq|children|smalltown-boy|just-dance)\.html([?#])?',lambda m:'href="'+m[1]+'.html?lang='+lang+('&amp;' if m[2]=='?' else m[2] or ''),body)
     body=re.sub('(<h1 id="courseTitle">).*?(</h1>)',lambda m:m[1]+labels[lang][2]+m[2],body)
     body=re.sub('(<img src="assets/menu-fm1[^"]+"[^>]*alt=")[^"]*',lambda m:m[1]+labels[lang][3],body)
     if auto:

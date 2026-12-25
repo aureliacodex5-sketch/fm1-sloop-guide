@@ -28,6 +28,8 @@ function render(bpm,mask){
   for(let i=0;i<study.bars*8;i++)assert(seen.has(i));
   return pcm;
 }
-for(const mask of [1,2,4,8])render(study.bpm,mask);
+for(const [i,t] of study.tracks.entries()){
+  if(t.pattern.some(step=>step[4]||step[0]))render(study.bpm,1<<i);
+}
 render(90,15);
 fs.writeFileSync(process.argv[3],render(study.bpm,15));

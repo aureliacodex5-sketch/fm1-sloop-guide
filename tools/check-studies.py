@@ -1,4 +1,4 @@
-"""Check both song studies, including real browser audio and all physical cues."""
+"""Check instrumental lessons, browser audio and physical cues."""
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 from urllib.parse import urljoin, urlsplit
@@ -200,4 +200,62 @@ with sync_playwright() as pw:
         assert slug+'.html'+last in p.get_attribute('#resume','href')
         assert not errors,errors[:3]
         print(slug,count,'gestures in 4 languages, clip, audio, solo, mute, A–D, tempo, navigation and project passed',flush=True)
+    # The short lesson drives a stopped arpeggiator from the browser pads.
+    p.goto(urljoin(base,'it.html'))
+    click('.pulse + .preview')
+    wait('sample.currentTime>0 && !sample.paused')
+    assert 'just-dance' in ev('sample.src')
+    click('.pulse')
+    wait("document.querySelector('#panel')?.dataset.key==='SELECT'")
+    assert ev('study.groups.map(g=>[g.key,g.count])')==[[7,4],['N7',4],['N5',3],[10,4],['N7',1]]
+    click('#play')
+    wait("window.peak && peak()>.01 && document.querySelector('#pads .now')")
+    assert ev('playingPatch.values')==[114,1,0,18,64,10,8,114]
+    click('[data-tone=before]')
+    wait('playingPatch.values[1]===0')
+    click('#tempo')
+    wait('playingPatch.bpm===90')
+    click('#tempo')
+    p.select_option('#chapter','4')
+    wait('playingPatch.values[1]===1 && playingPatch.values[2]===0 && playingPatch.values[3]===30')
+    p.select_option('#chapter','7')
+    wait("document.querySelector('#panel').dataset.key==='N5'")
+    wait("document.querySelector('#panel').dataset.key==='10'")
+    wait("document.querySelector('#panel').dataset.key==='N7'")
+    wait("document.querySelector('#panel').dataset.key==='7'")
+    pads=p.locator('#pads button')
+    pads.first.hover()
+    p.mouse.down()
+    wait('playingPatch.note===64 && peak()>.01')
+    pads.nth(1).hover()
+    wait("playingPatch.note===68 && peak()>.01 && document.querySelector('#panel').dataset.key==='N7'")
+    p.mouse.up()
+    wait("peak()===0 && !document.querySelector('#pads .active')")
+    click('#play')
+    wait("peak()>.01 && document.querySelector('#pads .now')")
+    click('#play')
+    click('#screen')
+    assert p.is_visible('#zoomLCD[open]')
+    click('#closeLCD')
+    click('.project summary')
+    with p.expect_download() as save:
+        click('.project [download]')
+    patch=json.loads(Path(save.value.path()).read_text())
+    assert patch['p'][17:21]==[6,1,1,114] and patch['p'][63:65]==[1,0] and 'steps' not in patch
+    click('.returnMenu')
+    p.wait_for_selector('#resume')
+    assert 'just-dance.html#passo-8' in p.get_attribute('#resume','href')
+    for lang in ['it','en','ru','es']:
+        p.goto(urljoin(base,'just-dance.html?lang='+lang))
+        assert ev('document.documentElement.lang')==lang
+        for width in [320,390,780,890,1366]:
+            p.set_viewport_size(dict(width=width,height=864))
+            ev('document.fonts.ready')
+            for n in range(8):
+                ev(f'goStep=>{{const s=document.querySelector("#chapter");s.selectedIndex=goStep;s.onchange()}}',n)
+                assert ev("$('#panel').dataset.screen===String(study.steps[$('#chapter').selectedIndex].at(-1).screen)")
+                assert ev("document.documentElement.scrollWidth<=innerWidth && !$$('.navigate button,#copy,#pads button').some(b=>b.scrollWidth>b.clientWidth+1)"),(lang,width,n)
+                assert ev("$('#instruction').innerText.length>40")
+    assert not errors,errors[:3]
+    print('Just Dance, 8 steps, 4 languages, comparison, ARP keys, playback, download and resume passed')
     b.close()

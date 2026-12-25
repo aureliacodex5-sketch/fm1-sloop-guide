@@ -206,6 +206,11 @@ int main(int argc,char **argv){
         char *op=strtok(line," "),*v=strtok(NULL,"\n");
         int a=v?atoi(v):0, seq=0,keep=0;
 #ifdef STUDY_CAPTURE
+        if(!strcmp(op,"riff")){
+            assert(song.sel==2 && !song.playing);
+            FILE *f=export_tracks();fprintf(f,"]}\n");fclose(f);
+            return 0;
+        }
         if(!strcmp(op,"snapshot")){
             FILE *f=export_tracks();fprintf(f,"]}\n");fclose(f);
             mixer_tiles();
@@ -228,7 +233,29 @@ int main(int argc,char **argv){
             }
             return 0;
         }
-        if(!strcmp(op,"ops")){
+        if(!strcmp(op,"hold-key")){
+            // REPEAT also runs with the transport stopped. Check the real
+            // key matrix, octave and attacks before creating the demo row.
+            int pad,note,repeats;
+            assert(sscanf(v,"%d %d %d",&pad,&note,&repeats)==3);
+            assert(song.sel==2 && !song.playing && TSEL->p[P_AMODE]==AM_REPEAT);
+            fm1_in.notes=1u<<pad;
+            int attacks=0,previous=0;
+            const int duration=FS*30*repeats/(song.g[G_BPM]*22*CTL);
+            for(int j=0;j<duration;j++){
+                frame();
+                int n=TSEL->arp_note;
+                if(n && !previous)attacks++;
+                assert(!n || n==note);
+                previous=n;
+            }
+            assert(attacks==repeats);
+            fm1_in.notes=0;frames(4);assert(!TSEL->arp_note);
+            continue;
+        }
+        if(!strcmp(op,"arp")){
+            tap(B_ARP);frames(8);assert(!strcmp(cur_page()->title,"ARP"));
+        }else if(!strcmp(op,"ops")){
             tap(B_EDIT);frames(8);
             if(!strcmp(cur_page()->title,"EDIT 2"))turn(EN_SELECT,-1);
             assert(!strcmp(cur_page()->title,"EDIT 1"));
@@ -242,7 +269,7 @@ int main(int argc,char **argv){
             // Read the actual label and value from the selected engine.
             int knob,base,target;
             assert(sscanf(v,"%d %d %d",&knob,&base,&target)==3);
-            assert((song.sel==2 && (!strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO"))) ||
+            assert((song.sel==2 && (!strcmp(sound(),"FAT LEAD") || !strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO"))) ||
                    (song.sel==1 && !strcmp(sound(),"NYLON GTR")) ||
                    (song.sel==0 && !strcmp(sound(),"SAW BASS")));
             int home=ui.home || cur_page()->scope==SC_TRK;
