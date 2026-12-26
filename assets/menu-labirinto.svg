@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 224 220">
+  <defs>
+    <linearGradient id="frame" x2="0.5" y2="1"><stop stop-color="#455652"/><stop offset="1" stop-color="#111d20"/></linearGradient>
+    <linearGradient id="glow"><stop stop-color="#92fdd6"/><stop offset="1" stop-color="#29ccc6"/></linearGradient>
+    <g id="knob"><circle r="16" cy="3" fill="#060c0e"/><circle r="15" fill="#9fadae"/><circle r="13" fill="#f3f5ec"/><path d="M0 -13V-5" stroke="#1b2b30" stroke-width="3.5"/></g>
+  </defs>
+  <rect x="11" y="12" width="202" height="202" rx="22" fill="#0c1618"/>
+  <rect x="11" y="6" width="202" height="202" rx="22" fill="url(#frame)" stroke="#19282b" stroke-width="3"/>
+  <rect x="25" y="20" width="174" height="122" rx="11" fill="#0a1a1e" stroke="#608783"/>
+  <path d="M41 122V36H183V125H61V55H163V104H81V75H143V85H103" fill="none" stroke="url(#glow)" stroke-linejoin="round" stroke-linecap="round" stroke-width="6"/>
+  <circle cx="41" cy="122" r="7" fill="#ff8247"/><circle cx="103" cy="85" r="6" fill="#ff8247"/>
+  <use href="#knob" transform="translate(46 174) rotate(-52)"/><use href="#knob" transform="translate(90 174) rotate(44)"/><use href="#knob" transform="translate(134 174) rotate(95)"/>
+  <rect x="164" y="160" width="28" height="30" rx="6" fill="#101819"/><rect x="164" y="157" width="28" height="27" rx="5" fill="#ff803f"/><path d="M175 164L184 170 175 177Z" fill="#1e2827"/>
+</svg>

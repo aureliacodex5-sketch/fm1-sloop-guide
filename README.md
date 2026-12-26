@@ -14,6 +14,7 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 | Breve | [Just Dance](just-dance.html) | Il synth iniziale con ARP REPEAT in 8 passi |
 | Intermedio | [Children](children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
 | Intermedio | [Smalltown Boy](smalltown-boy.html) | Intro strumentale in 104 passi e 19 passi finali per il timbro del riff |
+| Intermedio | [Discolabirinto](discolabirinto.html) | Synth in 7/4, basso, batteria e lead con effetti dal vivo |
 | Avanzato | [Touch in the Night](night.html) | Segui il brano, [costruisci l’intro](night-intro.html#passo-1) e [regola il Lead 2](avanzato.html) |
 
 - Al primo accesso la guida usa la prima lingua del browser fra **Italiano, English, Русский ed Español**. Se nessuna è disponibile, usa l’inglese. Il selettore in alto permette di cambiare lingua e ricordare la scelta. Durante una lezione numerata puoi cambiarla e restare sullo stesso passo. Le etichette dei tasti e del display seguono quelle del firmware.
@@ -23,6 +24,25 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 - Apri [Schermate](base.html?schermate=home) per sfogliare i display del simulatore e leggere la sequenza di tasti.
 - Da ogni pagina il pulsante **Menu** in alto a sinistra riporta all’indice. Quando lasci una lezione numerata dal secondo passo in poi, **Riprendi** conserva nel browser il riferimento all’ultimo passo e alla variante del lead. Il segnalibro usa la memoria locale del browser, se disponibile. Per le note e i suoni usa i comandi di salvataggio del dispositivo.
 - I collegamenti precedenti come `index.html#passo-12` e `?schermate=mix` continuano ad aprire la guida base al punto richiesto.
+
+## Subsonica · Discolabirinto
+
+[Apri la lezione](discolabirinto.html) e premi **Ascolta**. Questo esercizio sull’intro di [Discolabirinto](https://www.youtube.com/watch?v=vUN7mKUQjqs) inizia con il synth ANALOG su T1. Al secondo giro entra la batteria 909 su T4. Al terzo si aggiunge il basso FM su T2. Il quarto mantiene tutte e tre le tracce. Ho adattato la batteria e gli ingressi per l’esercizio. Per la parte di basso ho preso come riferimento [l’ingresso a 1:35 nel video dei Subsonica](https://www.youtube.com/watch?v=2hS51HKWghI&t=95s). T3 resta libera. Confronta **SAW BASS** e **Suono finale**. Al [passo 9](discolabirinto.html#passo-9) tieni premuto il tasto 7 e ascolta il filtro che si muove.
+
+Dal [passo 10](discolabirinto.html#passo-10) programmi il primo giro su T1. A 128 BPM ogni gruppo di quattro sedicesimi dura un battito. Sette gruppi formano un giro di 28 passi. Nella demo le note gravi del riff di T1 cambiano da Mi a Sol, Do e Si. Sul quarto giro il Mi alto dura due sedicesimi al posto del cambio rapido Re–Mi.
+
+Nel [mixer](discolabirinto.html#basso) premi **Batteria → basso**. Dopo sette battiti di sola batteria, T2 suona il giro completo su Mi1, Sol1, Do2 e Si1. La griglia mostra le due note di ciascun battito. Il trattino indica una pausa. Tocca T1 per aggiungere il riff. Per ascoltare soltanto il basso, spegni T4 dopo l’ingresso di T2.
+
+Dal [passo 22](discolabirinto.html#passo-22) prepara **FM BASS** su T2 con **14 passi da 1/8**. Scendi di un’ottava e scegli Mi1 col bianco 7. Scrivi i passi **1, 2, 4, 6, 8, 10, 12, 14**. Ripristina l’ottava e scegli Mi2 con lo stesso tasto. Scrivi i passi **3, 9, 13**. Il basso sale di un’ottava sui battiti 2, 5 e 7 e torna subito giù. Lascia vuoti i passi 5, 7 e 11. Imposta **GATE 90%**. Ai passi 25 e 26 regola **IDX 44%**, **FILT LP89%**, **GLD 120ms** e **GLMOD TIME**. La demo e i file SONG usano SLIDE sul passo 14 per approssimare il cambio di nota fra le frasi. Il loop di esercizio resta in Mi.
+
+Al [passo 31](discolabirinto.html#passo-31) tieni **GLO**, tocca **2** e **4** per silenziare basso e batteria, poi rilascia **GLO** e premi **PLAY**. Conta sette battiti per giro. Alla fine del primo giro premi **GLO + 4** per far entrare la batteria. Alla fine del secondo premi **GLO + 2** per aggiungere il basso. La demo e il file completo eseguono gli ingressi e i cambi di nota automaticamente.
+
+Nella [sezione interattiva](discolabirinto.html#phrase) scegli **Suona tu** per sostituire il riff automatico. Suona da solo il primo giro. La batteria entra al secondo e il basso al terzo. Nel mixer premi **1** (lead), **4** (batteria) o **2** (basso), oppure tocca una traccia. Il primo tocco passa al mix manuale e mantiene la scelta ai cambi di giro. **Tutte attive** abilita i tre strumenti anche dal primo battito. Con **Ingressi automatici** riprendi la scaletta senza fermarti. Suona con i tasti **A S D F G H** oppure con i sei pulsanti a schermo. Tieni premuto **D** mentre muovi **CUT**, poi prova **RES**, **CHO**, **DLY** e **REV**. I controlli funzionano anche sul riff automatico. **Ripristina suono** recupera il timbro finale. Le modifiche nella pagina lasciano invariati i file scaricabili.
+
+- Per il [solo timbro](assets/discolabirinto.json), scegli **Library → Import → Audition** in SLOOP Editor. Completa LEVEL 66 e FILT HP73% sul dispositivo ai passi 2 e 7. Audition conserva questi parametri della traccia.
+- Per [tre tracce complete](assets/discolabirinto-live.sloopsong) esporta prima il tuo lavoro. Anche questo file sostituisce il loop e le sezioni A–D. In LOOP ripeti il giro in Mi con tutte le parti e gestisci i mute con **GLO + 1, 4 o 2**. In SONG suonano tutte le parti in tutti e quattro i giri. Per mantenere la selezione fra sezioni usa **GLO + 5** (lead), **GLO + 8** (batteria) e **GLO + 6** (basso). Sono i tasti SOLO, puoi combinarli. Disattiva tutti i SOLO per tornare alle tre tracce.
+- Per [tutta l’intro con ingressi automatici](assets/discolabirinto.sloopsong), esporta prima il tuo brano. Il caricamento sostituisce il loop e le sezioni A–D. In modalità SONG le sezioni occupano 2 + 2 + 2 + 1 battute da quattro quarti. I 112 passi seguono le quattro frasi in 7/4 senza aggiungere pause.
+- Per rigenerare schermate, patch e file del brano usa `python3 tools/discolabirinto.py /percorso/sloop-fm1` con SLOOP 2.8.5.
 
 ## Lady Gaga · Just Dance
 

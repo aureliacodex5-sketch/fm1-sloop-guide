@@ -99,7 +99,7 @@
       const data=JSON.parse(localStorage.getItem(resumeKey));
       if(!data)return;
       const {page,step,lead}=data;
-      const course=['base.html','intermedio.html','night-intro.html','children.html','smalltown-boy.html','just-dance.html'].indexOf(page);
+      const course=['base.html','intermedio.html','night-intro.html','children.html','smalltown-boy.html','just-dance.html','discolabirinto.html'].indexOf(page);
       if(course<0||!Number.isInteger(step)||step<2||step>500)return;
       const variant=course===1&&['arpeggio','intro','modifica'].includes(lead)?'?lead='+lead:'';
       resume.href=page+variant+'#passo-'+step;

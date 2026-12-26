@@ -206,8 +206,36 @@ int main(int argc,char **argv){
         char *op=strtok(line," "),*v=strtok(NULL,"\n");
         int a=v?atoi(v):0, seq=0,keep=0;
 #ifdef STUDY_CAPTURE
-        if(!strcmp(op,"riff")){
-            assert(song.sel==2 && !song.playing);
+        if(!strcmp(op,"riff-play")){
+            tap(B_PLAY);frames(3);assert(song.playing==a);
+            tile(i,0);continue;
+        }
+        if(!strcmp(op,"riff-unmute")){
+            // Toggle T4 at the first wrap, then T2 at the next wrap.
+            assert(song.sel==0 && !song.solo && song.playing && (a==4 || a==2));
+            assert(!trk_silent(TSEL) && trk_silent(&trk[1]));
+            assert(!!trk_silent(TDRUM)==(a==4));
+            press(B_GLO);frames(26);
+            for(int n=0;n<230 && TSEL->seq_idx!=27;n++)frame();
+            assert(TSEL->seq_idx==27);
+            key(white[a]);tile(i,0);
+            release(B_GLO);frames(10);
+            assert(!trk_silent(TDRUM) && !!trk_silent(&trk[1])==(a==4));
+            assert(TSEL->seq_idx<2 && trk[1].seq_idx==0 && TDRUM->seq_idx==0);
+            continue;
+        }
+        if(!strcmp(op,"disco")){
+            char path[512];snprintf(path,sizeof path,"%s/cutoff.txt",outdir);
+            FILE *labels=fopen(path,"w");assert(labels);
+            for(int n=0;n<=127;n++){
+                char val[24];const char *unit;
+                param_format(&ENGINES[TSEL->eng_req]->edit[4],n,val,&unit);
+                fprintf(labels,"%s %s\n",val,unit);
+            }
+            fclose(labels);
+        }
+        if(!strcmp(op,"riff") || !strcmp(op,"disco")){
+            assert(song.sel==(!strcmp(op,"disco")?0:2) && !song.playing);
             FILE *f=export_tracks();fprintf(f,"]}\n");fclose(f);
             return 0;
         }
@@ -261,6 +289,15 @@ int main(int argc,char **argv){
             assert(!strcmp(cur_page()->title,"EDIT 1"));
         }else if(!strcmp(op,"mod")){
             turn(EN_SELECT,1);assert(!strcmp(cur_page()->title,"EDIT 2"));
+        }else if(!strcmp(op,"lfo")){
+            tap(B_LFO);frames(8);assert(!strcmp(cur_page()->title,"LFO"));
+        }else if(!strcmp(op,"next-page")){
+            turn(EN_SELECT,1);assert(!strcmp(cur_page()->title,v));
+        }else if(!strcmp(op,"recall-fx")||!strcmp(op,"recall-seq")||!strcmp(op,"recall-edit")){
+            int button=!strcmp(op,"recall-fx")?B_FX:!strcmp(op,"recall-seq")?B_SEQ:B_EDIT;
+            tap(button);frames(8);
+            if(strcmp(cur_page()->title,v))fprintf(stderr,"%s: expected %s, got %s\n",op,v,cur_page()->title);
+            assert(!strcmp(cur_page()->title,v));
         }else if(!strcmp(op,"echo")){
             turn(EN_SELECT,5);assert(!strcmp(cur_page()->title,"DLY"));
         }else if(!strcmp(op,"room")){
@@ -270,7 +307,7 @@ int main(int argc,char **argv){
             int knob,base,target;
             assert(sscanf(v,"%d %d %d",&knob,&base,&target)==3);
             assert((song.sel==2 && (!strcmp(sound(),"FAT LEAD") || !strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO"))) ||
-                   (song.sel==1 && !strcmp(sound(),"NYLON GTR")) ||
+                   (song.sel==1 && (!strcmp(sound(),"NYLON GTR") || !strcmp(sound(),"FM BASS"))) ||
                    (song.sel==0 && !strcmp(sound(),"SAW BASS")));
             int home=ui.home || cur_page()->scope==SC_TRK;
             int id=home?P_LEVEL:cur_page()->id[knob-1];
@@ -372,7 +409,7 @@ int main(int argc,char **argv){
                 int k=atoi(s);key(white[k]);frames(4);tile(i,++count);
             }
             release(B_SEQ);frames(16);continue;
-        }else if(!strcmp(op,"level"))turn(EN_K2,a-TSEL->p[P_LEVEL]);
+        }else if(!strcmp(op,"level"))turn(EN_K2,a-(is_drum(TSEL)?song.g[G_DRLVL]:TSEL->p[P_LEVEL]));
         else if(!strcmp(op,"notes")){
             tap(B_SEQ);frames(8);
 #if defined(NIGHT_CAPTURE) || defined(STUDY_CAPTURE)

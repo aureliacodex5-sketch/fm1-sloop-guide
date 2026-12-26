@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>Discolabirinto · Subsonica · SLOOP FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/discolabirinto-lcd.webp" as="image" id="atlas">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="language.css">
+  <link rel="stylesheet" href="study.css">
+  <link rel="stylesheet" href="just-dance.css">
+  <link rel="stylesheet" href="discolabirinto.css">
+  <script defer src="translations.js"></script>
+  <script defer src="language.js"></script>
+  <script defer src="common.js"></script>
+  <script defer src="lessons.js"></script>
+  <script defer src="panel.js"></script>
+  <script defer src="lab-engine.js"></script>
+  <script defer src="lab-audio.js"></script>
+  <script defer src="discolabirinto-data.js"></script>
+  <script defer src="patch.js"></script>
+  <script defer src="discolabirinto.js"></script>
+</head>
+<body class="disco">
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <a class="openFaq" href="faq.html"><i data-icon="undo"></i>Se sbagli</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview">
+      <div>
+        <p class="byline">Subsonica <span>·</span> <span>Synth in 7/4</span></p>
+        <h1>Discolabirinto</h1>
+      </div>
+      <div class="controls">
+        <a class="toLive" href="#phrase">Suona tu</a>
+        <button id="tempo" aria-pressed="false"><i data-icon="tempo"></i>90 BPM</button>
+        <button id="play"><i data-icon="play"></i>Ascolta</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="instrument">
+        <div class="desk">
+          <canvas width="1880" height="1170" id="panel" data-notes role="img" aria-label="FM-1. I tasti bianchi in basso vanno da 1 a 16. N1 – N11 sono i tasti neri."></canvas>
+        </div>
+        <div class="legend">
+          <span><i></i>Tieni premuto</span><span><i></i>Tocca o gira</span>
+          <button id="screen"><i data-icon="expand"></i>Display FM-1</button>
+        </div>
+        <div id="compare" role="group" aria-label="Confronta il suono">
+          <button data-tone="before">SAW BASS</button>
+          <button data-tone="step">Questo passo</button>
+          <button data-tone="after">Suono finale</button>
+        </div>
+        <p hidden id="audioError" role="alert">Audio non disponibile</p>
+      </div>
+      <section class="studyCard" aria-label="Passo per passo">
+        <div class="progressHead">
+          <select id="chapter" aria-label="Passo per passo"></select>
+          <span id="counter"></span>
+        </div>
+        <input id="scrub" aria-label="Passo per passo" type="range" min="1" value="1">
+        <div id="copy" aria-live="polite">
+          <p id="topic"></p>
+          <h2 id="stepName"></h2>
+          <p id="instruction"></p>
+          <p id="tip"></p>
+          <a id="resetHelp" href="base.html#passo-28-aiuto-4-1">Come iniziare un nuovo loop</a>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="replay" aria-label="Ripeti l’animazione" title="Ripeti l’animazione"><i data-icon="replay"></i></button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section id="phrase" aria-labelledby="phraseTitle">
+      <div class="phraseHead">
+        <h2 id="phraseTitle">Suona il riff</h2>
+        <span id="meter"></span>
+      </div>
+      <div class="liveRow">
+        <div class="mode" role="group" aria-label="Lead">
+          <button id="autoLead" aria-pressed="true">Riff automatico</button>
+          <button id="yourLead" aria-pressed="false">Suona tu</button>
+        </div>
+        <button id="livePlay"></button>
+      </div>
+      <div class="mixLine" id="basso">
+        <h3>Mixer live</h3>
+        <button id="allParts"><i data-icon="sound"></i>Tutte attive</button>
+        <button id="bassEntry" aria-pressed="false"><i data-icon="play"></i><span>Batteria → basso</span></button>
+        <label><input id="autoMix" type="checkbox" checked> <span>Ingressi automatici</span></label>
+      </div>
+      <p id="liveStatus" aria-live="polite"></p>
+      <div class="parts" role="group" aria-label="Tracce" aria-describedby="mixHelp">
+        <button data-part="0" aria-keyshortcuts="1"><span>T1 · <span>Lead</span></span></button>
+        <button data-part="3" aria-keyshortcuts="4"><span>T4 · <span>Batteria</span></span></button>
+        <button data-part="1" aria-keyshortcuts="2"><span>T2 · <span>Basso</span></span></button>
+      </div>
+      <p id="mixHelp">Tocca una traccia o premi 1, 4 o 2 per accenderla o spegnerla. Riattiva «Ingressi automatici» per seguire di nuovo il brano.</p>
+      <div class="rollHead">
+        <label><input id="firstOnly" type="checkbox"> <span>Ripeti solo il primo giro</span></label>
+        <span id="cycle"></span>
+      </div>
+      <div id="seven"></div>
+      <p id="bassHelp" hidden>Ogni coppia vale un battito. Il trattino è una pausa. Sui battiti 2, 5 e 7 il basso sale di un’ottava e torna subito giù.</p>
+      <div id="pads"></div>
+      <p id="riffHelp">Ogni gruppo vale un battito. I numeri indicano i tasti bianchi, i trattini prolungano la nota. Tocca i sei tasti qui sopra per provare il suono.</p>
+      <div class="liveHead">
+        <h2>Filtro ed effetti</h2>
+        <button id="resetLead"><i data-icon="replay"></i>Ripristina suono</button>
+      </div>
+      <div class="liveKnobs">
+        <fieldset><legend>EDIT · FILTER 3/5</legend>
+          <label>CUT <output for="cut"></output><input id="cut" type="range" min="0" max="127" data-param="67"><small>KNOB 2</small></label>
+          <label>RES <output for="res"></output><input id="res" type="range" min="0" max="127" data-param="68"><small>KNOB 3</small></label>
+        </fieldset>
+        <fieldset><legend>FX 1/7</legend>
+          <label>CHO <output for="cho"></output><input id="cho" type="range" min="0" max="127" data-param="34"><small>KNOB 2</small></label>
+          <label>DLY <output for="dly"></output><input id="dly" type="range" min="0" max="127" data-param="35"><small>KNOB 3</small></label>
+          <label>REV <output for="rev"></output><input id="rev" type="range" min="0" max="127" data-param="36"><small>KNOB 4</small></label>
+        </fieldset>
+      </div>
+      <p>Tieni premuto D per il Mi basso e muovi CUT. Prova DLY al 30% per sentire l’eco. Le modifiche restano nella demo.</p>
+    </section>
+    <details class="project">
+      <summary><i data-icon="download"></i>Scarica il suono o tutta l’intro</summary>
+      <p>Solo suono. Su T1 apri Library → Import in SLOOP Editor, scegli il JSON e premi Audition su LABIRINTO. Imposta LEVEL 66 e FILT HP73% a mano come ai passi 2 e 7. La sequenza resta intatta.</p>
+      <p><strong>Il caricamento sostituisce il giro corrente, le sezioni A–D e il loro ordine. Il download lascia intatto lo strumento.</strong></p>
+      <p><strong>Live · Tre tracce complete</strong></p>
+      <p>In LOOP ripeti il giro in Mi. Tieni GLO e tocca 1 per il lead, 4 per la batteria o 2 per il basso. Ripeti il gesto per riattivare la traccia.</p>
+      <p>In SONG le tre tracce suonano per tutti e quattro i giri. Per scegliere quali sentire anche al cambio di sezione, tieni GLO e usa i tasti SOLO 5, 8 e 6 rispettivamente per lead, batteria e basso. Disattiva tutti i SOLO per tornare al mix completo.</p>
+      <p><strong>Intro con ingressi automatici</strong></p>
+      <p>Primo giro solo synth, secondo con batteria, terzo e quarto anche con il basso.</p>
+      <p>Intro completa. Prima esporta il tuo lavoro. Via USB usa Song &amp; sections → Load a song file. A musica ferma passa da LOOP a SONG con SAVE + 13, poi premi PLAY. Il giro A → B → C → D dura circa 13 secondi.</p>
+      <div><a href="assets/discolabirinto.json" download="discolabirinto.json"><i data-icon="download"></i>LABIRINTO.json</a>
+      <a href="assets/discolabirinto.sloopsong" download="discolabirinto.sloopsong"><i data-icon="download"></i>Discolabirinto.sloopsong</a>
+      <a href="assets/discolabirinto-live.sloopsong" download="Discolabirinto-Live.sloopsong"><i data-icon="download"></i>Discolabirinto-Live.sloopsong</a>
+      <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">SLOOP Editor<i data-icon="external"></i></a></div>
+    </details>
+    <div class="studyLinks">
+      <span><b>SLOOP 2.8.5</b> · <span>Intro strumentale</span> · <a href="https://www.youtube.com/watch?v=vUN7mKUQjqs" target="_blank" rel="noopener">Subsonica · Microchip emozionale</a> · <a href="https://www.youtube.com/watch?v=2hS51HKWghI&amp;t=95s" target="_blank" rel="noopener">Video · 1:35</a></span>
+      <a href="just-dance.html">Just Dance<i data-icon="right"></i></a>
+    </div>
+  </main>
+  <dialog id="zoomLCD" aria-label="Display FM-1">
+    <button id="closeLCD" aria-label="Chiudi"><i data-icon="close"></i></button>
+    <canvas id="bigScreen" width="240" height="240"></canvas>
+  </dialog>
+</body>
+</html>

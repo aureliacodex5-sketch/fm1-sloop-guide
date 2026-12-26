@@ -1,0 +1,119 @@
+body.disco{--light:#daf5ee;--accent:#006865}
+.disco .overview{flex-wrap:wrap}
+.disco #pads{grid-template-columns:repeat(6,1fr)}
+.disco #pads button{align-items:center}
+.rollHead{display:flex;align-items:center;justify-content:space-between;margin:12px 0;font-size:14px;gap:6px;flex-wrap:wrap}
+.rollHead label,.mixLine label{display:flex;align-items:center;gap:6px;cursor:pointer}
+.rollHead input,.mixLine input{width:17px;height:17px;accent-color:var(--accent)}
+#cycle{font:700 13px var(--mono);color:var(--accent)}
+#seven{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:6px 0 15px}
+#seven div{background:#f3f2ef;border-radius:10px;padding:4px;display:grid;grid-template-columns:repeat(4,1fr);gap:1px}
+#seven b{grid-column:span 4;text-align:center;padding:1px 0 5px;color:var(--quiet);font:700 12px var(--mono)}
+#seven span{border-radius:5px;font:700 14px/30px var(--mono);text-align:center;color:#646560}
+#seven .hit{background:var(--light);color:var(--accent)}
+#seven .beat b{color:var(--accent)}
+#seven .target{box-shadow:inset 0 0 0 2px var(--accent)}
+#seven .now{box-shadow:none;background:var(--orange);color:var(--ink)}
+.disco .project a{overflow-wrap:anywhere}
+@media(max-width:840px){
+ #seven{grid-template-columns:repeat(4,1fr);gap:5px}
+ #seven span{font-size:12px}
+ .disco #pads{grid-template-columns:repeat(3,1fr)}
+ .disco #pads button{flex-direction:row}
+}
+@media(max-width:440px){
+ .disco .overview{align-items:center;justify-content:space-between}
+ .disco h1{font-size:30px}
+ .disco .controls{width:100%;flex-direction:row;gap:8px;margin:6px 0}
+ .disco .controls button{flex:1;height:40px;font-size:14px}
+ #seven div{padding:3px 1px}
+ #seven span{font-size:11px;line-height:26px}
+ .disco #phrase h2{font-size:15px}
+}
+
+.disco #phrase{scroll-margin-top:12px}
+.toLive{font-size:15px;font-weight:700;color:var(--accent);padding:10px 6px}
+.toLive:hover{text-decoration:underline}
+.liveRow,.liveHead,.parts,.mode,.pulses{display:flex;align-items:center}
+.liveRow,.liveHead{justify-content:space-between;margin:12px 0 8px;gap:8px;flex-wrap:wrap}
+.liveRow button,.parts button,#resetLead{border-radius:10px;font-size:14px;min-height:40px;padding:8px 14px;gap:8px}
+.mode{background:#f3f2ef;border-radius:12px;padding:3px;gap:3px}
+.mode [aria-pressed=true]{background:var(--accent);color:white}
+#livePlay{background:var(--ink);color:#fff}
+#livePlay svg{width:15px;color:#ff915d}
+.mixLine{display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin:15px 0 6px;font-size:14px}
+.mixLine h3{margin:0;font-size:16px;letter-spacing:-.03em}
+.mixLine label{font-weight:700;color:var(--accent)}
+#allParts,#bassEntry{gap:6px;border-radius:8px;min-height:36px;font-size:13px;padding:6px 12px;color:var(--accent);background:var(--light)}
+#allParts svg,#bassEntry svg{width:15px}
+#bassEntry{margin-right:auto}
+#bassEntry[aria-pressed=true]{background:var(--accent);color:white}
+#basso{scroll-margin-top:70px}
+#seven.bass span{grid-column:span 2}
+#seven.bass span:nth-of-type(even){display:none}
+#seven.bass span.upper:not(.now){background:#b4e4db}
+#phrase #bassHelp{font-size:13px;margin:6px 0 14px}
+
+.mixLine h3{margin-right:5px}
+@media(max-width:500px){
+  .mixLine h3{width:100%}
+  .mixLine label{width:100%;margin-bottom:4px}
+  #allParts,#bassEntry{padding:6px 8px;font-size:12px}
+}
+.parts{gap:10px;margin:10px 0 6px}
+#phrase #mixHelp{font-size:13px;margin:6px 0 14px}
+[data-part="0"] .pulses{gap:1px}
+.parts button{flex:1;background:#f3f2ef;color:var(--quiet);border:1px solid transparent;flex-wrap:wrap;justify-content:start;min-width:0}
+.parts [aria-pressed=true]{color:var(--accent);background:#effaf7;border-color:#c8e8df}
+.parts button>span:first-child{display:flex}
+.parts svg{width:16px}
+.pulses{flex:1;align-items:end;gap:3px;min-width:116px;height:20px;margin-left:12px}
+.pulses i{background:currentColor;opacity:.13;height:25%;flex:1;border-radius:2px}
+.pulses i.hit{opacity:.79;height:68%}
+.pulses i.accent{opacity:1;height:100%}
+.pulses i.hat{opacity:.52;height:40%}
+.pulses i.now{opacity:1;background:var(--orange)}
+[data-part][aria-pressed=false] .pulses{opacity:.32}
+.disco #pads small{font:700 12px var(--mono);opacity:.7}
+.liveHead{border-top:1px solid var(--line);margin-top:16px;padding-top:10px}
+#resetLead{background:var(--light);color:var(--accent)}
+#resetLead svg{width:15px}
+.liveKnobs{display:grid;grid-template-columns:2fr 3fr;gap:12px;margin:6px 0 10px}
+.liveKnobs fieldset{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;border:1px solid var(--line);border-radius:14px;min-width:0;padding:12px 16px}
+.liveKnobs fieldset+fieldset{grid-template-columns:repeat(3,minmax(0,1fr))}
+.liveKnobs legend,.liveKnobs small{font:700 12px var(--mono);color:var(--quiet)}
+.liveKnobs legend{padding:0 6px}
+.liveKnobs label{font:700 14px var(--mono);min-width:0;cursor:pointer}
+.liveKnobs output{float:right;color:var(--accent);white-space:nowrap}
+.liveKnobs input{width:100%;height:32px;accent-color:var(--accent);cursor:ew-resize;touch-action:none;display:block;margin:0}
+@media(max-width:840px){
+  .liveKnobs{grid-template-columns:1fr}
+  .liveKnobs fieldset{padding:8px 12px;gap:14px}
+  .pulses{margin-left:0;min-width:0;flex-basis:100%}
+  .parts button{column-gap:5px;row-gap:2px}
+}
+@media(max-width:540px){
+  .liveRow button,.parts button,#resetLead,.toLive{font-size:13px;padding:7px 9px;min-height:38px;gap:5px}
+  .mode{flex:1}
+  .mode button{flex:auto}
+  .parts{gap:5px}
+  .mixLine,.rollHead{font-size:13px}
+  .parts button{font-size:12px;padding:7px;column-gap:4px}
+  .parts button>span:nth-child(2){flex:1;text-align:left;overflow-wrap:anywhere}
+  .parts button svg{width:14px}
+  .parts button>span:first-child{align-self:flex-start}
+  .pulses{gap:2px}
+  .liveKnobs label{font-size:13px}
+  .liveKnobs fieldset{gap:10px}
+  .disco .controls{width:100%;flex-direction:row;gap:6px}
+  .disco .controls button{padding:0 10px;flex:1;font-size:13px}
+  .disco #pads button{gap:4px}
+}
+@media(max-width:390px){
+  .liveRow button,.parts button,#resetLead,.toLive,.disco .controls button{font-size:12px;padding:6px}
+  .parts button{padding:6px 4px;column-gap:3px;font-size:11px}
+  .mixLine label,#phrase #mixHelp{font-size:12px}
+  .liveKnobs label{font-size:12px}
+  .liveKnobs fieldset{padding:8px}
+  .liveKnobs legend,.liveKnobs small{font-size:11px}
+}

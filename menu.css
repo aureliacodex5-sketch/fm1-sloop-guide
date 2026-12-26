@@ -235,6 +235,7 @@
   .teaser .courseInfo{padding-right:48px}
   .preview{right:9px}
 }
+.course.disco{--shade:#00696a;--high:#ccf7ee;--low:#63c9c4;--angle:7deg}
 .course.pulse{--shade:#6438ae;--high:#efe5ff;--low:#b494f7;--angle:-7deg}
 @media(min-width:666px){
   .moreSongs{grid-template-columns:repeat(3,minmax(0,1fr))}

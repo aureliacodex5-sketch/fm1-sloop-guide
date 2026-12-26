@@ -6,6 +6,8 @@ cp assets/lcd/*.webp public/assets/lcd/
 cp assets/menu-* assets/og-fm1-*.jpg public/assets/
 cp translations.js language.js language.css public/
 cp menu.css menu.js faq.css faq.js faq-topics.js faq-data.js faq-steps.js public/
+cp patch.js discolabirinto{.js,-data.js,.css} public/
+cp assets/discolabirinto{.json,-lcd.webp,.sloopsong,-live.sloopsong} public/assets/
 cp just-dance.css just-dance.js just-dance-data.js public/
 cp assets/just-dance{.json,-lcd.webp} public/assets/
 cp study.css study.js children-data.js smalltown-boy-data.js public/
@@ -47,11 +49,11 @@ for path in (root/'assets').glob('fm1-*.mid'):
     key = sha256(path.read_bytes()).hexdigest()[:12]
     script = script.replace(path.name+"'",path.name+'?v='+key+"'")
 dance.write_text(script)
-for page in ('just-dance.html','children.html','smalltown-boy.html','faq.html','base.html','live.html','avanzato.html','night-intro.html','night.html','lead.html','intermedio.html','index.html'):
+for page in ('discolabirinto.html','just-dance.html','children.html','smalltown-boy.html','faq.html','base.html','live.html','avanzato.html','night-intro.html','night.html','lead.html','intermedio.html','index.html'):
     html = Path(page).read_text()
     if page != 'index.html':
         html = html.replace('<html lang="it">','<html lang="it" data-localized-menu>')
-    for path in [*(root/'assets').glob('menu-*'),*(root/'assets').glob('fm1-*.mid'),*(root/'assets').glob('touch-in-the-night.*'),*(root/'assets').glob('*-lcd.webp'),*(root/'assets').glob('*.sloopsong'),root/'assets/just-dance.json']:
+    for path in [*(root/'assets').glob('menu-*'),*(root/'assets').glob('fm1-*.mid'),*(root/'assets').glob('touch-in-the-night.*'),*(root/'assets').glob('*-lcd.webp'),*(root/'assets').glob('*.sloopsong'),root/'assets/just-dance.json',root/'assets/discolabirinto.json']:
         key = sha256(path.read_bytes()).hexdigest()[:12]
         html = html.replace('"assets/'+path.name+'"','"assets/'+path.name+'?v='+key+'"')
     for path in [*root.glob('*.css'),*root.glob('*.js')]:

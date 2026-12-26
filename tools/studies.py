@@ -248,13 +248,16 @@ def export_song(slug,data,state,tmp,base=False):
     order=data['order']
     raw+=bytes([len(order)])+bytes(n for char in order for n in ('ABCD'.index(char),len(data['lead'])))
     subprocess.run([tmp/'pack'],cwd=tmp,input=raw,check=True)
+    write_song(tmp,slug,data['title'],order,base)
+
+def write_song(tmp,slug,title,order,base=False,date='2026-12-21',working='0'):
     b64=lambda content:base64.b64encode(content).decode()
     objects=[]
     for i in [0,2,3,4,5]:
-        chunk=(tmp/str(max(0,i-2))).read_bytes()
+        chunk=(tmp/(working if i==0 else str(i-2))).read_bytes()
         objects.append(dict(id=i,len=len(chunk),crc=zlib.crc32(chunk),data=b64(chunk)))
-    song=dict(format='sloop-song',version=1,name=data['title']+(' - FM1 base' if base else ' - FM1 study'),firmware='2.8.5',
-              date=('2026-12-21' if slug=='smalltown-boy' else '2026-12-19')+'T00:00:00.000Z',order=b64((tmp/'order').read_bytes()),objects=objects)
+    song=dict(format='sloop-song',version=1,name=title+(' - FM1 base' if base else ' - FM1 study'),firmware='2.8.5',
+              date=date+'T00:00:00.000Z',order=b64((tmp/'order').read_bytes()),objects=objects)
     file=slug+'-base' if base else slug
     path=root/f'assets/{file}.sloopsong'
     path.write_text(json.dumps(song,indent=2)+'\n')

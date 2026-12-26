@@ -27,7 +27,7 @@ with sync_playwright() as pw:
             assert not issue,(name,w,issue)
         page.set_viewport_size(dict(width=1366,height=818))
     page.goto(url)
-    assert ev("$$('.course').length===6 && $$('.guides a').length===19")
+    assert ev("$$('.course').length===7 && $$('.guides a').length===19")
     assert ev("[...document.images].every(i=>i.complete && i.naturalWidth)")
     assert not ev("performance.getEntriesByType('resource').some(e=>/lab-engine|audio.js|data.js|lcd.js/.test(e.name))")
     assert not page.is_visible('#resume')
@@ -40,7 +40,7 @@ with sync_playwright() as pw:
     click('nav a[href="#lezioni"]')
     page.keyboard.press('/')
     assert ev('document.activeElement.id==="search"')
-    for term,result in [('lady gaga','just-dance.html'),('mdec','smalltown-boy.html#tuning'),('Robert Miles','children.html'),('small town boy','smalltown-boy.html'),('GATE 55%','night-intro.html#passo-59'),('usb','live.html#salva-file'),('puba','night-intro.html#passo-13'),("l'amour",'intermedio.html')]:
+    for term,result in [('discoteca labirinto','discolabirinto.html'),('lady gaga','just-dance.html'),('mdec','smalltown-boy.html#tuning'),('Robert Miles','children.html'),('small town boy','smalltown-boy.html'),('GATE 55%','night-intro.html#passo-59'),('usb','live.html#salva-file'),('puba','night-intro.html#passo-13'),("l'amour",'intermedio.html')]:
         page.fill('#search',term)
         assert page.locator('a[href="'+result+'"]').first.is_visible(),term
     page.fill('#search','noresult987')
@@ -76,8 +76,8 @@ with sync_playwright() as pw:
         click('.returnMenu')
         page.wait_for_selector('#courseTitle')
         assert not errors,errors[:3]
-    assert len(checked)==10
-    print('26 destinations and returns, 11 pages at',len(widths),'widths passed')
+    assert len(checked)==11
+    print('27 destinations and returns, 12 pages at',len(widths),'widths passed')
     for suffix in ['#passo-12','#passo-28-aiuto-4-1','?schermate=mix#passo-2']:
         page.goto(url+suffix)
         page.wait_for_url(urljoin(url,'base.html'+suffix))

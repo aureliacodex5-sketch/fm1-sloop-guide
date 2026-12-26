@@ -258,4 +258,162 @@ with sync_playwright() as pw:
                 assert ev("$('#instruction').innerText.length>40")
     assert not errors,errors[:3]
     print('Just Dance, 8 steps, 4 languages, comparison, ARP keys, playback, download and resume passed')
+    # Discolabirinto uses T1 throughout. T4 enters on phrase two and T2 on phrase three.
+    p.goto(urljoin(base,'it.html'))
+    click('.disco + .preview')
+    wait('sample.currentTime>0 && !sample.paused')
+    assert 'discolabirinto' in ev('sample.src')
+    click('.course.disco')
+    wait("document.querySelector('#panel')?.dataset.key==='SELECT'")
+    assert ev('study.patterns.map(row=>row[0][0])')==[40,43,36,35]
+    assert ev('study.patterns.every(row=>row.length===28)')
+    for k in (1,3):
+        assert ev(f'study.backing[{k}].every(row=>row.length===14) && study.backing[{k}][0].every(s=>!s[0])')
+        assert p.locator(f'[data-part="{k}"] .pulses i').count()==14
+    assert ev('study.backing[1].slice(0,2).flat().every(s=>!s[4])')
+    assert ev('study.tracks[1].params.slice(28,33)')==[-24,14,1,0,114]
+    assert ev('study.steps[22].map(s=>s.keys[0])')==['OCT−',7,1,2,4,6,8,10,12,14,'OCT+']
+    assert ev('study.steps[22].slice(2,-1).every(s=>s.track===2 && s.hold==="SEQ")')
+    assert ev('study.steps[23].slice(0,4).map(s=>s.keys[0])')==[7,3,9,13]
+    for root,row in zip([28,31,36,35],ev('study.backing[1].map((r,i)=>study.early[1][i]??r)'),strict=True):
+        assert [s[0] for s in row]==[root,root,root+12,root,0,root,0,root,root+12,root,0,root,root+12,root]
+        assert [i+1 for i,s in enumerate(row) if s[6]&2]==[14]
+    assert ev('study.backing[3].map(row=>row[0][0])')==[0,1,1,1]
+    click('#play')
+    wait("window.peak && peak()>.01 && document.querySelector('#seven .now')")
+    assert ev('playingPatch.mask===11 && playingPatch.bpm===128')
+    for key in ['7','9','5','4','7']:
+        wait('key=>document.querySelector("#panel").dataset.key===key',arg=key)
+        expected=['0'] if key=='7' else ['0','3'] if key=='9' else ['0','3','1']
+        assert ev("$$('.parts [aria-pressed=true]').map(el=>el.dataset.part)")==expected
+        assert ev("$$('.parts .now').map(el=>el.closest('button').dataset.part)")==expected
+        if key=='4':
+            assert ev('[...document.querySelectorAll("#seven span")].slice(18,21).map(s=>s.textContent)')==['14','–','13']
+    click('#firstOnly')
+    wait("playingPatch.firstOnly && document.querySelector('#cycle').textContent.includes('1 / 1')")
+    assert ev('study.early[1].length===2')
+    # The first phrase normally has no backing. Use the mixer to play
+    # every combination, including all muted, without stopping the clock.
+    click('#allParts')
+    wait('playingPatch.freeMix && playingPatch.mask===11 && !document.querySelector("#autoMix").checked')
+    for key,mask in [('1',10),('4',2),('2',0),('4',8),('1',9),('2',11),('4',3),('2',1)]:
+        p.keyboard.press(key)
+        wait('m=>playingPatch.mask===m && playingPatch.firstOnly && playingPatch.freeMix',arg=mask)
+        assert ev("$$('.parts [aria-pressed=true]').reduce((m,b)=>m|(1<<b.dataset.part),0)")==mask
+        if not mask:wait('peak()<.0001')
+        else:wait('peak()>.01')
+    click('[data-part="1"]')
+    wait('playingPatch.mask===3 && playingPatch.freeMix')
+    click('#autoMix')
+    wait('!playingPatch.freeMix && playingPatch.mask===11 && document.querySelectorAll(".parts .now").length===1')
+    click('#tempo')
+    wait('playingPatch.bpm===90')
+    click('[data-tone=before]')
+    assert ev('playingPatch.values')==ev('[...study.changes.map(c=>c.base),0]')
+    p.select_option('#chapter','8')
+    wait('playingPatch.values.includes(9)')
+    assert ev('playingPatch.values')==ev('[...study.changes.map(c=>c.step<=8?c.target:c.base),0]')
+    click('#play')
+    wait("peak()<.0001")
+    p.locator('#pads button').nth(2).hover()
+    p.mouse.down()
+    wait('playingPatch.note===40 && peak()>.01')
+    p.mouse.up()
+    wait('peak()<.0001')
+    # Taking over T1 must preserve both timed entrances.
+    click('#yourLead')
+    wait('playingPatch.live && playingPatch.firstOnly && !document.querySelector(".parts .now")')
+    p.keyboard.down('d')
+    wait('playingPatch.note===40 && peak()>.01')
+    p.keyboard.up('d')
+    click('#tempo')
+    click('#firstOnly')
+    wait("playingPatch.bpm===128 && playingPatch.live && !playingPatch.firstOnly")
+    wait("document.querySelectorAll('.parts .now').length===1 && peak()>.01")
+    assert ev("$('.parts .now').closest('button').dataset.part==='3'")
+    wait("document.querySelectorAll('.parts .now').length===2 && peak()>.01")
+    click('[data-part="3"]')
+    wait('playingPatch.mask===3')
+    click('[data-part="1"]')
+    wait('playingPatch.mask===1 && peak()<.0001')
+    p.keyboard.down('d')
+    wait('playingPatch.note===40 && peak()>.01 && document.querySelector("#panel").dataset.key==="7"')
+    for field,value,index in [('cut',64,5),('res',85,6),('cho',40,7),('rev',30,8),('dly',38,15)]:
+        p.locator('#'+field).fill(str(value))
+        assert ev(f'playingPatch.live && playingPatch.note===40 && playingPatch.values[{index}]==={value}')
+    assert ev("document.querySelector('output[for=dly]').value")== '30%'
+    p.keyboard.down('h')
+    wait('playingPatch.note===52 && peak()>.01')
+    p.keyboard.up('h')
+    wait('playingPatch.note===40')
+    p.keyboard.up('d')
+    wait('!playingPatch.note && playingPatch.live')
+    click('#resetLead')
+    assert ev("playingPatch.values") == ev('[...study.changes.map(c=>c.target),0]')
+    click('[data-part="3"]')
+    click('[data-part="1"]')
+    wait('playingPatch.mask===11 && peak()>.01')
+    p.keyboard.press('1')
+    wait('playingPatch.mask===10 && playingPatch.live')
+    click('[data-part="0"]')
+    wait('playingPatch.mask===11 && playingPatch.live')
+    click('#autoLead')
+    wait('!playingPatch.live && document.querySelector(".parts .now")')
+    p.locator('#pads button').nth(3).hover()
+    p.mouse.down()
+    wait('playingPatch.note===43 && playingPatch.live')
+    p.mouse.up()
+    wait('!playingPatch.note && playingPatch.live && document.querySelector(".parts .now")')
+    click('#livePlay')
+    wait('peak()<.0001')
+    # The bass demonstration counts in with seven beats of drums. All
+    # four roots must play before the repeat, with a working manual mixer.
+    click('#bassEntry')
+    wait('playingPatch.run && playingPatch.countInMask===8 && peak()>.01')
+    wait("$('#cycle').textContent==='Solo batteria'")
+    assert ev("$$('.parts [aria-pressed=true]').map(el=>el.dataset.part)")==['3']
+    assert p.locator('#seven span:visible').count()==14
+    for note in ['Mi1','Sol1','Do2','Si1','Mi1']:
+        wait("note=>$('#cycle').textContent.includes(note) && $('#seven .now') && peak()>.01",arg=note)
+        assert ev("$$('.parts [aria-pressed=true]').map(el=>el.dataset.part)")==['3','1']
+        assert ev("$$('#seven .upper').filter(el=>el.textContent).length")==3
+    click('[data-part="0"]')
+    wait("playingPatch.mask===11 && !playingPatch.countInMask && !$('#seven').classList.contains('bass')")
+    click('#livePlay')
+    wait("peak()<.0001")
+    click('#screen')
+    assert p.is_visible('#zoomLCD[open]')
+    click('#closeLCD')
+    click('.project summary')
+    for n,kind in enumerate(['felucca-patch','sloop-song','sloop-song']):
+        with p.expect_download() as save:
+            p.locator('.project a[download]').nth(n).click()
+        item=json.loads(Path(save.value.path()).read_text())
+        assert item['format']==kind
+        if n==2:
+            assert 'Live' in item['name'] and item['objects'][0]['data']!=item['objects'][1]['data']
+        if n==0:assert len(item['p'])==71 and item['p'][58:63]==[1,0,1,1,0] and 'steps' not in item
+    click('.returnMenu')
+    p.wait_for_selector('#resume')
+    assert 'discolabirinto.html#passo-9' in p.get_attribute('#resume','href')
+    for lang in ['it','en','ru','es']:
+        p.goto(urljoin(base,'discolabirinto.html?lang='+lang))
+        assert ev('document.documentElement.lang')==lang
+        if lang!='it':assert 'Conta fino' not in p.inner_text('#stepName')
+        assert ev('study.steps.length===34 && document.querySelectorAll("#seven span").length===28')
+        assert ev("study.steps.slice(31,33).map(row=>row[0].keys[0])")==[4,2]
+        for width in [320,375,780,890,1366]:
+            p.set_viewport_size(dict(width=width,height=864))
+            ev('document.fonts.ready')
+            for n in range(34):
+                ev('n=>{const s=document.querySelector("#chapter");s.selectedIndex=n;s.onchange()}',n)
+                assert ev("$('#panel').dataset.screen===String(study.steps[$('#chapter').selectedIndex].at(-1).screen)")
+                assert ev("document.documentElement.scrollWidth<=innerWidth && !$$('.navigate button,#copy,#pads button,#compare button,.parts button,.controls,.liveRow,.liveKnobs,.mixLine,.parts button').some(b=>b.scrollWidth>b.clientWidth+1)"),(lang,width,n)
+                assert ev("$('#instruction').innerText.length>23 && !/[{}]/.test($('#instruction').innerText+$('#tip').innerText)"),(lang,width,n)
+                if width==320 and 21<=n<=25:
+                    text=p.inner_text('#copy')
+                    expected={21:['STEPS 14','1/8'],22:['OCT−','OCT+'],23:['GATE 90%'],24:['44%','LP89%'],25:['120ms','GLMOD TIME']}
+                    assert all(label in text for label in expected[n]),(lang,n,text)
+    assert not errors,errors[:3]
+    print('Discolabirinto, 34 steps, drums into bass, staggered entries over 4 phrases, manual mixer, live notes and FX, downloads and layout passed')
     b.close()

@@ -2,7 +2,7 @@
 (()=>{
   const topics=new Map(faqTopics.map(([id,,title])=>[id,title]));
   const origin=new URLSearchParams(location.search).get('da');
-  if(/^(base|intermedio|lead|night|night-intro|avanzato|live|children|smalltown-boy|just-dance)\.html([?#].*)?$/.test(origin)){
+  if(/^(base|intermedio|lead|night|night-intro|avanzato|live|children|smalltown-boy|just-dance|discolabirinto)\.html([?#].*)?$/.test(origin)){
     const lesson=new URL(origin,location.href);
     if(lesson.searchParams.has('lang')) lesson.searchParams.set('lang',i18n.lang);
     $('#lessonLink').href=lesson.pathname.split('/').pop()+lesson.search+lesson.hash;

@@ -5,32 +5,83 @@ function loadPreview({module,globals,tracks}){
   w.preview_init();
   const transfer=new Uint8Array(w.memory.buffer,w.preview_buffer(),12);
   const frames=w.preview_frames();
+  function writePattern(k,row){
+    row.forEach((step,i)=>{
+      transfer.fill(0);transfer.set(step);w.preview_step(k,i);
+    });
+  }
   globals.forEach((v,i)=>w.preview_global(i,v));
   tracks.forEach((t,k)=>{
     if(k<3)w.preview_track(k,t.engine,t.preset);
     t.params.forEach((v,i)=>w.preview_param(k,i,v));
-    t.pattern.forEach((step,i)=>{
-      transfer.fill(0);transfer.set(step);w.preview_step(k,i);
-    });
+    writePattern(k,t.pattern);
   });
   const samples=new Float32Array(w.memory.buffer,w.preview_render(),2*frames);
-  return {w,samples,frames};
+  return {w,samples,frames,writePattern};
 }
 function leadDSP(options,position){
-  const {w,samples,frames}=loadPreview(options);
-  const {ids,track=2,shared=[]}=options;
+  const {w,samples,frames,writePattern}=loadPreview(options);
+  const {ids,track=2,shared=[],patterns,backing={}}=options;
+  // A 7/4 phrase fits on the device. Queue the next row during the last
+  // sixteenth so the firmware clock, LFO and effect tails stay continuous.
+  let phrase=0,queued=-1,soloPhrase=false,countIn=0;
+  const length=patterns?.[0].length;
+  const parts=Object.entries(backing);
+  const rests=patterns?.[0].map(()=>[0,0,0,0,0,2]);
+  let manual=false,manualMix=false,transport=false,tail=0;
+  function queuePhrase(index){
+    // A one-phrase count-in uses the same synth clock. Load only the
+    // requested backing parts until the first full phrase is queued.
+    const intro=index<0;
+    if(intro)index=0;
+    // Leave the synth clock running for the guide even when the player
+    // takes over its notes. No transport restart on a key or knob change.
+    writePattern(track,manual||intro?rests:patterns[index]);
+    // The mixer is independent of who plays the lead. In manual mode
+    // fill the opening rests so any part can enter on the next hit.
+    for(const [k,rows] of parts){
+      const early=manualMix&&(!intro||(countIn&(1<<k)))?options.early?.[k]?.[index]:null;
+      writePattern(+k,early??rows[index]);
+    }
+  }
+  function advance(){
+    const step=w.preview_position(track);
+    if(step===length-1&&queued<0){
+      queued=soloPhrase?0:(phrase+1)%patterns.length;
+      queuePhrase(queued);
+    }else if(step===0&&queued>=0){
+      phrase=queued;queued=-1;
+    }
+  }
   let cursor=frames,playing=false,previous=-1,silent=false,held=0;
   // Switch intro sections in the audio thread, even with a hidden tab.
   // The FM-1 renders at 44.1 kHz. At both lesson tempos a four-bar
   // section contains an integral number of the engine's 32-frame blocks.
   let sequence,scene,blockCount,blocksLeft;
-  function set({values,mix,run,mask,bpm,arrangement,note=0}){
-    // A held key runs the firmware's ARP with the sequencer stopped.
-    // Release every voice before switching between live keys and a demo.
-    if(playing&&(!run||!!held!==!!note)){
+  function set({values,mix,run,mask,bpm,arrangement,note=0,firstOnly=false,live=false,freeMix=false,countInMask=0,release=false}){
+    if(release&&playing&&!transport&&held&&parts.length){
+      w.preview_note(track,held,0);
+      held=0;tail=44100*2;
+      return;
+    }
+    const clock=run&&(live||!note);
+    tail=0;
+    if(playing&&(!run||transport!==clock)){
       w.preview_panic();
       w.preview_render();
       playing=false;held=0;previous=-1;
+    }
+    soloPhrase=firstOnly;
+    transport=clock;
+    if(patterns&&run&&(!playing||manual!==live||manualMix!==freeMix||countInMask!==countIn)){
+      manual=live;manualMix=freeMix;
+      countIn=countInMask;
+      if(!playing){phrase=countIn?-1:0;queued=-1}
+      else if(phrase<0&&!countIn){
+        phrase=0;
+        if(queued>=0)queued=soloPhrase?0:1;
+      }
+      queuePhrase(queued>=0?queued:phrase);
     }
     sequence=arrangement;
     if(sequence&&!playing){
@@ -42,12 +93,11 @@ function leadDSP(options,position){
       if(bpm)w.preview_global(0,bpm);
       silent=mask===0;
       w.preview_select(track,sequence?sequence.masks[scene]:mask??(mix?0:1<<track));
-      if(note){
-        if(held!==note){
-          w.preview_note(track,note,1);
-          if(held)w.preview_note(track,held,0);
-        }
-      }else if(!playing)w.preview_play(1);
+      if(!playing&&transport)w.preview_play(1);
+      if(held!==note){
+        if(note)w.preview_note(track,note,1);
+        if(held)w.preview_note(track,held,0);
+      }
     }
     if(run!==playing)cursor=frames;
     held=run?note:0;
@@ -71,15 +121,25 @@ function leadDSP(options,position){
           blocksLeft--;
         }
         w.preview_render();cursor=0;
+        if(patterns&&transport)advance();
       }
-      const gain=silent?0:sequence&&scene===sequence.masks.length-1
+      const gain=silent?0:tail?Math.min(1,tail/1764):sequence&&scene===sequence.masks.length-1
         ?Math.min(1,((blocksLeft+1)*frames-cursor)/1764):1;
       left[i]=gain*samples[2*cursor];
       right[i]=gain*samples[2*cursor+1];
       cursor++;
+      if(tail&&!--tail){
+        set({run:false});
+        left.fill(0,i+1);right.fill(0,i+1);
+        return;
+      }
     }
-    const now=w.preview_position(track);
-    if(now!==previous){position(sequence?{scene,step:now}:now);previous=now}
+    const step=w.preview_position(track);
+    const now=patterns&&step>=0?phrase*length+step:step;
+    if(now!==previous){
+      position(sequence?{scene,step:now}:phrase<0?{countIn:step}:now);
+      previous=now;
+    }
   }
   return {set,render};
 }
@@ -102,8 +162,8 @@ function leadAudio(position,onError,score=lab){
   async function connect(){
     const bytes=Uint8Array.from(atob(previewBytes),c=>c.charCodeAt(0));
     const module=await WebAssembly.compile(bytes);
-    const {globals,tracks,track=2,controls=[]}=score;
-    const options={module,globals,tracks,track,ids:controls.map(c=>c.id),shared:controls.map(c=>!!c.global)};
+    const {globals,tracks,track=2,controls=[],patterns,backing,early}=score;
+    const options={module,globals,tracks,track,patterns,backing,early,ids:controls.map(c=>c.id),shared:controls.map(c=>!!c.global)};
     if(context.audioWorklet){
       const blob=new Blob([loadPreview.toString(),'\n',leadDSP.toString(),'\n(',registerLead.toString(),')();'],{type:'text/javascript'});
       const url=URL.createObjectURL(blob);
