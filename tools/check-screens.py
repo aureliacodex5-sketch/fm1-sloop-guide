@@ -5,7 +5,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright
 
 root = Path(__file__).resolve().parents[1]
-url = sys.argv[1] if len(sys.argv)>1 else (root/'base.html').as_uri()
+url = sys.argv[1] if len(sys.argv)>1 else (root/'src/base.html').as_uri()
 pages = set("""env env-dest lfo lfo2 lfo-dest fx filter slicer insert insert2 delay reverb
 sel sel2 edit1 edit2 analog voice voice2 global master system drum-global midi midi2 midi3
 texture texture2 presets user section tools arp arp2 notes pattern song tracks grid""".split())

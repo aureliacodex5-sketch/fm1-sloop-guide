@@ -54,7 +54,7 @@ def render(html,lang,auto=False):
     if lang!='it':
         # Each line of the text catalogue is a JSON property.
         index=list(langs).index(lang)-1
-        for line in (root/'translations.js').read_text().splitlines():
+        for line in (root/'src/js/translations.js').read_text().splitlines():
             if line.startswith('  "'):
                 key,values=next(iter(json.loads('{'+line.strip().rstrip(',')+'}').items()))
                 phrases[key]=values[index]

@@ -1,7 +1,7 @@
 // Render the home preview from the same score and engine used by the lesson.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
-for(const f of ['lab-audio','lab-engine',process.argv[2]+'-data'])
-  vm.runInThisContext(fs.readFileSync(f+'.js','utf8'));
+for(const f of ['js/lab-audio','data/lab-engine','data/'+process.argv[2]+'-data'])
+  vm.runInThisContext(fs.readFileSync('src/'+f+'.js','utf8'));
 const synth=new WebAssembly.Module(Buffer.from(previewBytes,'base64'));
 function render(bpm,mask,freeMix=false){
   const globals=study.globals.slice();globals[0]=bpm;

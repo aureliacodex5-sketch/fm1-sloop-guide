@@ -4,7 +4,7 @@ from urllib.parse import urljoin
 from playwright.sync_api import sync_playwright
 import shutil,sys
 root=Path(__file__).resolve().parents[1]
-url=sys.argv[1] if len(sys.argv)>1 else (root/'index.html').as_uri()
+url=sys.argv[1] if len(sys.argv)>1 else (root/'src/index.html').as_uri()
 faq=urljoin(url,'faq.html')
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--disable-gpu','--disable-dev-shm-usage'])

@@ -2,8 +2,8 @@
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 const {execFileSync}=require('node:child_process'),path=require('node:path');
 process.chdir(path.join(__dirname,'..'));
-for(const f of ['lab-audio','lab-engine','advanced-data','fx-values','fx-patch','night-data','song-data','song-audio']){
-  vm.runInThisContext(fs.readFileSync(f+'.js','utf8'),{filename:f+'.js'});
+for(const f of ['js/lab-audio','data/lab-engine','data/advanced-data','data/fx-values','js/fx-patch','data/night-data','data/song-data','js/song-audio']){
+  vm.runInThisContext(fs.readFileSync('src/'+f+'.js','utf8'),{filename:f+'.js'});
 }
 const mod=new WebAssembly.Module(Buffer.from(previewBytes,'base64'));
 const {controls,track}=lab;
@@ -47,7 +47,7 @@ for(const raw of ['','?fx=12','?fx=9.9.9.9.9.9.9.9.9.9','?fx=0.0.0.0.9.0.0.0.0.0
 }
 const source=path.resolve(process.argv[2]);
 const tmp=fs.mkdtempSync(path.join(process.cwd(),'.check-fx-'));
-const actual=JSON.parse(fs.readFileSync('assets/touch-in-the-night.sloopsong'));
+const actual=JSON.parse(fs.readFileSync('src/assets/touch-in-the-night.sloopsong'));
 assert.deepEqual(lab.song,actual);
 try{
   execFileSync('cc',['-O2','-fwrapv','-fno-strict-aliasing','-w','-Ibuild/gen','-Ifirmware/src','-Itests',

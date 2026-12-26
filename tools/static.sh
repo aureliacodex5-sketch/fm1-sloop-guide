@@ -2,27 +2,15 @@
 set -eu
 cd "$(dirname "$0")"/..
 mkdir -p public/assets/audio public/assets/lcd
-cp assets/lcd/*.webp public/assets/lcd/
-cp assets/menu-* assets/og-fm1-*.jpg public/assets/
-cp translations.js language.js language.css public/
-cp menu.css menu.js faq.css faq.js faq-topics.js faq-data.js faq-steps.js public/
-cp patch.js discolabirinto{.js,-data.js,.css} public/
-cp assets/discolabirinto{.json,-lcd.webp,.sloopsong,-live.sloopsong} public/assets/
-cp just-dance.css just-dance.js just-dance-data.js public/
-cp assets/just-dance{.json,-lcd.webp} public/assets/
-cp study.css study.js children-data.js smalltown-boy-data.js public/
-cp assets/{children,smalltown-boy}{-lcd.webp,.sloopsong} assets/smalltown-boy-base.sloopsong public/assets/
-cp live.css live.js live-lessons.js live-data.js public/
-cp song.css song.js song-data.js song-audio.js public/
-cp assets/touch-in-the-night.{mp3,sloopsong} public/assets/
-cp night.css night.js night-audio.js night-data.js public/
-cp advanced.css advanced.js advanced-data.js fx-patch.js fx-values.js public/
-cp lead.css lead.js lab-data.js lab-engine.js lab-audio.js public/
-cp assets/sloop-LICENSE.txt assets/Apache-2.0-msfa.txt public/assets/
-cp style.css dance.css common.js dance.js dance-data.js intro-data.js theme-data.js audio.js guide.js lessons.js panel.js lcd.js display.js screens.js public/
-cp assets/Inter-400.woff2 assets/Inter-700.woff2 assets/OFL-inter.txt assets/sloop.svg public/assets/
-cp assets/fm1-*.mid public/assets/
-cp assets/audio/*.js public/assets/audio/
+# Keep the existing public URLs for shared lesson links and offline copies.
+cp src/css/*.css src/js/*.js src/data/*.js public/
+cp src/assets/lcd/*.webp public/assets/lcd/
+cp src/assets/audio/*.js public/assets/audio/
+cp src/assets/menu-* src/assets/og-fm1-*.jpg public/assets/
+cp src/assets/{discolabirinto,just-dance}.json src/assets/*-lcd.webp public/assets/
+cp src/assets/*.sloopsong src/assets/fm1-*.mid src/assets/touch-in-the-night.mp3 public/assets/
+cp src/assets/{sloop-LICENSE.txt,Apache-2.0-msfa.txt,OFL-inter.txt,sloop.svg,Inter-400.woff2,Inter-700.woff2} public/assets/
+
 # Browsers and CDNs can cache JS and CSS. Publish the lightweight HTML
 # last, with content-specific URLs so returning visitors get a coherent build.
 python3 - <<'PY'
@@ -38,6 +26,9 @@ if token and not re.fullmatch(r'[0-9a-fA-F]{32}', token):
     raise ValueError('Expected the 32 hex digits from data-cf-beacon in Cloudflare Web Analytics')
 
 root = Path('public')
+# The source stylesheets live one directory below the HTML pages.
+style = root/'style.css'
+style.write_text(style.read_text().replace('url(../assets/', 'url(assets/'))
 audio = root/'audio.js'
 version = sha256()
 for path in sorted((root/'assets/audio').glob('*.js')):
@@ -49,8 +40,10 @@ for path in (root/'assets').glob('fm1-*.mid'):
     key = sha256(path.read_bytes()).hexdigest()[:12]
     script = script.replace(path.name+"'",path.name+'?v='+key+"'")
 dance.write_text(script)
-for page in ('discolabirinto.html','just-dance.html','children.html','smalltown-boy.html','faq.html','base.html','live.html','avanzato.html','night-intro.html','night.html','lead.html','intermedio.html','index.html'):
-    html = Path(page).read_text()
+for source in sorted(Path('src').glob('*.html')):
+    page = source.name
+    html = source.read_text()
+    html = html.replace('href="css/', 'href="').replace('src="js/', 'src="').replace('src="data/', 'src="')
     if page != 'index.html':
         html = html.replace('<html lang="it">','<html lang="it" data-localized-menu>')
     for path in [*(root/'assets').glob('menu-*'),*(root/'assets').glob('fm1-*.mid'),*(root/'assets').glob('touch-in-the-night.*'),*(root/'assets').glob('*-lcd.webp'),*(root/'assets').glob('*.sloopsong'),root/'assets/just-dance.json',root/'assets/discolabirinto.json']:

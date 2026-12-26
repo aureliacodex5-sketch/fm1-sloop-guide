@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1]
-url=sys.argv[1] if len(sys.argv)>1 else (root/'night.html').as_uri()
+url=sys.argv[1] if len(sys.argv)>1 else (root/'src/night.html').as_uri()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=['--disable-gpu','--disable-dev-shm-usage'])
     page=browser.new_page(locale='it-IT',viewport={'width':1366,'height':768},reduced_motion='reduce')
@@ -131,10 +131,10 @@ with sync_playwright() as pw:
         if filename.endswith('sloopsong'):click('#getSong')
         if url.startswith('file:') and not filename.endswith('.mid'):
             # Chrome opens locally accessible media directly on file://.
-            assert page.locator(selector).evaluate("a=>a.href")== (root/'assets'/filename).as_uri()
+            assert page.locator(selector).evaluate("a=>a.href")== (root/'src/assets'/filename).as_uri()
             continue
         with page.expect_download() as downloaded:click(selector)
-        assert Path(downloaded.value.path()).read_bytes()==(root/'assets'/filename).read_bytes(),filename
+        assert Path(downloaded.value.path()).read_bytes()==(root/'src/assets'/filename).read_bytes(),filename
     click('#close')
     page.goto(url+'#parte-4')
     until('current()===144')

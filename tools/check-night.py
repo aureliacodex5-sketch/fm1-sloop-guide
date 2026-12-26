@@ -5,7 +5,7 @@ import sys
 from playwright.sync_api import sync_playwright
 
 root=Path(__file__).resolve().parents[1]
-url=sys.argv[1] if len(sys.argv)>1 else (root/'night-intro.html').as_uri()
+url=sys.argv[1] if len(sys.argv)>1 else (root/'src/night-intro.html').as_uri()
 with sync_playwright() as pw:
     browser=pw.chromium.launch(executable_path=shutil.which("google-chrome"),args=['--disable-gpu','--disable-dev-shm-usage'])
     page=browser.new_page(viewport={'width':1366,'height':768},reduced_motion='reduce')
@@ -143,7 +143,7 @@ with sync_playwright() as pw:
     until("document.querySelector('#panel').dataset.screen==='step5-4'")
     with page.expect_download() as downloaded:
         page.click('.footline a')
-    assert Path(downloaded.value.path()).read_bytes()==(root/'assets/fm1-touch-in-the-night.mid').read_bytes()
+    assert Path(downloaded.value.path()).read_bytes()==(root/'src/assets/fm1-touch-in-the-night.mid').read_bytes()
     assert not errors,errors
     print('OK · mixer, 90/120 BPM, 13 larghezze, animazione e download MIDI')
     browser.close()

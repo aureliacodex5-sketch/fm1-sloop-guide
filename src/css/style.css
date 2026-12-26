@@ -1,5 +1,5 @@
-@font-face{font-family:Inter;src:url(assets/Inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
-@font-face{font-family:Inter;src:url(assets/Inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/Inter-400.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:Inter;src:url(../assets/Inter-700.woff2) format("woff2");font-weight:700;font-display:swap}
 :root{--ink:#1f201f;--muted:#696b69;--line:#deded9;--paper:#f7f6f2;--orange:#ff6228;--rust:#cb410b;--blue:#609dff;--yellow:#f9c34d;--mono:"SFMono-Regular",Consolas,"Liberation Mono",monospace}
 *{box-sizing:border-box}
 body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.5 Inter,Arial,sans-serif;-webkit-font-smoothing:antialiased}

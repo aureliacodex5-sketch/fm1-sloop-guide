@@ -2,55 +2,57 @@
 
 [Lingua automatica](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/) · [Italiano](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/it.html) · [English](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/en.html) · [Русский](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/ru.html) · [Español](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/es.html)
 
-[![Pannello della M-VAVE FM-1 con i tasti illuminati](assets/og-fm1-it.jpg)](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/)
+[![Pannello della M-VAVE FM-1 con i tasti illuminati](src/assets/og-fm1-it.jpg)](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/)
 
-Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmware SLOOP 2.8.5. Le prove suonano nel browser del telefono o del computer. La guida non invia comandi allo strumento. Puoi usarla anche offline scaricando il progetto e aprendo `index.html`.
+Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmware SLOOP 2.8.5. Le prove suonano nel browser del telefono o del computer. La guida non invia comandi allo strumento. Puoi usarla anche offline scaricando il progetto e aprendo `src/index.html`.
+
+[Cartelle del progetto](#cartelle-del-progetto) · [Strumenti per lezione](tools/README.md) · [Pubblicazione](#pubblicazione-su-github-pages)
 
 
 | Lezione | Percorso | Argomento |
 | --- | --- | --- |
-| Base | [Il tuo primo loop](base.html) | Batteria, basso e lead in 28 gesti |
-| Intermedio | [L’Amour Toujours](intermedio.html) | Fai entrare le quattro tracce o [programma il giro](intermedio.html#passo-1) |
-| Breve | [Just Dance](just-dance.html) | Il synth iniziale con ARP REPEAT in 8 passi |
-| Intermedio | [Children](children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
-| Intermedio | [Smalltown Boy](smalltown-boy.html) | Intro strumentale in 104 passi e 19 passi finali per il timbro del riff |
-| Intermedio | [Discolabirinto](discolabirinto.html) | Synth in 7/4, basso, batteria e lead con effetti dal vivo |
-| Avanzato | [Touch in the Night](night.html) | Segui il brano, [costruisci l’intro](night-intro.html#passo-1) e [regola il Lead 2](avanzato.html) |
+| Base | [Il tuo primo loop](src/base.html) | Batteria, basso e lead in 28 gesti |
+| Intermedio | [L’Amour Toujours](src/intermedio.html) | Fai entrare le quattro tracce o [programma il giro](src/intermedio.html#passo-1) |
+| Breve | [Just Dance](src/just-dance.html) | Il synth iniziale con ARP REPEAT in 8 passi |
+| Intermedio | [Children](src/children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
+| Intermedio | [Smalltown Boy](src/smalltown-boy.html) | Intro strumentale in 104 passi e 19 passi finali per il timbro del riff |
+| Intermedio | [Discolabirinto](src/discolabirinto.html) | Synth in 7/4, basso, batteria e lead con effetti dal vivo |
+| Avanzato | [Touch in the Night](src/night.html) | Segui il brano, [costruisci l’intro](src/night-intro.html#passo-1) e [regola il Lead 2](src/avanzato.html) |
 
 - Al primo accesso la guida usa la prima lingua del browser fra **Italiano, English, Русский ed Español**. Se nessuna è disponibile, usa l’inglese. Il selettore in alto permette di cambiare lingua e ricordare la scelta. Durante una lezione numerata puoi cambiarla e restare sullo stesso passo. Le etichette dei tasti e del display seguono quelle del firmware.
-- Apri [Mini guide](index.html#mini-guide) per trovare un comando. Puoi filtrare per attività o cercare un termine come GATE, USB, Mute o LED. Premi **/** per scrivere nella ricerca ed **Esc** per svuotarla.
-- Apri le [FAQ guidate](faq.html) dal menu o da **Se sbagli**. Scegli il problema e rispondi dopo ciascun controllo. Il blu indica il tasto da tenere premuto, l’arancione quello da toccare o la manopola da girare. Con **Display** puoi confrontare il tuo schermo con l’esempio del simulatore. Da una lezione puoi tornare al passo di partenza.
-- Per andare subito a un problema scegli [audio](faq.html#audio), [traccia muta](faq.html#traccia), [sequencer fermo](faq.html#play), [registrazione cancellata](faq.html#recupero), [luci dei tasti](faq.html#luci), [suono diverso](faq.html#suono) o [giro salvato](faq.html#salvataggio). La prova audio del browser riproduce due colpi di cassa solo quando la avvii.
-- Apri [Schermate](base.html?schermate=home) per sfogliare i display del simulatore e leggere la sequenza di tasti.
+- Apri [Mini guide](src/index.html#mini-guide) per trovare un comando. Puoi filtrare per attività o cercare un termine come GATE, USB, Mute o LED. Premi **/** per scrivere nella ricerca ed **Esc** per svuotarla.
+- Apri le [FAQ guidate](src/faq.html) dal menu o da **Se sbagli**. Scegli il problema e rispondi dopo ciascun controllo. Il blu indica il tasto da tenere premuto, l’arancione quello da toccare o la manopola da girare. Con **Display** puoi confrontare il tuo schermo con l’esempio del simulatore. Da una lezione puoi tornare al passo di partenza.
+- Per andare subito a un problema scegli [audio](src/faq.html#audio), [traccia muta](src/faq.html#traccia), [sequencer fermo](src/faq.html#play), [registrazione cancellata](src/faq.html#recupero), [luci dei tasti](src/faq.html#luci), [suono diverso](src/faq.html#suono) o [giro salvato](src/faq.html#salvataggio). La prova audio del browser riproduce due colpi di cassa solo quando la avvii.
+- Apri [Schermate](src/base.html?schermate=home) per sfogliare i display del simulatore e leggere la sequenza di tasti.
 - Da ogni pagina il pulsante **Menu** in alto a sinistra riporta all’indice. Quando lasci una lezione numerata dal secondo passo in poi, **Riprendi** conserva nel browser il riferimento all’ultimo passo e alla variante del lead. Il segnalibro usa la memoria locale del browser, se disponibile. Per le note e i suoni usa i comandi di salvataggio del dispositivo.
 - I collegamenti precedenti come `index.html#passo-12` e `?schermate=mix` continuano ad aprire la guida base al punto richiesto.
 
 ## Subsonica · Discolabirinto
 
-[Apri la lezione](discolabirinto.html) e premi **Ascolta**. Questo esercizio sull’intro di [Discolabirinto](https://www.youtube.com/watch?v=vUN7mKUQjqs) inizia con il synth ANALOG su T1. Al secondo giro entra la batteria 909 su T4. Al terzo si aggiunge il basso FM su T2. Il quarto mantiene tutte e tre le tracce. Ho adattato la batteria e gli ingressi per l’esercizio. Per la parte di basso ho preso come riferimento [l’ingresso a 1:35 nel video dei Subsonica](https://www.youtube.com/watch?v=2hS51HKWghI&t=95s). T3 resta libera. Confronta **SAW BASS** e **Suono finale**. Al [passo 9](discolabirinto.html#passo-9) tieni premuto il tasto 7 e ascolta il filtro che si muove.
+[Apri la lezione](src/discolabirinto.html) e premi **Ascolta**. Questo esercizio sull’intro di [Discolabirinto](https://www.youtube.com/watch?v=vUN7mKUQjqs) inizia con il synth ANALOG su T1. Al secondo giro entra la batteria 909 su T4. Al terzo si aggiunge il basso FM su T2. Il quarto mantiene tutte e tre le tracce. Ho adattato la batteria e gli ingressi per l’esercizio. Per la parte di basso ho preso come riferimento [l’ingresso a 1:35 nel video dei Subsonica](https://www.youtube.com/watch?v=2hS51HKWghI&t=95s). T3 resta libera. Confronta **SAW BASS** e **Suono finale**. Al [passo 9](src/discolabirinto.html#passo-9) tieni premuto il tasto 7 e ascolta il filtro che si muove.
 
-Dal [passo 10](discolabirinto.html#passo-10) programmi il primo giro su T1. A 128 BPM ogni gruppo di quattro sedicesimi dura un battito. Sette gruppi formano un giro di 28 passi. Nella demo le note gravi del riff di T1 cambiano da Mi a Sol, Do e Si. Sul quarto giro il Mi alto dura due sedicesimi al posto del cambio rapido Re–Mi.
+Dal [passo 10](src/discolabirinto.html#passo-10) programmi il primo giro su T1. A 128 BPM ogni gruppo di quattro sedicesimi dura un battito. Sette gruppi formano un giro di 28 passi. Nella demo le note gravi del riff di T1 cambiano da Mi a Sol, Do e Si. Sul quarto giro il Mi alto dura due sedicesimi al posto del cambio rapido Re–Mi.
 
-Nel [mixer](discolabirinto.html#basso) premi **Batteria → basso**. Dopo sette battiti di sola batteria, T2 suona il giro completo su Mi1, Sol1, Do2 e Si1. La griglia mostra le due note di ciascun battito. Il trattino indica una pausa. Tocca T1 per aggiungere il riff. Per ascoltare soltanto il basso, spegni T4 dopo l’ingresso di T2.
+Nel [mixer](src/discolabirinto.html#basso) premi **Batteria → basso**. Dopo sette battiti di sola batteria, T2 suona il giro completo su Mi1, Sol1, Do2 e Si1. La griglia mostra le due note di ciascun battito. Il trattino indica una pausa. Tocca T1 per aggiungere il riff. Per ascoltare soltanto il basso, spegni T4 dopo l’ingresso di T2.
 
-Dal [passo 22](discolabirinto.html#passo-22) prepara **FM BASS** su T2 con **14 passi da 1/8**. Scendi di un’ottava e scegli Mi1 col bianco 7. Scrivi i passi **1, 2, 4, 6, 8, 10, 12, 14**. Ripristina l’ottava e scegli Mi2 con lo stesso tasto. Scrivi i passi **3, 9, 13**. Il basso sale di un’ottava sui battiti 2, 5 e 7 e torna subito giù. Lascia vuoti i passi 5, 7 e 11. Imposta **GATE 90%**. Ai passi 25 e 26 regola **IDX 44%**, **FILT LP89%**, **GLD 120ms** e **GLMOD TIME**. La demo e i file SONG usano SLIDE sul passo 14 per approssimare il cambio di nota fra le frasi. Il loop di esercizio resta in Mi.
+Dal [passo 22](src/discolabirinto.html#passo-22) prepara **FM BASS** su T2 con **14 passi da 1/8**. Scendi di un’ottava e scegli Mi1 col bianco 7. Scrivi i passi **1, 2, 4, 6, 8, 10, 12, 14**. Ripristina l’ottava e scegli Mi2 con lo stesso tasto. Scrivi i passi **3, 9, 13**. Il basso sale di un’ottava sui battiti 2, 5 e 7 e torna subito giù. Lascia vuoti i passi 5, 7 e 11. Imposta **GATE 90%**. Ai passi 25 e 26 regola **IDX 44%**, **FILT LP89%**, **GLD 120ms** e **GLMOD TIME**. La demo e i file SONG usano SLIDE sul passo 14 per approssimare il cambio di nota fra le frasi. Il loop di esercizio resta in Mi.
 
-Al [passo 31](discolabirinto.html#passo-31) tieni **GLO**, tocca **2** e **4** per silenziare basso e batteria, poi rilascia **GLO** e premi **PLAY**. Conta sette battiti per giro. Alla fine del primo giro premi **GLO + 4** per far entrare la batteria. Alla fine del secondo premi **GLO + 2** per aggiungere il basso. La demo e il file completo eseguono gli ingressi e i cambi di nota automaticamente.
+Al [passo 31](src/discolabirinto.html#passo-31) tieni **GLO**, tocca **2** e **4** per silenziare basso e batteria, poi rilascia **GLO** e premi **PLAY**. Conta sette battiti per giro. Alla fine del primo giro premi **GLO + 4** per far entrare la batteria. Alla fine del secondo premi **GLO + 2** per aggiungere il basso. La demo e il file completo eseguono gli ingressi e i cambi di nota automaticamente.
 
-Nella [sezione interattiva](discolabirinto.html#phrase) scegli **Suona tu** per sostituire il riff automatico. Suona da solo il primo giro. La batteria entra al secondo e il basso al terzo. Nel mixer premi **1** (lead), **4** (batteria) o **2** (basso), oppure tocca una traccia. Il primo tocco passa al mix manuale e mantiene la scelta ai cambi di giro. **Tutte attive** abilita i tre strumenti anche dal primo battito. Con **Ingressi automatici** riprendi la scaletta senza fermarti. Suona con i tasti **A S D F G H** oppure con i sei pulsanti a schermo. Tieni premuto **D** mentre muovi **CUT**, poi prova **RES**, **CHO**, **DLY** e **REV**. I controlli funzionano anche sul riff automatico. **Ripristina suono** recupera il timbro finale. Le modifiche nella pagina lasciano invariati i file scaricabili.
+Nella [sezione interattiva](src/discolabirinto.html#phrase) scegli **Suona tu** per sostituire il riff automatico. Suona da solo il primo giro. La batteria entra al secondo e il basso al terzo. Nel mixer premi **1** (lead), **4** (batteria) o **2** (basso), oppure tocca una traccia. Il primo tocco passa al mix manuale e mantiene la scelta ai cambi di giro. **Tutte attive** abilita i tre strumenti anche dal primo battito. Con **Ingressi automatici** riprendi la scaletta senza fermarti. Suona con i tasti **A S D F G H** oppure con i sei pulsanti a schermo. Tieni premuto **D** mentre muovi **CUT**, poi prova **RES**, **CHO**, **DLY** e **REV**. I controlli funzionano anche sul riff automatico. **Ripristina suono** recupera il timbro finale. Le modifiche nella pagina lasciano invariati i file scaricabili.
 
-- Per il [solo timbro](assets/discolabirinto.json), scegli **Library → Import → Audition** in SLOOP Editor. Completa LEVEL 66 e FILT HP73% sul dispositivo ai passi 2 e 7. Audition conserva questi parametri della traccia.
-- Per [tre tracce complete](assets/discolabirinto-live.sloopsong) esporta prima il tuo lavoro. Anche questo file sostituisce il loop e le sezioni A–D. In LOOP ripeti il giro in Mi con tutte le parti e gestisci i mute con **GLO + 1, 4 o 2**. In SONG suonano tutte le parti in tutti e quattro i giri. Per mantenere la selezione fra sezioni usa **GLO + 5** (lead), **GLO + 8** (batteria) e **GLO + 6** (basso). Sono i tasti SOLO, puoi combinarli. Disattiva tutti i SOLO per tornare alle tre tracce.
-- Per [tutta l’intro con ingressi automatici](assets/discolabirinto.sloopsong), esporta prima il tuo brano. Il caricamento sostituisce il loop e le sezioni A–D. In modalità SONG le sezioni occupano 2 + 2 + 2 + 1 battute da quattro quarti. I 112 passi seguono le quattro frasi in 7/4 senza aggiungere pause.
+- Per il [solo timbro](src/assets/discolabirinto.json), scegli **Library → Import → Audition** in SLOOP Editor. Completa LEVEL 66 e FILT HP73% sul dispositivo ai passi 2 e 7. Audition conserva questi parametri della traccia.
+- Per [tre tracce complete](src/assets/discolabirinto-live.sloopsong) esporta prima il tuo lavoro. Anche questo file sostituisce il loop e le sezioni A–D. In LOOP ripeti il giro in Mi con tutte le parti e gestisci i mute con **GLO + 1, 4 o 2**. In SONG suonano tutte le parti in tutti e quattro i giri. Per mantenere la selezione fra sezioni usa **GLO + 5** (lead), **GLO + 8** (batteria) e **GLO + 6** (basso). Sono i tasti SOLO, puoi combinarli. Disattiva tutti i SOLO per tornare alle tre tracce.
+- Per [tutta l’intro con ingressi automatici](src/assets/discolabirinto.sloopsong), esporta prima il tuo brano. Il caricamento sostituisce il loop e le sezioni A–D. In modalità SONG le sezioni occupano 2 + 2 + 2 + 1 battute da quattro quarti. I 112 passi seguono le quattro frasi in 7/4 senza aggiungere pause.
 - Per rigenerare schermate, patch e file del brano usa `python3 tools/discolabirinto.py /percorso/sloop-fm1` con SLOOP 2.8.5.
 
 ## Lady Gaga · Just Dance
 
-[Apri la lezione](just-dance.html) e premi **Ascolta** per sentire le due battute a 119 BPM. Con **FAT LEAD**, **Questo passo** e **Suono finale** confronti lo stesso giro mentre cambi GATE, onda, rilascio ed effetti. Il tasto **90 BPM** rallenta la demo. Al [passo 8](just-dance.html#passo-8) puoi seguire i tasti illuminati o provare i cinque gruppi tenendo premuti i pulsanti del riff.
+[Apri la lezione](src/just-dance.html) e premi **Ascolta** per sentire le due battute a 119 BPM. Con **FAT LEAD**, **Questo passo** e **Suono finale** confronti lo stesso giro mentre cambi GATE, onda, rilascio ed effetti. Il tasto **90 BPM** rallenta la demo. Al [passo 8](src/just-dance.html#passo-8) puoi seguire i tasti illuminati o provare i cinque gruppi tenendo premuti i pulsanti del riff.
 
 Con ARP su **REPEA** e RATE su **1/8**, il firmware ripete l’ultimo tasto premuto. A ottava 0 tieni **7** per quattro colpi, **N7** per quattro, **N5** per tre, **10** per quattro e **N7** per uno. Il simulatore verifica tasti e ripetizioni a sequencer fermo. La demo automatica usa una sequenza equivalente di 16 ottavi. Suonando i pulsanti del riff azioni direttamente l’arpeggiatore di SLOOP.
 
-Scarica la [patch JSON](assets/just-dance.json) per provare il timbro. Salva il tuo lavoro, seleziona T3 a 119 BPM e usa **Library → Import → JUST DANCE → Audition** nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/). Cambia il suono della traccia selezionata. Il tempo, il pattern e le sezioni A–D rimangono invariati.
+Scarica la [patch JSON](src/assets/just-dance.json) per provare il timbro. Salva il tuo lavoro, seleziona T3 a 119 BPM e usa **Library → Import → JUST DANCE → Audition** nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/). Cambia il suono della traccia selezionata. Il tempo, il pattern e le sezioni A–D rimangono invariati.
 
 Per questa interpretazione ho confrontato [l’intro](https://music.apple.com/us/song/1440818653) con [MIDIWorld](https://www.midiworld.com/search/?q=just+dance) e [Hooktheory](https://www.hooktheory.com/theorytab/view/lady-gaga/just-dance). Il suono è generato con SLOOP. Per ricreare schermate, patch e anteprima usa `python3 tools/just-dance.py /percorso/sloop-fm1` con i prerequisiti degli altri esercizi.
 
@@ -58,12 +60,12 @@ Per questa interpretazione ho confrontato [l’intro](https://music.apple.com/us
 
 Dal menu premi ▶ sulla scheda per sentire un giro oppure apri il titolo per seguire le istruzioni. Con **Avanti** e **Indietro** segui i tasti fisici. Il selettore sopra la barra porta direttamente a una parte. **Ascolta** riproduce il giro, **90 BPM** lo rallenta senza cambiare l’intonazione. Premi **S** per isolare una traccia e premi di nuovo **S** per ripristinare il mix.
 
-- [Children](children.html) a 137 BPM riprende il tema della *Dream Version*. Il piano M1 PIANO su T3 dura otto battute. T1 suona in levare, T2 tiene gli accordi di WARM PAD e T4 usa il kit 909. La risalita finale è semplificata in ottavi. Ho confrontato la [parte di piano](https://bitmidi.com/robert_miles-children-mid) e il [giro armonico](https://www.hooktheory.com/theorytab/view/robert-miles/children).
-- [Smalltown Boy](smalltown-boy.html) a 135 BPM si limita all’intro strumentale. Premi **Ascolta l’intro** per sentire le tracce entrare una alla volta in 16 battute. Ogni sezione dura quattro battute. Dopo la D la riproduzione si ferma prima della strofa. Con **Loop** puoi ripetere la sezione che stai ascoltando. È un adattamento didattico per quattro tracce. [SAW BASS su T1](smalltown-boy.html#passo-32) alterna fondamentale e ottava in ottavi. Le note gravi scendono da Do2 a Si♭1, Fa1 e Mi♭1, con un Re1 di passaggio. Sulla seconda pagina usa OCT −1, poi torna a OCT 0. Porta LEVEL a 78, MIX al 20%, CUT a 264 Hz, DEC a 230 ms, SUS al 9% e GATE al 90%. SAW PAD su T2 sostiene il riff di FM PLUCK su T3. T4 usa il kit 80S. La quarta battuta riprende la prima. Il riff lascia una pausa al passo 31 e suona Mi♭5 (D♯5 nella guida) al 32. Riferimenti per il [riff strumentale](https://bitmidi.com/bronsky-beat-smalltown-boys-k-mid) e la [tonalità](https://www.hooktheory.com/theorytab/view/bronski-beat/smalltown-boy).
+- [Children](src/children.html) a 137 BPM riprende il tema della *Dream Version*. Il piano M1 PIANO su T3 dura otto battute. T1 suona in levare, T2 tiene gli accordi di WARM PAD e T4 usa il kit 909. La risalita finale è semplificata in ottavi. Ho confrontato la [parte di piano](https://bitmidi.com/robert_miles-children-mid) e il [giro armonico](https://www.hooktheory.com/theorytab/view/robert-miles/children).
+- [Smalltown Boy](src/smalltown-boy.html) a 135 BPM si limita all’intro strumentale. Premi **Ascolta l’intro** per sentire le tracce entrare una alla volta in 16 battute. Ogni sezione dura quattro battute. Dopo la D la riproduzione si ferma prima della strofa. Con **Loop** puoi ripetere la sezione che stai ascoltando. È un adattamento didattico per quattro tracce. [SAW BASS su T1](src/smalltown-boy.html#passo-32) alterna fondamentale e ottava in ottavi. Le note gravi scendono da Do2 a Si♭1, Fa1 e Mi♭1, con un Re1 di passaggio. Sulla seconda pagina usa OCT −1, poi torna a OCT 0. Porta LEVEL a 78, MIX al 20%, CUT a 264 Hz, DEC a 230 ms, SUS al 9% e GATE al 90%. SAW PAD su T2 sostiene il riff di FM PLUCK su T3. T4 usa il kit 80S. La quarta battuta riprende la prima. Il riff lascia una pausa al passo 31 e suona Mi♭5 (D♯5 nella guida) al 32. Riferimenti per il [riff strumentale](https://bitmidi.com/bronsky-beat-smalltown-boys-k-mid) e la [tonalità](https://www.hooktheory.com/theorytab/view/bronski-beat/smalltown-boy).
 
-### [Il synth di Smalltown Boy](smalltown-boy.html#tuning)
+### [Il synth di Smalltown Boy](src/smalltown-boy.html#tuning)
 
-Costruisci prima il riff, il basso, il pad e la batteria. Al [passo 104](smalltown-boy.html#passo-104) salva D e ascolta la versione base. Il [capitolo finale](smalltown-boy.html#tuning) occupa i passi 105–123. Se apri direttamente il [file base](assets/smalltown-boy-base.sloopsong), richiama D con **SAVE + 4** a loop fermo e seleziona T3 su TRACKS. **Prima** e **Dopo** confrontano lo stesso riff a 135 BPM. **Questo passo** applica le regolazioni fino al gesto corrente. Usa **Mix** per alternare T3 da sola e tutte le tracce. Al passo 123, premi **Intro finale** per riascoltare le 16 battute con il nuovo timbro.
+Costruisci prima il riff, il basso, il pad e la batteria. Al [passo 104](src/smalltown-boy.html#passo-104) salva D e ascolta la versione base. Il [capitolo finale](src/smalltown-boy.html#tuning) occupa i passi 105–123. Se apri direttamente il [file base](src/assets/smalltown-boy-base.sloopsong), richiama D con **SAVE + 4** a loop fermo e seleziona T3 su TRACKS. **Prima** e **Dopo** confrontano lo stesso riff a 135 BPM. **Questo passo** applica le regolazioni fino al gesto corrente. Usa **Mix** per alternare T3 da sola e tutte le tracce. Al passo 123, premi **Intro finale** per riascoltare le 16 battute con il nuovo timbro.
 
 | Pagina | Regolazioni per T3 · DIGITAL · FM PLUCK |
 | --- | --- |
@@ -76,7 +78,7 @@ Costruisci prima il riff, il basso, il pad e la batteria. Al [passo 104](smallto
 
 Se vuoi conservare la base, esportala prima del tuning. Per aggiornare le due sezioni in cui si sente il riff, ferma il loop e salva D con **SAVE + 8**. Spegni la batteria con **GLO + 4** e salva C con **SAVE + 7**. Se appare **AGAIN**, ripremi lo stesso numero entro tre secondi solo per confermare la sostituzione.
 
-Il [file finale](assets/smalltown-boy.sloopsong) include il nuovo timbro in A–D. Il timbro è un’interpretazione per FM-1. Per il confronto ho usato [l’anteprima del brano](https://music.apple.com/gb/album/smalltown-boy/1434868714?i=1434868877) e la [descrizione del pizzicato di Imaginando](https://www.imaginando.pt/news/how-to-make-sounds-from-bronski-beat-smalltown-boy).
+Il [file finale](src/assets/smalltown-boy.sloopsong) include il nuovo timbro in A–D. Il timbro è un’interpretazione per FM-1. Per il confronto ho usato [l’anteprima del brano](https://music.apple.com/gb/album/smalltown-boy/1434868714?i=1434868877) e la [descrizione del pizzicato di Imaginando](https://www.imaginando.pt/news/how-to-make-sounds-from-bronski-beat-smalltown-boy).
 
 ### Progetti e sezioni
 
@@ -84,8 +86,8 @@ Sono riduzioni strumentali per esercitarsi. Tutto l’audio proviene dal motore 
 
 | Progetto | A | B | C | D | Scaletta nel file |
 | --- | --- | --- | --- | --- | --- |
-| [Children](assets/children.sloopsong) | Piano | Piano e pad | Aggiungi batteria | Tutte | A → B → C → D → B → D · 48 battute |
-| Smalltown Boy · [Base](assets/smalltown-boy-base.sloopsong) · [Dopo il tuning](assets/smalltown-boy.sloopsong) | Basso | Aggiungi pad | Aggiungi riff | Aggiungi batteria | A → B → C → D · 16 battute |
+| [Children](src/assets/children.sloopsong) | Piano | Piano e pad | Aggiungi batteria | Tutte | A → B → C → D → B → D · 48 battute |
+| Smalltown Boy · [Base](src/assets/smalltown-boy-base.sloopsong) · [Dopo il tuning](src/assets/smalltown-boy.sloopsong) | Basso | Aggiungi pad | Aggiungi riff | Aggiungi batteria | A → B → C → D · 16 battute |
 
 Nella guida **A–D** cambiano subito il mix. Sul dispositivo, a musica ferma, tieni **SAVE** e tocca **1–4** per richiamare una sezione. Con **SAVE + 13** passa da LOOP a SONG e premi **PLAY** per l’intera scaletta del file. I passi di salvataggio manuale insegnano a memorizzare le quattro sezioni. La scaletta è già programmata nei file scaricabili.
 
@@ -102,29 +104,29 @@ python3 tools/check-studies.py
 
 ## Silent Circle · Touch in the Night · Crash Version
 
-[Guida interattiva](night.html) · [Su FM-1](night.html#fm1) · [MP3](assets/touch-in-the-night.mp3) · [MIDI a quattro tracce](assets/fm1-touch-completo.mid)
+[Guida interattiva](src/night.html) · [Su FM-1](src/night.html#fm1) · [MP3](src/assets/touch-in-the-night.mp3) · [MIDI a quattro tracce](src/assets/fm1-touch-completo.mid)
 
 Ho ricavato gli ingressi e i registri dei due riff dalla [Crash Version indicata](https://www.youtube.com/watch?v=pcI3vfSaCF0) e confrontato le frasi strumentali con la [trascrizione MIDI 72679](https://midifind.com/files/s/s_other/silent_circle_touch_in_the_night/1778-1-0-72679). L’arrangiamento per FM-1 dura 5 minuti e 30 secondi. Ho scelto 120 BPM per far coincidere gli ingressi con i quattro tempi richiesti. Le 165 battute alternano i motivi strumentali con stacchi, variazioni e una coda didattica. Ho lasciato fuori il canto e i pad. L’MP3 contiene solo la sintesi di SLOOP.
 
 | Entra a | Parte | Suono e tasti | Guida |
 | --- | --- | --- | --- |
-| 0:12 | [Pizzicato](night.html#pizzicato) | T2 · FM PLUCK, OCT 0, 32 passi a 1/16 | [Passo 34](night-intro.html#passo-34) |
-| 0:28 | [Basso](night.html#basso) | T1 · FM BASS, ottave alternate a 1/8 | [Passo 13](night-intro.html#passo-13) |
-| 0:36 | [Lead 1](night.html#lead-1) | T3 · FAT LEAD, OCT −1, otto attacchi per battuta | [Passo 55](night-intro.html#passo-55) |
-| 0:52 | [Lead 2](night.html#lead-2) | T2 · FM PLUCK, OCT +1, risposta acuta sopra la T3 | [Passo 78](night-intro.html#passo-78) |
+| 0:12 | [Pizzicato](src/night.html#pizzicato) | T2 · FM PLUCK, OCT 0, 32 passi a 1/16 | [Passo 34](src/night-intro.html#passo-34) |
+| 0:28 | [Basso](src/night.html#basso) | T1 · FM BASS, ottave alternate a 1/8 | [Passo 13](src/night-intro.html#passo-13) |
+| 0:36 | [Lead 1](src/night.html#lead-1) | T3 · FAT LEAD, OCT −1, otto attacchi per battuta | [Passo 55](src/night-intro.html#passo-55) |
+| 0:52 | [Lead 2](src/night.html#lead-2) | T2 · FM PLUCK, OCT +1, risposta acuta sopra la T3 | [Passo 78](src/night-intro.html#passo-78) |
 
 1. Tocca uno dei quattro ingressi per ascoltarlo. Con **Solo** isoli la traccia indicata. Con **Riattiva tutte** rientra il gruppo.
 2. Segui i numeri nella griglia e sul pannello. La selezione automatica passa da uno strumento all’altro. Scegli manualmente la T3 per seguire il primo lead sotto il secondo.
 3. Per studiare prova **90 BPM**, **Ripeti parte** o **Ripeti 2 battute**. Le frecce vicino al trasporto cambiano parte, quelle vicino ai numeri di battuta si spostano di una battuta.
 4. **Su FM-1** segue le 16 righe SONG del file. A contiene la batteria, B il pizzicato e il basso dalla quinta battuta di sezione, C il riff principale e D entrambi i lead. T4 usa il kit 80S. B viene ripresa per 4 e poi 8 battute, così il basso entra al punto giusto. La riduzione riutilizza le sezioni mantenendo gli ingressi e la durata, con meno variazioni del brano intero.
 
-**Prima di caricare il file sullo strumento salva il brano attuale.** Il caricamento sostituisce il giro di lavoro, A–D e la scaletta. Nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/) usa **Song & sections → Export this song**. Conserva la copia, poi con **Load a song file** apri [touch-in-the-night.sloopsong](assets/touch-in-the-night.sloopsong). Da TRACKS premi **SAVE** per vedere SONG. Solo se leggi LOOP MODE, premi **OCT−** per passare a SONG MODE. Premi **PLAY**. Vedi il [manuale SLOOP](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md#14-song-mode-sections-chains-songs).
+**Prima di caricare il file sullo strumento salva il brano attuale.** Il caricamento sostituisce il giro di lavoro, A–D e la scaletta. Nell’[editor SLOOP](https://isod89.github.io/sloop-fm1/webapp/editor/) usa **Song & sections → Export this song**. Conserva la copia, poi con **Load a song file** apri [touch-in-the-night.sloopsong](src/assets/touch-in-the-night.sloopsong). Da TRACKS premi **SAVE** per vedere SONG. Solo se leggi LOOP MODE, premi **OCT−** per passare a SONG MODE. Premi **PLAY**. Vedi il [manuale SLOOP](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md#14-song-mode-sections-chains-songs).
 
 ### Suona live, salva e carica
 
-[Prova MUTE e SOLO](live.html#tracce) · [Cambia sezione](live.html#sezioni) · [Salva un giro](live.html#salva) · [Richiama un giro](live.html#carica) · [Esporta un brano](live.html#salva-file) · [Carica un brano](live.html#carica-file)
+[Prova MUTE e SOLO](src/live.html#tracce) · [Cambia sezione](src/live.html#sezioni) · [Salva un giro](src/live.html#salva) · [Richiama un giro](src/live.html#carica) · [Esporta un brano](src/live.html#salva-file) · [Carica un brano](src/live.html#carica-file)
 
-Il [Lead 1](night-intro.html#passo-59) usa **T3 · FAT LEAD**. Tocca brevemente **SEQ**, rilascia, cerca **PATTERN 2/2** con SELECT e gira KNOB 4 fino a **GATE 55%**. Con SEQ tenuto premuto KNOB 4 cambia la lunghezza del pattern. Il simulatore verifica il valore 70 sul parametro P_SGATE e la lettura 55% sul display. Per riprodurre questo suono su un file già caricato aggiorna C e D separatamente dopo avere esportato una copia del brano.
+Il [Lead 1](src/night-intro.html#passo-59) usa **T3 · FAT LEAD**. Tocca brevemente **SEQ**, rilascia, cerca **PATTERN 2/2** con SELECT e gira KNOB 4 fino a **GATE 55%**. Con SEQ tenuto premuto KNOB 4 cambia la lunghezza del pattern. Il simulatore verifica il valore 70 sul parametro P_SGATE e la lettura 55% sul display. Per riprodurre questo suono su un file già caricato aggiorna C e D separatamente dopo avere esportato una copia del brano.
 
 | Parte in D | Mute con GLO | Solo con GLO |
 | --- | --- | --- |
@@ -143,7 +145,7 @@ La guida via USB illustra **Song & sections → Export this song** e **Load a so
 
 ### Avanzato · Effetti del Lead 2
 
-Apri [Effetti Lead 2](avanzato.html) dalla pagina del brano o dall’esercizio. La demo ripete le due battute del Lead 2 sulla T2 a 120 BPM. **A** è FM PLUCK come nella guida. **B** parte con un esempio di suono più ricco. Le lettere del confronto sono indipendenti dalle sezioni della canzone.
+Apri [Effetti Lead 2](src/avanzato.html) dalla pagina del brano o dall’esercizio. La demo ripete le due battute del Lead 2 sulla T2 a 120 BPM. **A** è FM PLUCK come nella guida. **B** parte con un esempio di suono più ricco. Le lettere del confronto sono indipendenti dalle sezioni della canzone.
 
 1. Premi **Suona**, alterna A e B e poi attiva **Con base** per sentire anche basso, batteria e Lead 1.
 2. Per costruire il suono una modifica alla volta premi **Ripristina** e poi **Prova** a ogni passo. **Iniziale** annulla solo il parametro selezionato. **Prepara T2** spiega come richiamare la sezione D.
@@ -164,7 +166,7 @@ Dopo aver rigenerato il brano e l’esercizio, aggiorna i dati con il simulatore
 
 ```sh
 python3 tools/advanced.py /percorso/sloop-fm1
-python3 tools/check-advanced.py "file://$PWD/avanzato.html" /tmp/touch-fx.sloopsong
+python3 tools/check-advanced.py "file://$PWD/src/avanzato.html" /tmp/touch-fx.sloopsong
 node tools/check-effects.js /percorso/sloop-fm1 /tmp/touch-fx.sloopsong
 ```
 
@@ -180,7 +182,7 @@ node tools/check-cues.js
 python3 tools/check-live.py
 node tools/verify-song.js /percorso/sloop-fm1
 node tools/render-song.js /tmp/song.raw
-python3 tools/encode-song.py /tmp/song.raw assets/touch-in-the-night.mp3
+python3 tools/encode-song.py /tmp/song.raw src/assets/touch-in-the-night.mp3
 python3 tools/check-song.py
 ```
 
@@ -188,7 +190,7 @@ Il simulatore esegue il sequencer fino allo stop, il validatore dell’editor ri
 
 ### Costruire il giro e suonare il secondo lead
 
-[Ascolta i due lead](night-intro.html) · [Segui i 98 gesti](night-intro.html#passo-1) · [Prova la risposta acuta](night-intro.html#prova) · [MIDI di due battute](assets/fm1-touch-in-the-night.mid)
+[Ascolta i due lead](src/night-intro.html) · [Segui i 98 gesti](src/night-intro.html#passo-1) · [Prova la risposta acuta](src/night-intro.html#prova) · [MIDI di due battute](src/assets/fm1-touch-in-the-night.mid)
 
 Il giro usa La minore, Fa, Re minore e Sol. Cambia fondamentale ogni due movimenti. La batteria fa quattro colpi di cassa a battuta, rullante sul secondo e quarto movimento e charleston in ottavi.
 
@@ -205,13 +207,13 @@ Il giro usa La minore, Fa, Re minore e Sol. Cambia fondamentale ogni due movimen
 
 **Salva il giro prima di liberare T2** per la risposta acuta. La T3 resta al suo posto. Ritorna all’ottava 0, seleziona T2, svuota solo il pizzicato e imposta 16 passi a 1/8. Premi OCT+ una volta. Con OCT +1 usa **10 10 12 10** ai passi 1–4 e **9 9 10 9** ai passi 11–14. Allunga i passi 4 e 14 con LEN 2.
 
-Per registrare dal vivo fermati al [passo 84](night-intro.html#passo-84) con T2 vuota, FM PLUCK e OCT +1. Tocca REC, imposta START COUNT e QUANT ON, poi premi PLAY. Lascia KNOB 2 invariato. Dopo quattro clic suona gli otto attacchi e concludi con REC. Nel browser puoi provare con i tasti A, S, D oppure toccare i tre pulsanti. La registrazione resta nella pagina.
+Per registrare dal vivo fermati al [passo 84](src/night-intro.html#passo-84) con T2 vuota, FM PLUCK e OCT +1. Tocca REC, imposta START COUNT e QUANT ON, poi premi PLAY. Lascia KNOB 2 invariato. Dopo quattro clic suona gli otto attacchi e concludi con REC. Nel browser puoi provare con i tasti A, S, D oppure toccare i tre pulsanti. La registrazione resta nella pagina.
 
 Per rigenerare il giro usa `bash tools/simulate.sh /percorso/sloop-fm1 --night`. Il simulatore controlla ciascuna traccia, il conto alla rovescia e la durata delle note. Il browser usa il motore SLOOP di Synth e FX per calcolare le quattro parti a entrambe le velocità. Il file MIDI usa suoni General MIDI indicativi. Con Chrome e Playwright, `python3 tools/check-night.py` verifica il mixer, gli otto attacchi, il riascolto, i display e il download. Accetta anche l’URL della pagina pubblicata.
 
 ## Dopo il primo salvataggio
 
-[Guarda i quattro gesti sull’FM-1](base.html#passo-28-aiuto-4-1) o apri [le istruzioni per il secondo giro](intermedio.html#nuovo).
+[Guarda i quattro gesti sull’FM-1](src/base.html#passo-28-aiuto-4-1) o apri [le istruzioni per il secondo giro](src/intermedio.html#nuovo).
 
 1. Controlla di aver visto **SAVED A**. Se hai usato solo il salvataggio automatico, ferma la musica e salva in una sezione libera. Tieni **SAVE** e tocca **5**, **6**, **7** o **8** per A, B, C o D. Se leggi **AGAIN**, lascia SAVE e scegli un’altra sezione.
 2. Per una variazione puoi modificare subito il giro. Per un giro vuoto ferma la musica e da **TRACKS** tocca **ENV**, poi **SAVE**. Con **SELECT** vai a **TOOLS**. Gira **KNOB 4** due scatti a destra entro 1,5 secondi. Attendi **NEW LOOP, A-D KEPT** e tocca **HOME**. Le quattro tracce di lavoro ripartono vuote a 90 BPM.
@@ -222,31 +224,31 @@ L’FM-1 contiene un brano con quattro sezioni. Per conservare più brani comple
 
 ## Livello intermedio · L’Amour Toujours
 
-Apri [Suona live](intermedio.html) oppure [Costruisci il loop](intermedio.html#passo-1). È uno studio di quattro battute a 139 BPM sul motivo di Gigi D’Agostino. In [Note e MIDI](intermedio.html#note) puoi ascoltare il lead da solo, seguire i 32 passi e toccare una nota per passare ai tasti da premere.
+Apri [Suona live](src/intermedio.html) oppure [Costruisci il loop](src/intermedio.html#passo-1). È uno studio di quattro battute a 139 BPM sul motivo di Gigi D’Agostino. In [Note e MIDI](src/intermedio.html#note) puoi ascoltare il lead da solo, seguire i 32 passi e toccare una nota per passare ai tasti da premere.
 
 Il tema segue la voce superiore di Spoor 1 nel [MIDI di riferimento](https://midifind.com/files/d/d_other/dagostino_gigi_l_amour_toujours/901-1-0-25649), trasposta in Re e alzata di un’ottava. Il giro parte dal Fa♯ sul primo tempo. Sull’FM-1 lascia l’ottava a 0 e usa i tasti N6, 13, N9, 11 e 10.
 
-- **[Semplice](intermedio.html?lead=intro#note)**, 78 gesti. Le 18 note delle battute 33–36 tengono il Si4 del passo 27 per due passi. Imposta LEN 2 ai passi 1, 5, 9, 13, 17, 21, 25 e 27. [Scarica il MIDI semplice](assets/fm1-intro.mid).
-- **[Completo](intermedio.html#note)**, 76 gesti. La ripetizione alle battute 37–40 e 41–44 ha 19 note. L’ultimo LEN 2 è al passo 25. I passi 27–32 sono Si–La, Si–La, Si–La, tutti con LEN 1. Al passo 28 entra il La4 aggiuntivo. [Scarica il MIDI completo](assets/fm1-tema.mid).
-- **[Arpeggio](intermedio.html?lead=arpeggio#note)**, 69 gesti. La versione precedente segue le battute 10–13 della [riduzione per pianoforte di Marien Bosch](https://www.pianosolo.it/wp-content/uploads/2019/09/Gigi-D-Agostino-L-Amour-Toujours-pdf.pdf#page=1) con OCT+. [Scarica l’arpeggio MIDI](assets/fm1-arpeggio.mid).
+- **[Semplice](src/intermedio.html?lead=intro#note)**, 78 gesti. Le 18 note delle battute 33–36 tengono il Si4 del passo 27 per due passi. Imposta LEN 2 ai passi 1, 5, 9, 13, 17, 21, 25 e 27. [Scarica il MIDI semplice](src/assets/fm1-intro.mid).
+- **[Completo](src/intermedio.html#note)**, 76 gesti. La ripetizione alle battute 37–40 e 41–44 ha 19 note. L’ultimo LEN 2 è al passo 25. I passi 27–32 sono Si–La, Si–La, Si–La, tutti con LEN 1. Al passo 28 entra il La4 aggiuntivo. [Scarica il MIDI completo](src/assets/fm1-tema.mid).
+- **[Arpeggio](src/intermedio.html?lead=arpeggio#note)**, 69 gesti. La versione precedente segue le battute 10–13 della [riduzione per pianoforte di Marien Bosch](https://www.pianosolo.it/wp-content/uploads/2019/09/Gigi-D-Agostino-L-Amour-Toujours-pdf.pdf#page=1) con OCT+. [Scarica l’arpeggio MIDI](src/assets/fm1-arpeggio.mid).
 
 I tre MIDI contengono la sola traccia del lead su canale 3. Il basso, il pad e la batteria sono uguali in tutti i giri. Per l’armonia vedi anche gli [accordi per tastiera](https://szschlossmatt.ch/Faecher/Songs/L%27Amour%20Toujours.pdf).
 
-Per [separare i Fa♯ ripetuti](intermedio.html#stacco) su un giro già programmato, scegli **T3** con ALGORITHM, tocca **SEQ** e con **SELECT** vai a **PATTERN**. Con **KNOB 4** imposta **GATE 30%** e tocca **HOME**. Mantieni LEN 2 al passo 5 e LEN 1 al passo 7. Il passo 6 è la continuazione del 5. Con questo valore tutte le note di T3 si accorciano un po’. A 139 BPM il primo Fa♯ termina circa 44 ms prima del secondo. I MIDI semplice e completo usano le durate del sequencer, con gli stessi attacchi del tema.
+Per [separare i Fa♯ ripetuti](src/intermedio.html#stacco) su un giro già programmato, scegli **T3** con ALGORITHM, tocca **SEQ** e con **SELECT** vai a **PATTERN**. Con **KNOB 4** imposta **GATE 30%** e tocca **HOME**. Mantieni LEN 2 al passo 5 e LEN 1 al passo 7. Il passo 6 è la continuazione del 5. Con questo valore tutte le note di T3 si accorciano un po’. A 139 BPM il primo Fa♯ termina circa 44 ms prima del secondo. I MIDI semplice e completo usano le durate del sequencer, con gli stessi attacchi del tema.
 
-Con **Solo lead** ascolti la versione selezionata. **Inizio · 90 BPM** riproduce la prima battuta e illumina i due attacchi del Fa♯ sui passi 5 e 7. **Finale · 90 BPM** riproduce i passi 21–32 e 1–4 a intonazione invariata, così senti il ritorno al Fa♯. Per trasformare un giro semplice già programmato, segui [gli 11 gesti da B a C](intermedio.html?lead=modifica#passo-1). Parti con il giro semplice salvato in B. In T3 porta il passo 27 a LEN 1, scegli il La4 col tasto 10 e su pagina 2/2 premi SEQ + 12. Attiva la batteria, lascia accese solo T3 e T4 e salva in C con SAVE + 7 se è libera.
+Con **Solo lead** ascolti la versione selezionata. **Inizio · 90 BPM** riproduce la prima battuta e illumina i due attacchi del Fa♯ sui passi 5 e 7. **Finale · 90 BPM** riproduce i passi 21–32 e 1–4 a intonazione invariata, così senti il ritorno al Fa♯. Per trasformare un giro semplice già programmato, segui [gli 11 gesti da B a C](src/intermedio.html?lead=modifica#passo-1). Parti con il giro semplice salvato in B. In T3 porta il passo 27 a LEN 1, scegli il La4 col tasto 10 e su pagina 2/2 premi SEQ + 12. Attiva la batteria, lascia accese solo T3 e T4 e salva in C con SAVE + 7 se è libera.
 
 ### Dall’arpeggio al tema
 
 Premi **Suona** con **Entrate automatiche** attive. Il primo giro usa l’arpeggio da solo. A ogni giro di quattro battute cambia la melodia o entra una parte. Dopo il quinto ingresso il mix completo continua a suonare. **Salta intro** parte dal tema semplice e mantiene le entrate automatiche attive. Con i cinque pulsanti scegli manualmente la parte da ripetere.
 
-Sull’FM-1 [prepara le tre sezioni](intermedio.html#sezioni). Questo esempio riserva A al giro base. Usa solo sezioni libere e salva le modifiche prima di caricare un altro giro. Verifica che i solo siano disattivati e che le tracce attive corrispondano alla tabella. Se vedi AGAIN, lascia SAVE senza ripremere.
+Sull’FM-1 [prepara le tre sezioni](src/intermedio.html#sezioni). Questo esempio riserva A al giro base. Usa solo sezioni libere e salva le modifiche prima di caricare un altro giro. Verifica che i solo siano disattivati e che le tracce attive corrispondano alla tabella. Se vedi AGAIN, lascia SAVE senza ripremere.
 
 | Sezione | Tracce attive al salvataggio | Tasti per salvare a musica ferma |
 | --- | --- | --- |
-| [D · Arpeggio](intermedio.html?lead=arpeggio#passo-1) | Solo T3 | SAVE + 8 |
-| [B · Tema semplice](intermedio.html?lead=intro#passo-1) | Solo T3 | SAVE + 6 |
-| [C · Tema completo](intermedio.html?lead=modifica#passo-1) | T3 e T4 | SAVE + 7 |
+| [D · Arpeggio](src/intermedio.html?lead=arpeggio#passo-1) | Solo T3 | SAVE + 8 |
+| [B · Tema semplice](src/intermedio.html?lead=intro#passo-1) | Solo T3 | SAVE + 6 |
+| [C · Tema completo](src/intermedio.html?lead=modifica#passo-1) | T3 e T4 | SAVE + 7 |
 
 In LOOP MODE richiama i giri già salvati. Il cambio di sezione a musica avviata avviene sulla battuta successiva.
 
@@ -275,7 +277,7 @@ Per programmare le quattro tracce usa **Costruisci il loop**. Prima salva il tuo
 
 ## Synth e FX
 
-Apri [Synth e FX](lead.html) dal livello intermedio. Premi **Suona** e alterna **A Originale** e **B Modificato**. Il giro continua dallo stesso punto. Attiva **Con base** per sentire anche batteria, basso e pad. A e B sono due confronti nella demo, indipendenti dalle sezioni salvate sull’FM-1.
+Apri [Synth e FX](src/lead.html) dal livello intermedio. Premi **Suona** e alterna **A Originale** e **B Modificato**. Il giro continua dallo stesso punto. Attiva **Con base** per sentire anche batteria, basso e pad. A e B sono due confronti nella demo, indipendenti dalle sezioni salvate sull’FM-1.
 
 Per ascoltare una sola modifica, scegli **Ripristina** e poi **Prova** sotto il parametro che ti interessa. Sposta il cursore mentre il giro suona. **Esempio completo** ripristina le sei regolazioni proposte. La demo riparte dall’esempio quando ricarichi la pagina. Per conservare il suono sullo strumento, ricopia i valori di B e salva il giro in una sezione libera.
 
@@ -290,7 +292,7 @@ Sull’FM-1 parti da TRACKS, seleziona T3 con **ALGORITHM** e verifica **ANALOG 
 | DLY · Delay | FX → FX 1/7 | 3 | 20% | 27% |
 | REV · Riverbero | FX → FX 1/7 | 4 | 16% | 25% |
 
-Il motore WebAssembly è quello dell’[editor SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56), distribuito senza modifiche in `lab-engine.js`. Vedi [sorgente](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/firmware/host/preview.c), [licenza GPL 3.0](assets/sloop-LICENSE.txt) e [crediti](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md). Il browser calcola l’audio a 44,1 kHz con AudioWorklet. Se il browser blocca il caricamento del modulo da file locale viene usato il callback Web Audio tradizionale.
+Il motore WebAssembly è quello dell’[editor SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56), distribuito senza modifiche in `src/data/lab-engine.js`. Vedi [sorgente](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/firmware/host/preview.c), [licenza GPL 3.0](src/assets/sloop-LICENSE.txt) e [crediti](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md). Il browser calcola l’audio a 44,1 kHz con AudioWorklet. Se il browser blocca il caricamento del modulo da file locale viene usato il callback Web Audio tradizionale.
 
 Per rigenerare le schermate e il contenuto del giro esegui `bash tools/simulate.sh /percorso/sloop-fm1 --lead`. Il simulatore esegue il tema completo e legge i 128 valori di ciascuna manopola. `tools/lead.py` riunisce in un’immagine le parti variabili dei display. `python3 tools/check-lead.py` verifica il risultato con Chrome e Playwright. Accetta anche l’URL di `lead.html`.
 
@@ -345,9 +347,9 @@ Con PLAY/STOP avvii o fermi il giro. A musica ferma, tieni SAVE e tocca 5, 6, 7 
 
 Questa guida indipendente è dedicata alla community della M-VAVE FM-1. Non è un prodotto ufficiale di M-VAVE, Hügelton Instruments o degli sviluppatori del firmware.
 
-- [SLOOP di isod89](https://github.com/isod89/sloop-fm1) e [Felucca di Leo Kuroshita e Hügelton Instruments](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md) sono alla base del simulatore e del motore audio. Il repository della guida include il motore WebAssembly in `lab-engine.js`. Sono disponibili il [sorgente della versione utilizzata e gli strumenti di compilazione](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56), la [GPL 3.0 del motore](assets/sloop-LICENSE.txt) e la [licenza Apache 2.0 di msfa](assets/Apache-2.0-msfa.txt).
+- [SLOOP di isod89](https://github.com/isod89/sloop-fm1) e [Felucca di Leo Kuroshita e Hügelton Instruments](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/LICENSING.md) sono alla base del simulatore e del motore audio. Il repository della guida include il motore WebAssembly in `src/data/lab-engine.js`. Sono disponibili il [sorgente della versione utilizzata e gli strumenti di compilazione](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56), la [GPL 3.0 del motore](src/assets/sloop-LICENSE.txt) e la [licenza Apache 2.0 di msfa](src/assets/Apache-2.0-msfa.txt).
 - Le lezioni musicali contengono arrangiamenti didattici di *L’Amour Toujours* di Gigi D’Agostino e *Touch in the Night* dei Silent Circle. I brani appartengono ai rispettivi titolari. Le demo sono generate dal sintetizzatore.
-- Il carattere Inter è distribuito con [SIL Open Font License](assets/OFL-inter.txt).
+- Il carattere Inter è distribuito con [SIL Open Font License](src/assets/OFL-inter.txt).
 
 ## Pubblicazione su GitHub Pages
 
@@ -360,7 +362,7 @@ bash tools/static.sh
 python3 tools/check-site.py
 ```
 
-Per una destinazione diversa imposta `SITE_URL` prima di entrambi i comandi, ad esempio `export SITE_URL=https://example.org/guida/`. In `public/`, `index.html` sceglie la lingua del visitatore e presenta l’inglese nelle anteprime social e senza JavaScript. Le quattro edizioni con lingua esplicita sono `it.html`, `en.html`, `ru.html` ed `es.html`. I testi, i metadati Open Graph e Twitter, gli URL canonici, le lingue alternative e i dati strutturati sono presenti nell’HTML iniziale. La build genera anche la [sitemap](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/sitemap.xml). Le immagini da 1200 × 630 px si trovano in `assets/og-fm1-*.jpg`.
+Per una destinazione diversa imposta `SITE_URL` prima di entrambi i comandi, ad esempio `export SITE_URL=https://example.org/guida/`. In `public/`, `index.html` sceglie la lingua del visitatore e presenta l’inglese nelle anteprime social e senza JavaScript. Le quattro edizioni con lingua esplicita sono `it.html`, `en.html`, `ru.html` ed `es.html`. I testi, i metadati Open Graph e Twitter, gli URL canonici, le lingue alternative e i dati strutturati sono presenti nell’HTML iniziale. La build genera anche la [sitemap](https://aureliacodex5-sketch.github.io/fm1-sloop-guide/sitemap.xml). Le immagini da 1200 × 630 px si trovano in `src/assets/og-fm1-*.jpg`.
 
 ### Cloudflare Web Analytics
 
@@ -372,24 +374,40 @@ La build include lo script nella home automatica, nelle quattro edizioni e in tu
 
 ## Lingue e anteprime social
 
-- Modifica le etichette della home e i metadati in `tools/home.py`. Mantieni coerente la sezione SEO di `index.html` per la copia sorgente.
-- In `translations.js` ogni riga contiene il testo italiano seguito da inglese, russo e spagnolo. Mantieni i nomi dei tasti tra parentesi quadre e gli evidenziatori del testo. Le istruzioni dinamiche usano `i18n()` in `language.js`.
+- Modifica le etichette della home e i metadati in `tools/home.py`. Mantieni coerente la sezione SEO di `src/index.html` per la copia sorgente.
+- In `src/js/translations.js` ogni riga contiene il testo italiano seguito da inglese, russo e spagnolo. Mantieni i nomi dei tasti tra parentesi quadre e gli evidenziatori del testo. Le istruzioni dinamiche usano `i18n()` in `src/js/language.js`.
 - Il link generale mantiene la scelta salvata. In sua assenza, la guida segue le preferenze del browser in ordine, riconoscendo anche le varianti regionali come `es-MX`. Il rilevamento automatico non scrive una preferenza permanente. Un link con la lingua esplicita ha la precedenza e aggiorna la preferenza.
 - Per condividere una lezione in una lingua precisa puoi usare ad esempio `intermedio.html?lead=intro&lang=es#passo-7`. Il selettore memorizza la preferenza in `sloop.guide.language` quando il browser lo consente. La guida è statica e funziona anche offline.
 - Dopo la pubblicazione verifica le quattro versioni con `python3 tools/check-languages.py` usando Chrome e Playwright. Il test usa `public/` oppure l’URL della cartella pubblica passato come argomento. Verifica anche le anteprime senza JavaScript, la ricerca, i collegamenti, l’impaginazione e i dati del file SLOOP scaricato.
 
+## Cartelle del progetto
+
+La [mappa degli strumenti](tools/README.md) indica quali file modificare e quali test eseguire per ciascuna lezione.
+
+| Percorso | Contenuto |
+| --- | --- |
+| `src/index.html` e `src/*.html` | Menu offline e pagine delle lezioni |
+| `src/js/` e `src/css/` | Interazioni, traduzioni e stili |
+| `src/data/` | Dati delle lezioni, display e motore audio prodotti dai generatori |
+| `src/assets/` | Progetti FM-1, MIDI, audio, immagini, font e licenze |
+| `tools/` | Generatori, simulatore, build e test |
+| `media/` | Materiali locali per brano, esclusi da Git e dalla pubblicazione |
+| `public/` | Sito generato con gli URL pubblici delle lezioni |
+
+Modifica i sorgenti in `src/` e lancia i comandi dalla radice del progetto. Per provare le quattro edizioni, esegui `bash tools/static.sh` e poi `python3 -m http.server 8000 --bind 127.0.0.1 --directory public`. Apri [la guida locale](http://127.0.0.1:8000/). Le modifiche dirette alle pagine di `public/` vengono sovrascritte alla compilazione successiva.
+
 ## Progetto e verifiche
 
-- Il menu è in `index.html`. I collegamenti alle mini guide usano `data-group` per i filtri e `data-keywords` per la ricerca. Stile e comportamento sono in `menu.css` e `menu.js`. Le pagine delle lezioni usano `common.js` per registrare il passo.
-- Le sette domande in `faq-topics.js` alimentano anche la ricerca del menu. `faq-steps.js` definisce i percorsi e `faq.js` mostra tasti e display. Per rigenerare le schermate usa `python3 tools/live.py /percorso/sloop-fm1 --faq` con i prerequisiti del simulatore. I display di A–D sono condivisi con la mini guida live.
+- Il menu è in `src/index.html`. I collegamenti alle mini guide usano `data-group` per i filtri e `data-keywords` per la ricerca. Stile e comportamento sono in `src/css/menu.css` e `src/js/menu.js`. Le pagine delle lezioni usano `src/js/common.js` per registrare il passo.
+- Le sette domande in `src/js/faq-topics.js` alimentano anche la ricerca del menu. `src/js/faq-steps.js` definisce i percorsi e `src/js/faq.js` mostra tasti e display. Per rigenerare le schermate usa `python3 tools/live.py /percorso/sloop-fm1 --faq` con i prerequisiti del simulatore. I display di A–D sono condivisi con la mini guida live.
 - Esegui `python3 tools/check-faq.py` con Chrome e Playwright per verificare percorsi, schermate, tasti, audio, collegamenti di ritorno e impaginazione.
 - Esegui `python3 tools/check-menu.py` con Chrome e Playwright per controllare i percorsi, le vecchie scorciatoie, il segnalibro e le larghezze da 320 a 1920 px. Puoi passare l’URL del menu come argomento. Per rigenerare la copertina della prima lezione dal pannello usa `python3 tools/menu-panel.py`.
 
-- Modifica le istruzioni in `lessons.js`, il pannello in `panel.js`, la navigazione in `guide.js`, il lettore Web Audio in `audio.js` e la grafica in `style.css`.
+- Modifica le istruzioni in `src/js/lessons.js`, il pannello in `src/js/panel.js`, la navigazione in `src/js/guide.js`, il lettore Web Audio in `src/js/audio.js` e la grafica in `src/css/style.css`.
 - Esegui `bash tools/static.sh` per ricopiare i file della guida nella cartella pubblicabile `public/`.
 - Esegui `python3 tools/check.py` con Chrome e Playwright per verificare la navigazione, le luci e le dimensioni della pagina. Per misurare il segnale riprodotto e verificare i controlli usa `python3 tools/check-audio.py`. Con `python3 tools/check-screens.py` verifichi le 39 pagine, i selettori, le scorciatoie e i visualizzatori. Tutti e tre i test accettano l’URL della guida come argomento facoltativo.
-- Per ripetere la verifica sul firmware usa `bash tools/simulate.sh /percorso/sloop-fm1` con un checkout della versione indicata sotto, compilatore C, Python 3 e Pillow. Aggiungi `--audio` alla fine del comando per rigenerare anche i file in `assets/audio/`. Il test usa il simulatore del repository e crea i file di verifica nella sua cartella build. Non serve collegare l’FM-1.
+- Per ripetere la verifica sul firmware usa `bash tools/simulate.sh /percorso/sloop-fm1` con un checkout della versione indicata sotto, compilatore C, Python 3 e Pillow. Aggiungi `--audio` alla fine del comando per rigenerare anche i file in `src/assets/audio/`. Il test usa il simulatore del repository e crea i file di verifica nella sua cartella build. Non serve collegare l’FM-1.
 
-- Per rigenerare il display usa `bash tools/simulate.sh /percorso/sloop-fm1 --screens` con Pillow dotato del codec WebP. Lo script usa una copia temporanea del test di SLOOP per simulare una sezione libera e gli input della calibrazione. `tools/screens.c` genera i fotogrammi. `tools/pack-screens.py` li raccoglie senza perdita in `lcd.js` e `assets/lcd/`. La sequenza dei gesti è in `display.js` e i testi delle pagine in `screens.js`.
+- Per rigenerare il display usa `bash tools/simulate.sh /percorso/sloop-fm1 --screens` con Pillow dotato del codec WebP. Lo script usa una copia temporanea del test di SLOOP per simulare una sezione libera e gli input della calibrazione. `tools/screens.c` genera i fotogrammi. `tools/pack-screens.py` li raccoglie senza perdita in `src/data/lcd.js` e `src/assets/lcd/`. La sequenza dei gesti è in `src/js/display.js` e i testi delle pagine in `src/js/screens.js`.
 
-Le istruzioni seguono la [guida SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md). Il [simulatore di SLOOP](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/tests/ui_pages_test.c) permette di verificare i comandi e i pattern. Il disegno del pannello riprende le posizioni dei controlli della [M-VAVE FM-1](https://www.cuvave.com/product?id=fm-1). I fotogrammi provengono da SLOOP 2.8.5, basato su Felucca. [Codice sorgente del firmware e licenza GPL-3.0](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56). Il font Inter è incluso con la [licenza OFL](assets/OFL-inter.txt).
+Le istruzioni seguono la [guida SLOOP 2.8.5](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/GUIDE.md). Il [simulatore di SLOOP](https://github.com/isod89/sloop-fm1/blob/bac9c05ea7627449405aa10e48da21d75b6c8c56/tests/ui_pages_test.c) permette di verificare i comandi e i pattern. Il disegno del pannello riprende le posizioni dei controlli della [M-VAVE FM-1](https://www.cuvave.com/product?id=fm-1). I fotogrammi provengono da SLOOP 2.8.5, basato su Felucca. [Codice sorgente del firmware e licenza GPL-3.0](https://github.com/isod89/sloop-fm1/tree/bac9c05ea7627449405aa10e48da21d75b6c8c56). Il font Inter è incluso con la [licenza OFL](src/assets/OFL-inter.txt).

@@ -1,11 +1,45 @@
 """Check instrumental lessons, browser audio and physical cues."""
+from contextlib import contextmanager, suppress
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
+from threading import Thread
 from playwright.sync_api import sync_playwright
 from urllib.parse import urljoin, urlsplit
 import json, sys, shutil
 
-base=sys.argv[1] if len(sys.argv)>1 else (Path(__file__).resolve().parents[1]/'public').as_uri()+'/'
-with sync_playwright() as pw:
+project_root = Path(__file__).resolve().parents[1]
+
+
+class PreviewHandler(SimpleHTTPRequestHandler):
+    def handle(self):
+        # Stopping a preview can close the connection mid-stream.
+        with suppress(BrokenPipeError, ConnectionResetError):
+            super().handle()
+
+    def log_message(self, format, *args):
+        pass
+
+
+@contextmanager
+def preview():
+    if len(sys.argv) > 1:
+        yield sys.argv[1]
+        return
+    # Chrome can fall back to ScriptProcessor on file://. The checks below
+    # observe AudioWorklet messages, so serve the built site over loopback.
+    handler = partial(PreviewHandler, directory=str(project_root / 'public'))
+    with ThreadingHTTPServer(('127.0.0.1', 0), handler) as server:
+        thread = Thread(target=server.serve_forever, daemon=True)
+        thread.start()
+        try:
+            yield f'http://127.0.0.1:{server.server_port}/'
+        finally:
+            server.shutdown()
+            thread.join()
+
+
+with preview() as base, sync_playwright() as pw:
     b=pw.chromium.launch(executable_path=shutil.which('google-chrome'),args=['--disable-gpu','--disable-dev-shm-usage'])
     p=b.new_page(locale='it-IT',reduced_motion='reduce')
     p.set_default_timeout(10000)
@@ -83,7 +117,7 @@ with sync_playwright() as pw:
                 f=grab.value
                 assert f.suggested_filename==filename
                 project=f.path()
-            assert project.read_bytes()==(Path(__file__).resolve().parents[1]/'assets'/filename).read_bytes()
+            assert project.read_bytes()==(project_root/'src/assets'/filename).read_bytes()
             assert [x['id'] for x in json.loads(project.read_text())['objects']]==[0,2,3,4,5]
         for lang,w in [('it',390),('en',768),('es',1260),('ru',320)]:
             p.set_viewport_size(dict(width=w,height=810))

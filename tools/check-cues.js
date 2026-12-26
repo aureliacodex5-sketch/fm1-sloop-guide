@@ -1,8 +1,8 @@
 // Verify the live intro against the hardware arrangement, including the second request for B.
 const fs=require('node:fs'),vm=require('node:vm'),assert=require('node:assert/strict');
 process.chdir(require('node:path').join(__dirname,'..'));
-for(const f of ['lab-audio','lab-engine','night-data','song-data','song-audio']){
-  vm.runInThisContext(fs.readFileSync(f+'.js','utf8'),{filename:f+'.js'});
+for(const f of ['js/lab-audio','data/lab-engine','data/night-data','data/song-data','js/song-audio']){
+  vm.runInThisContext(fs.readFileSync('src/'+f+'.js','utf8'),{filename:f+'.js'});
 }
 const module2=new WebAssembly.Module(Buffer.from(previewBytes,'base64'));
 const full=[],ranges={};

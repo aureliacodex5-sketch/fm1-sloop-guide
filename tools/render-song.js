@@ -1,8 +1,8 @@
 // Offline test and optional stereo PCM16 render of the web score.
 const fs=require('node:fs'),vm=require('node:vm');
 const assert=require('node:assert/strict');
-for(const file of ['lab-audio','lab-engine','night-data','song-data','song-audio'])
-  vm.runInThisContext(fs.readFileSync(file+'.js','utf8'));
+for(const file of ['js/lab-audio','data/lab-engine','data/night-data','data/song-data','js/song-audio'])
+  vm.runInThisContext(fs.readFileSync('src/'+file+'.js','utf8'));
 const module2=new WebAssembly.Module(Buffer.from(previewBytes,'base64'));
 const {order,slots,full}=touchSong;
 const compact=order.flatMap(p=>Array.from({length:p.bars},(_,i)=>slots[p.slot][i%slots[p.slot].length]));

@@ -6,7 +6,7 @@ import sys
 import wave
 
 src = Path(sys.argv[1])
-dest = Path(__file__).resolve().parents[1] / 'assets' / 'audio'
+dest = Path(__file__).resolve().parents[1] / 'src/assets' / 'audio'
 dest.mkdir(exist_ok=True)
 rate = 44100
 bar = rate * 2
