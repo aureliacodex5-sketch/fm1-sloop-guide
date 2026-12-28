@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f6f2">
+  <title>The Final Countdown · Europe · SLOOP FM-1</title>
+  <link rel="icon" href="assets/sloop.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/final-countdown-lcd.webp" as="image" id="atlas">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/language.css">
+  <link rel="stylesheet" href="css/study.css">
+  <link rel="stylesheet" href="css/just-dance.css">
+  <link rel="stylesheet" href="css/final-countdown.css">
+  <script defer src="js/translations.js"></script>
+  <script defer src="js/language.js"></script>
+  <script defer src="js/common.js"></script>
+  <script defer src="js/lessons.js"></script>
+  <script defer src="js/panel.js"></script>
+  <script defer src="data/lab-engine.js"></script>
+  <script defer src="js/lab-audio.js"></script>
+  <script defer src="data/final-countdown-data.js"></script>
+  <script defer src="js/patch.js"></script>
+  <script defer src="js/final-countdown.js"></script>
+</head>
+<body class="final-countdown">
+  <header>
+    <div class="wrap head">
+      <a class="brand returnMenu" href="index.html" aria-label="SLOOP · Menu iniziale"><img src="assets/sloop.svg" alt=""><b>SLOOP</b><span><i data-icon="blocks"></i>Menu</span></a>
+      <a class="openFaq" href="faq.html"><i data-icon="undo"></i>Se sbagli</a>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="overview">
+      <div>
+        <p class="byline">Europe <span>·</span> <span>Base</span></p>
+        <h1>The Final Countdown</h1>
+      </div>
+      <div class="controls">
+        <button id="tempo" aria-pressed="false"><i data-icon="tempo"></i>90 BPM</button>
+        <button id="play"><i data-icon="play"></i>Ascolta</button>
+      </div>
+    </div>
+    <div class="studio">
+      <div class="instrument">
+        <div class="desk">
+          <canvas width="1880" height="1170" id="panel" data-notes role="img" aria-label="FM-1. I tasti bianchi in basso vanno da 1 a 16. N1 – N11 sono i tasti neri."></canvas>
+        </div>
+        <div class="legend">
+          <span><i></i>Tieni premuto</span><span><i></i>Tocca o gira</span>
+          <button id="screen"><i data-icon="expand"></i>Display FM-1</button>
+        </div>
+        <div id="hands" role="group" aria-label="Scegli cosa ascoltare">
+          <button data-mix="1"><b>T1</b><span>Note basse</span></button>
+          <button data-mix="4"><b>T3</b><span>Melodia</span></button>
+          <button data-mix="5"><b>T1 + T3</b><span>Insieme</span></button>
+        </div>
+        <p hidden id="audioError" role="alert">Audio non disponibile</p>
+      </div>
+      <section class="studyCard" aria-label="Passo per passo">
+        <div class="progressHead">
+          <select id="chapter" aria-label="Passo per passo"></select>
+          <span id="counter"></span>
+        </div>
+        <input id="scrub" aria-label="Passo per passo" type="range" min="1" value="1">
+        <div id="copy" aria-live="polite">
+          <p id="topic"></p>
+          <h2 id="stepName"></h2>
+          <p id="instruction"></p>
+          <p id="tip"></p>
+          <a id="resetHelp" href="base.html#passo-28-aiuto-4-1">Come iniziare un nuovo loop</a>
+        </div>
+        <div class="navigate">
+          <button id="prev"><i data-icon="left"></i>Indietro</button>
+          <button id="replay" aria-label="Ripeti l’animazione" title="Ripeti l’animazione"><i data-icon="replay"></i></button>
+          <button id="next"></button>
+        </div>
+      </section>
+    </div>
+    <section id="phrase" aria-labelledby="phraseTitle">
+      <div class="phraseHead">
+        <h2 id="phraseTitle">Le quattro frasi</h2>
+        <span id="meter"></span>
+      </div>
+      <p>Tocca una frase per ripeterla. Le barre lunghe indicano le note da tenere. Lascia uno spazio dove la riga è vuota.</p>
+      <div id="clips"></div>
+      <div class="keyHead">
+        <button data-practice="4" id="full"><i data-icon="replay"></i>Giro completo</button>
+        <span id="handLabel"></span>
+      </div>
+      <div id="pads"></div>
+      <p>Tieni premuti i tasti qui sopra per provare le note. Con entrambe le tracce attive, la tastiera segue la melodia. Per vedere i tasti bassi scegli T1.</p>
+    </section>
+    <details class="project" id="song">
+      <summary><i data-icon="download"></i>Scarica il suono o tutta l’intro</summary>
+      <p><strong>Il caricamento sostituisce il giro corrente, le sezioni A–D e il loro ordine. Il download lascia intatto lo strumento.</strong></p>
+      <ol>
+        <li>Con la musica ferma collega la FM-1 via USB. In SLOOP Editor premi Connect, poi Song &amp; sections → Songs → Export this song. Verifica di avere la copia sul computer.</li>
+        <li>Scarica il progetto .sloopsong. In Songs premi Load a song file, scegli il file e attendi la conferma.</li>
+        <li>Premi PLAY per ascoltare il giro. In SONG MODE la sezione A suona entrambe le mani, B solo T1, C solo T3 e D di nuovo insieme.</li>
+      </ol>
+      <p>Per il solo timbro della melodia, seleziona T3. In Library → Import scegli il JSON e premi Audition su COUNTDOWN.</p>
+      <div>
+        <a href="assets/final-countdown.sloopsong" download="The-Final-Countdown.sloopsong"><i data-icon="download"></i>T1 + T3 · .sloopsong</a>
+        <a href="assets/final-countdown.json" download="final-countdown.json"><i data-icon="download"></i>T3 · COUNTDOWN · .json</a>
+        <a href="https://isod89.github.io/sloop-fm1/webapp/editor/" target="_blank" rel="noopener">SLOOP Editor<i data-icon="external"></i></a>
+      </div>
+    </details>
+    <div class="studyLinks">
+      <span><b>SLOOP 2.8.5</b> · <span>Intro strumentale</span> · <a href="https://www.hooktheory.com/theorytab/view/europe/the-final-countdown" target="_blank" rel="noopener">Hooktheory</a> · <a href="https://www.midiworld.com/search/?q=final+countdown" target="_blank" rel="noopener">MIDIWorld</a> · <a href="https://music.apple.com/us/song/196480329" target="_blank" rel="noopener">Apple Music</a></span>
+      <a href="just-dance.html">Just Dance<i data-icon="right"></i></a>
+    </div>
+  </main>
+  <dialog id="zoomLCD" aria-label="Display FM-1">
+    <button id="closeLCD" aria-label="Chiudi"><i data-icon="close"></i></button>
+    <canvas id="bigScreen" width="240" height="240"></canvas>
+  </dialog>
+</body>
+</html>

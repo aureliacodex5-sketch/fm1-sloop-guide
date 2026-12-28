@@ -14,6 +14,7 @@ Segui le animazioni dei tasti, ascolta i loop e prepara una traccia con il firmw
 | Base | [Il tuo primo loop](src/base.html) | Batteria, basso e lead in 28 gesti |
 | Intermedio | [L’Amour Toujours](src/intermedio.html) | Fai entrare le quattro tracce o [programma il giro](src/intermedio.html#passo-1) |
 | Breve | [Just Dance](src/just-dance.html) | Il synth iniziale con ARP REPEAT in 8 passi |
+| Base | [The Final Countdown](src/final-countdown.html) | L’intro degli Europe su due tracce, con le quattro frasi a 118 e 90 BPM |
 | Intermedio | [Children](src/children.html) | Piano, note lunghe, delay e basso in levare in 105 gesti |
 | Intermedio | [Smalltown Boy](src/smalltown-boy.html) | Intro strumentale in 104 passi e 19 passi finali per il timbro del riff |
 | Intermedio | [Discolabirinto](src/discolabirinto.html) | Synth in 7/4, basso, batteria e lead con effetti dal vivo |
@@ -45,6 +46,16 @@ Nella [sezione interattiva](src/discolabirinto.html#phrase) scegli **Suona tu** 
 - Per [tre tracce complete](src/assets/discolabirinto-live.sloopsong) esporta prima il tuo lavoro. Anche questo file sostituisce il loop e le sezioni A–D. In LOOP ripeti il giro in Mi con tutte le parti e gestisci i mute con **GLO + 1, 4 o 2**. In SONG suonano tutte le parti in tutti e quattro i giri. Per mantenere la selezione fra sezioni usa **GLO + 5** (lead), **GLO + 8** (batteria) e **GLO + 6** (basso). Sono i tasti SOLO, puoi combinarli. Disattiva tutti i SOLO per tornare alle tre tracce.
 - Per [tutta l’intro con ingressi automatici](src/assets/discolabirinto.sloopsong), esporta prima il tuo brano. Il caricamento sostituisce il loop e le sezioni A–D. In modalità SONG le sezioni occupano 2 + 2 + 2 + 1 battute da quattro quarti. I 112 passi seguono le quattro frasi in 7/4 senza aggiungere pause.
 - Per rigenerare schermate, patch e file del brano usa `python3 tools/discolabirinto.py /percorso/sloop-fm1` con SLOOP 2.8.5.
+
+## Europe · The Final Countdown
+
+[Apri la lezione](src/final-countdown.html). Premi **T1** per seguire le note basse a OCT −2, **T3** per la melodia a OCT 0 o **T1 + T3** per entrambe. Il timbro di partenza è SYN BRASS su tutte e due le tracce. Sulla melodia alza CUT a 555 Hz, CHO al 36% e REV al 31%.
+
+Al [passo 3](src/final-countdown.html#passo-3) prova la mano sinistra. Dal [passo 7](src/final-countdown.html#passo-7) puoi ripetere una delle quattro frasi e guardare la lunghezza delle note. Ogni frase ricomincia con un attacco della mano sinistra per poterla provare da sola. **Giro completo** collega le quattro frasi. Per esercitarti sullo strumento, scegli **T1** nella guida e suona la melodia sul tuo FM-1.
+
+Il [progetto a due tracce](src/assets/final-countdown.sloopsong) contiene il loop di quattro battute. In SONG MODE la sezione A suona le due parti, B solo la mano sinistra, C solo la destra e D le due parti insieme. Prima di importare il progetto, esporta il tuo lavoro perché il caricamento sostituisce il loop e le sezioni. Per il solo timbro della melodia usa la [patch COUNTDOWN](src/assets/final-countdown.json) in Library → Import.
+
+Il riff è un arrangiamento didattico basato sul [brano](https://music.apple.com/us/song/196480329), sul [MIDI di riferimento](https://www.midiworld.com/search/?q=final+countdown) e sull’[analisi di Hooktheory](https://www.hooktheory.com/theorytab/view/europe/the-final-countdown). Per rigenerare schermate, patch, progetto e anteprima, usa `python3 tools/final-countdown.py /percorso/sloop-fm1`.
 
 ## Lady Gaga · Just Dance
 

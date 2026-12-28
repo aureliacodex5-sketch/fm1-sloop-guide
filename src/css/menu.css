@@ -253,3 +253,8 @@
   .teaser .level{font-size:10px;gap:4px}
   .preview{right:7px;width:31px;height:31px;top:calc(50% - 15px)}
 }
+.course.brass{--shade:#97351d;--high:#ffe6bd;--low:#f49e62;--angle:-9deg}
+@media(min-width:666px){
+  .moreSongs{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+.teaser .course.brass .level i{mask:linear-gradient(to right,#000 30%,#0003 30%)}

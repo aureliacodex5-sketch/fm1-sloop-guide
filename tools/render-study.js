@@ -32,7 +32,7 @@ function render(bpm,mask,freeMix=false){
     freeMix?'live peaks '+peaks.map(p=>p.toFixed(3)).join(' '):'');
   assert(peak<=1 && rms>.002);
   // Check the mixer's actual output, including the silent opening on T2/T4.
-  if(study.backing){
+  if(study.early){
     if(freeMix)assert(peaks.every(p=>p>.015),'A live part is missing from a phrase');
     const beats=freeMix||mask&1?0:mask&8?7:14;
     const start=44100*beats*60/bpm;

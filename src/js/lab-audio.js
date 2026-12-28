@@ -24,7 +24,7 @@ function leadDSP(options,position){
   const {ids,track=2,shared=[],patterns,backing={}}=options;
   // A 7/4 phrase fits on the device. Queue the next row during the last
   // sixteenth so the firmware clock, LFO and effect tails stay continuous.
-  let phrase=0,queued=-1,soloPhrase=false,countIn=0;
+  let phrase=0,queued=-1,soloPhrase=null,countIn=0;
   const length=patterns?.[0].length;
   const parts=Object.entries(backing);
   const rests=patterns?.[0].map(()=>[0,0,0,0,0,2]);
@@ -47,20 +47,20 @@ function leadDSP(options,position){
   function advance(){
     const step=w.preview_position(track);
     if(step===length-1&&queued<0){
-      queued=soloPhrase?0:(phrase+1)%patterns.length;
+      queued=soloPhrase??(phrase+1)%patterns.length;
       queuePhrase(queued);
     }else if(step===0&&queued>=0){
       phrase=queued;queued=-1;
     }
   }
-  let cursor=frames,playing=false,previous=-1,silent=false,held=0;
+  let cursor=frames,playing=false,previous=-1,silent=false,held=0,heldTrack=track;
   // Switch intro sections in the audio thread, even with a hidden tab.
   // The FM-1 renders at 44.1 kHz. At both lesson tempos a four-bar
   // section contains an integral number of the engine's 32-frame blocks.
   let sequence,scene,blockCount,blocksLeft;
-  function set({values,mix,run,mask,bpm,arrangement,note=0,firstOnly=false,live=false,freeMix=false,countInMask=0,release=false}){
+  function set({values,mix,run,mask,bpm,arrangement,note=0,noteTrack=track,repeat=null,live=false,freeMix=false,countInMask=0,release=false}){
     if(release&&playing&&!transport&&held&&parts.length){
-      w.preview_note(track,held,0);
+      w.preview_note(heldTrack,held,0);
       held=0;tail=44100*2;
       return;
     }
@@ -71,15 +71,15 @@ function leadDSP(options,position){
       w.preview_render();
       playing=false;held=0;previous=-1;
     }
-    soloPhrase=firstOnly;
+    soloPhrase=repeat;
     transport=clock;
     if(patterns&&run&&(!playing||manual!==live||manualMix!==freeMix||countInMask!==countIn)){
       manual=live;manualMix=freeMix;
       countIn=countInMask;
-      if(!playing){phrase=countIn?-1:0;queued=-1}
+      if(!playing){phrase=countIn?-1:(soloPhrase??0);queued=-1}
       else if(phrase<0&&!countIn){
         phrase=0;
-        if(queued>=0)queued=soloPhrase?0:1;
+        if(queued>=0)queued=soloPhrase??1;
       }
       queuePhrase(queued>=0?queued:phrase);
     }
@@ -94,9 +94,10 @@ function leadDSP(options,position){
       silent=mask===0;
       w.preview_select(track,sequence?sequence.masks[scene]:mask??(mix?0:1<<track));
       if(!playing&&transport)w.preview_play(1);
-      if(held!==note){
-        if(note)w.preview_note(track,note,1);
-        if(held)w.preview_note(track,held,0);
+      if(held!==note||heldTrack!==noteTrack){
+        if(note)w.preview_note(noteTrack,note,1);
+        if(held)w.preview_note(heldTrack,held,0);
+        heldTrack=noteTrack;
       }
     }
     if(run!==playing)cursor=frames;

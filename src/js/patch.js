@@ -1,10 +1,13 @@
 "use strict";
-// Shared by the two synth lessons. Each entry in sequence points to
+// Shared by the synth lessons. Each entry in sequence points to
 // the key to light and the pulse within that key, including tied steps.
-function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topics,renderBeat,makeLive}){
+function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topics,renderBeat,makeLive,variants,practice}){
   const {steps,bpm,track=2}=study;
   const first=$('#firstOnly');
+  let repeat=first?.checked?0:null;
   const last=steps.length-1, motion=matchMedia('(prefers-reduced-motion: reduce)');
+  // The riff can be followed by optional sound-design steps.
+  const performanceStep=study.riffStep??last;
   const sheet=new Image(),zoom=$('#zoomLCD'),big=$('#bigScreen').getContext('2d');
   const chapter=$('#chapter'),scrub=$('#scrub'),canvas=$('#panel');
   let current=0,tone='after',running=false,slow=false,held=-1,beat=-1,frame=0,screen=0;
@@ -19,12 +22,16 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
     stop();
   },{...study,controls});
   const tempo=()=>slow?90:bpm;
-  const follow=()=>!live&&!studio?.leadMuted()&&(current===0||current===last);
+  const timed=()=>current===performanceStep||practice?.timed(current);
+  const follow=()=>!live&&!studio?.leadMuted()&&(current===0||timed());
+  const part=()=>practice?.guideTrack()??track;
+  const notes=()=>practice?.sequence(part())??sequence;
   function sync(releaseNote=false){
-    const values=controls.map(c=>edits.get(c.id)??(tone==='after'||(tone==='step'&&current>=c.step)?c.target:c.base));
-    const {mask,freeMix,countInMask,gridDivision}=studio?.refresh(values,running,live,beat)??{mask:1<<track};
-    audio({run:running||held>=0,note:groups[held]?.note,values,mask:running?mask:mask&(1<<track),freeMix,countInMask:running?countInMask:0,
-           bpm:tempo(),firstOnly:first?.checked,live:live&&running,release:releaseNote});
+    const values=variants?.sounds[tone]??controls.map(c=>edits.get(c.id)??(tone==='after'||(tone==='step'&&current>=c.step)?c.target:c.base));
+    const {mask,freeMix,countInMask,gridDivision}=studio?.refresh(values,running,live,beat,repeat)??{mask:practice?.mask()??(1<<track)};
+    const noteTrack=groups[held]?.track??track;
+    audio({run:running||held>=0,note:groups[held]?.note,noteTrack,values,mask:running?mask:mask&(1<<noteTrack),freeMix,countInMask:running?countInMask:0,
+           bpm:tempo(),repeat,live:live&&running,release:releaseNote});
     const play=$('#play');
     play.innerHTML=running?icon('stop')+i18n('Ferma'):icon('play')+i18n('Ascolta');
     play.setAttribute('aria-pressed',running);
@@ -67,8 +74,8 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
   function tile(ctx,id,x,y,size){
     if(sheet.naturalWidth)ctx.drawImage(sheet,id%5*240,Math.floor(id/5)*240,240,240,x,y,size,size);
   }
-  function draw(cue,t=1,p=1){
-    screen=cue.screen;
+  function draw(cue,t=1,p=1,click=0){
+    screen=cue.frames?.[click]??cue.screen;
     const display={frame:()=>({id:screen,p,offset:0,track:cue.track??(screen<2?1:track+1),bpm:screen<steps[0].at(-1).screen?90:bpm}),draw:tile};
     panel.draw({cues:[cue],display},current,-1,0,t);
     if(zoom.open)tile(big,screen,0,0,240);
@@ -79,42 +86,62 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
     const matches=labels.filter(k=>k.textContent===String(target));
     const actions=steps[current].filter(c=>(c.knob||c.keys[0])===target);
     const key=matches.length===actions.length?matches[actions.indexOf(cue)]:matches[0];
-    const heldKey=cue.hold&&labels.find(k=>k.textContent===String(cue.hold));
+    const holds=cue.hold&&labels.filter(k=>k.textContent===String(cue.hold));
+    const heldKey=cue.hold&&holds[cue.occurrence??0];
     for(const k of labels)k.classList.toggle('lit',k===key||k===heldKey);
   }
   function lightKey(key){
     const home=live||current===0||held>=0&&(!study.patterns||steps[current].at(-1).track>1);
-    draw({keys:[],hold:key,screen:steps[home?last:current].at(-1).screen});
+    const page=practice?.screenStep(part())??(home?performanceStep:current);
+    draw({keys:[],hold:key,occurrence:held<0?notes()[beat]?.occurrence:0,
+          track:practice?part()+1:undefined,screen:steps[page].at(-1).screen});
   }
   function animate(force=false){
     cancelAnimationFrame(frame);
     if(held>=0)return lightKey(groups[held].key);
     if(!running)position(-1);
-    if(running&&follow()&&beat>=0)return lightKey(groups[sequence[beat].i].key);
-    const cues=steps[current],start=performance.now();
+    if(running&&follow()&&beat>=0)return lightKey(groups[notes()[beat]?.i]?.key);
+    const cues=steps[current].flatMap(cue=>cue.frames?
+      cue.frames.map((_,click)=>({cue,click})):[{cue}]);
+    const start=performance.now();
+    const shift=cues.findIndex(c=>c.cue.frames);
+    const interval=shift<0?1050:650;
+    const readout=$('#turnCounter');
+    if(readout)readout.hidden=true;
     function tick(now){
-      const elapsed=motion.matches&&!force?cues.length:Math.max(0,(now-start)/1050);
+      const elapsed=motion.matches&&!force?cues.length:Math.max(0,(now-start)/interval);
       const n=Math.min(Math.floor(elapsed),cues.length-1);
-      draw(cues[n],elapsed-n,Math.min(1,elapsed-n));
+      const {cue,click}=cues[n];
+      if(readout && shift>=0 && n>=shift){
+        const {direction,frames}=cues[shift].cue;
+        const count=Math.min(n-shift+1,frames.length);
+        readout.textContent='SHIFT '+(direction<0?'←':'→')+' '+count+' / '+frames.length;
+        readout.hidden=false;
+      }
+      draw(cue,elapsed-n,Math.min(1,elapsed-n),click);
       if(elapsed<cues.length)frame=requestAnimationFrame(tick);
-      else if(current===last&&!running&&force){
+      else if(timed()&&!running&&force){
         const previewStart=performance.now();
         function rehearse(now){
           const n=Math.floor((now-previewStart)*tempo()*division/240000);
-          if(n>=(first?.checked?study.patterns[0].length:sequence.length)){position(-1);draw(cues.at(-1));return}
-          if(n!==beat){position(n);lightKey(groups[sequence[n].i].key)}
+          if(n>=(repeat===null?sequence.length:study.patterns[repeat].length)){position(-1);draw(cues.at(-1).cue);return}
+          const index=repeat===null?n:n+repeat*study.patterns[0].length;
+          if(index!==beat){position(index);lightKey(groups[notes()[index]?.i]?.key)}
           frame=requestAnimationFrame(rehearse);
         }
         frame=requestAnimationFrame(rehearse);
       }
     }
-    tick(start);
+    // For timed practice, replay the actual rests and ties instead of one
+    // equally spaced animation per key before playing the same notes again.
+    if(practice&&timed()&&force&&!cues.some(({cue})=>cue.hold))tick(start+interval*cues.length);
+    else tick(start);
   }
   function position(step){
     beat=step;
     studio?.pulse(step,live);
-    const group=live||studio?.leadMuted()?undefined:sequence[step];
-    if(renderBeat)renderBeat(step,current);
+    const group=live||studio?.leadMuted()?undefined:notes()[step];
+    if(renderBeat)renderBeat(step,current,repeat);
     pads.forEach((pad,i)=>{
       const active=held>=0?held===i:i===group?.i;
       pad.classList.toggle('active',active);
@@ -122,7 +149,7 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
     });
     if(running&&follow()&&group){
       cancelAnimationFrame(frame);
-      lightKey(groups[group.i].key);
+      lightKey(groups[group.i]?.key);
     }
   }
   let pointer=null;
@@ -159,10 +186,11 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
   });
   const studio=makeLive?.({
     pads,controls,hold,release,toggle,
-    restart(){
+    restart(index=null){
       stop();
-      live=false;
-      first.checked=false;
+      if(first)first.checked=false;
+      if(index===null)live=false;
+      repeat=index===repeat?null:index;
       listen('after');
     },
     setMode(manual){
@@ -178,7 +206,7 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
       sync();
       position(beat);
       if(wasMuted!==studio.leadMuted()){
-        if(held<0&&(current===0||current===last))animate();
+        if(held<0&&(current===0||current===performanceStep))animate();
       }
     }
   });
@@ -188,9 +216,23 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
     edits.clear();
     if(!running)position(-1);
     current=Math.min(last,Math.max(0,Number(location.hash.match(/^#passo-(\d+)$/)?.[1]||1)-1));
-    tone=current===0||current===last?'after':'step';
+    if(practice){
+      practice.select(current);
+      const index=current-study.practiceFrom;
+      const target=index>=0&&index<study.patterns.length?index:null;
+      if(running&&target!==repeat){
+        audio({run:false});
+        position(-1);
+      }
+      repeat=target;
+    }
+    const variant=variants?.defaults[current-performanceStep];
+    tone=variant??(current===0||current===last?'after':'step');
+    if(variants)for(const btn of $$('[data-tone]')){
+      btn.hidden=!!variant!==Object.hasOwn(variants.sounds,btn.dataset.tone);
+    }
     const [,title,body,hint]=copy[current];
-    document.body.classList.toggle('perform',current===last);
+    document.body.classList.toggle('perform',current===performanceStep);
     chapter.selectedIndex=current;scrub.value=current+1;
     scrub.style.setProperty('--played',(current/last*100)+'%');
     $('#counter').textContent=i18n('Passo')+' '+(current+1)+' / '+steps.length;
@@ -201,13 +243,9 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
     $('#resetHelp').hidden=current!==0;
     $('#prev').disabled=current===0;
     $('#next').innerHTML=current===last?i18n('Torna all’inizio')+icon('replay'):i18n('Avanti')+icon('right');
-    if(renderBeat)renderBeat(beat,current);
+    if(renderBeat)renderBeat(beat,current,repeat);
     sync();animate();
   }
-  if(first)first.onchange=()=>{
-    if(running){stop();listen(tone)}
-    else {position(-1);sync()}
-  };
   function go(n){
     history.replaceState(null,'','#passo-'+(n+1));
     show();
@@ -217,12 +255,26 @@ function patchLesson({copy,groups,controls,sequence,pitches,division,preset,topi
   scrub.max=steps.length;scrub.oninput=()=>go(+scrub.value-1);
   $('#play').onclick=toggle;
   $('#tempo').onclick=()=>{slow=!slow;sync()};
+  if(first)first.onchange=()=>{
+    repeat=first.checked?0:null;
+    if(running){stop();listen(tone)}
+    else {position(-1);sync()}
+  };
+  practice?.connect(()=>{
+    if(held>=0)release();
+    if(!running)listen(tone);
+    else {sync();position(beat)}
+  },pads);
+  if(practice)for(const btn of $$('[data-practice]'))btn.onclick=()=>{
+    go(study.practiceFrom+Number(btn.dataset.practice));
+    if(!running)listen('after');
+  };
   for(const btn of $$('[data-tone]'))btn.onclick=()=>{
     live=false;edits.clear();listen(btn.dataset.tone);
   };
   $('#prev').onclick=()=>go(current-1);
   $('#next').onclick=()=>go((current+1)%steps.length);
-  $('#replay').onclick=()=>{if(current===last&&running)stop();animate(true)};
+  $('#replay').onclick=()=>{if(timed()&&running)stop();animate(true)};
   $('#screen').onclick=()=>{tile(big,screen,0,0,240);zoom.showModal()};
   $('#closeLCD').onclick=()=>zoom.close();
   zoom.onclick=e=>{if(e.target===zoom)zoom.close()};

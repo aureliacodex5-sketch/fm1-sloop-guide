@@ -7,7 +7,7 @@ cp src/css/*.css src/js/*.js src/data/*.js public/
 cp src/assets/lcd/*.webp public/assets/lcd/
 cp src/assets/audio/*.js public/assets/audio/
 cp src/assets/menu-* src/assets/og-fm1-*.jpg public/assets/
-cp src/assets/{discolabirinto,just-dance}.json src/assets/*-lcd.webp public/assets/
+cp src/assets/{discolabirinto,just-dance,final-countdown}.json src/assets/*-lcd.webp public/assets/
 cp src/assets/*.sloopsong src/assets/fm1-*.mid src/assets/touch-in-the-night.mp3 public/assets/
 cp src/assets/{sloop-LICENSE.txt,Apache-2.0-msfa.txt,OFL-inter.txt,sloop.svg,Inter-400.woff2,Inter-700.woff2} public/assets/
 
@@ -46,7 +46,7 @@ for source in sorted(Path('src').glob('*.html')):
     html = html.replace('href="css/', 'href="').replace('src="js/', 'src="').replace('src="data/', 'src="')
     if page != 'index.html':
         html = html.replace('<html lang="it">','<html lang="it" data-localized-menu>')
-    for path in [*(root/'assets').glob('menu-*'),*(root/'assets').glob('fm1-*.mid'),*(root/'assets').glob('touch-in-the-night.*'),*(root/'assets').glob('*-lcd.webp'),*(root/'assets').glob('*.sloopsong'),root/'assets/just-dance.json',root/'assets/discolabirinto.json']:
+    for path in [*(root/'assets').glob('menu-*'),*(root/'assets').glob('fm1-*.mid'),*(root/'assets').glob('touch-in-the-night.*'),*(root/'assets').glob('*-lcd.webp'),*(root/'assets').glob('*.sloopsong'),*(root/'assets').glob('*.json')]:
         key = sha256(path.read_bytes()).hexdigest()[:12]
         html = html.replace('"assets/'+path.name+'"','"assets/'+path.name+'?v='+key+'"')
     for path in [*root.glob('*.css'),*root.glob('*.js')]:

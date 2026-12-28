@@ -306,7 +306,7 @@ int main(int argc,char **argv){
             // Read the actual label and value from the selected engine.
             int knob,base,target;
             assert(sscanf(v,"%d %d %d",&knob,&base,&target)==3);
-            assert((song.sel==2 && (!strcmp(sound(),"FAT LEAD") || !strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO"))) ||
+            assert((song.sel==2 && (!strcmp(sound(),"FAT LEAD") || !strcmp(sound(),"FM PLUCK") || !strcmp(sound(),"GRAND PNO") || !strcmp(sound(),"SYN BRASS"))) ||
                    (song.sel==1 && (!strcmp(sound(),"NYLON GTR") || !strcmp(sound(),"FM BASS"))) ||
                    (song.sel==0 && !strcmp(sound(),"SAW BASS")));
             int home=ui.home || cur_page()->scope==SC_TRK;

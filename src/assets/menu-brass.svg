@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 230">
+  <defs>
+    <linearGradient id="gold" x2="0" y2="1">
+      <stop stop-color="#8f4424"/><stop offset=".18" stop-color="#ffd275"/><stop offset=".37" stop-color="#fff5c3"/><stop offset=".62" stop-color="#ed9f35"/><stop offset=".8" stop-color="#ba6029"/><stop offset="1" stop-color="#ffcf54"/>
+    </linearGradient>
+    <radialGradient id="bell" cx=".23">
+      <stop stop-color="#472215"/><stop offset=".54" stop-color="#90401a"/><stop offset="1" stop-color="#ffac35"/>
+    </radialGradient>
+  </defs>
+  <g transform="rotate(-16 110 115)" stroke="#78391b" stroke-width="2">
+    <g fill="none" stroke-width="16">
+      <path d="M17 106h133a18 18 0 0 1 0 36H58a38 38 0 0 1 0-76h87" />
+      <path d="M17 106h133a18 18 0 0 1 0 36H58a38 38 0 0 1 0-76h87" stroke="url(#gold)" stroke-width="13"/>
+    </g>
+    <g fill="url(#gold)">
+      <path d="M123 58c29 0 39-8 52-32v84c-14-26-26-36-52-36Z"/>
+      <ellipse cx="176" cy="68" rx="22" ry="46"/>
+      <ellipse cx="177" cy="68" rx="17" ry="40" fill="url(#bell)"/>
+      <path d="M4 94h8l10 9v6l-10 10H4Z"/>
+      <g id="valve">
+        <path d="M69 64h7v27h-7zM63 84h18v71H63z"/>
+        <rect x="61" y="77" width="22" height="8" rx="4" fill="#ffdf95"/>
+        <rect x="61" y="55" width="22" height="8" rx="4" fill="#efe9d2"/>
+        <path d="M67 89v59" stroke="#fff5bd" stroke-width="3"/>
+      </g>
+      <use href="#valve" x="26"/><use href="#valve" x="52"/>
+    </g>
+  </g>
+</svg>

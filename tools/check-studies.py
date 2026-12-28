@@ -292,6 +292,74 @@ with preview() as base, sync_playwright() as pw:
                 assert ev("$('#instruction').innerText.length>40")
     assert not errors,errors[:3]
     print('Just Dance, 8 steps, 4 languages, comparison, ARP keys, playback, download and resume passed')
+    # Two-hand brass intro. Both parts run on one clock while the guide
+    # follows the selected register, or both hands in the phrase chart.
+    p.set_viewport_size(dict(width=1260,height=920))
+    p.goto(urljoin(base,'it.html'))
+    click('.brass + .preview')
+    wait('sample.currentTime>0 && !sample.paused')
+    assert 'final-countdown' in ev('sample.src')
+    click('.brass')
+    wait("document.querySelector('#counter')?.innerText.includes('11')")
+    assert ev('study.groups.map(g=>g.key)')==['N6','N7',10,11,'N9',13,6,7,8,'N6',11]
+    assert ev('study.patterns.flat().filter(s=>s[4]).length')==20
+    assert ev('study.backing[0].flat().filter(s=>s[4]).length')==10
+    click('#play')
+    wait('window.peak && peak()>.01 && playingPatch.mask===5')
+    for i,n in enumerate([1,4,5]):
+        click(f'[data-mix="{n}"]')
+        wait(f'playingPatch.mask==={n} && peak()>.01')
+        assert len(p.locator('#pads button:visible').all())==(5 if n==1 else 6)
+    click('#play')
+    p.select_option('#chapter','2')
+    click('#play')
+    wait('playingPatch.mask===1 && $("#panel").dataset.key==="N6" && peak()>.01')
+    wait('$("#panel").dataset.key==="7"')
+    click('#play')
+    p.locator('#pads button:visible').first.hover()
+    p.mouse.down()
+    wait('playingPatch.note===38 && playingPatch.noteTrack===0 && peak()>.01')
+    p.mouse.up()
+    wait('peak()===0')
+    p.select_option('#chapter','5')
+    click('#play')
+    wait('playingPatch.mask===4 && playingPatch.values.join()==="59,46,40" && peak()>.01')
+    for i,key in enumerate(['N9','13','13','11']):
+        click(f'[data-practice="{i}"]')
+        wait(f'playingPatch.repeat==={i} && $$(".clip")[{i}].classList.contains("now") && $("#panel").dataset.key==="{key}"')
+        assert ev('$("#chapter").selectedIndex')==i+6
+    wait('$("#panel").dataset.key==="10" && $$(".t3 .hit")[0]?.textContent==="10"')
+    click('#tempo')
+    wait('playingPatch.bpm===90')
+    click('#full')
+    wait('playingPatch.repeat===null && playingPatch.mask===5 && peak()>.01')
+    for i in range(4):
+        wait(f'$$(".clip")[{i}].classList.contains("now") && $$(".hit").length===2')
+    click('#play')
+    click('.project summary')
+    for ext,kind in [('json','felucca-patch'),('sloopsong','sloop-song')]:
+        with p.expect_download() as save:
+            click(f'.project [download$=".{ext}"]')
+        file=json.loads(Path(save.value.path()).read_text())
+        assert file['format']==kind
+        if ext=='json':assert file['presetName']=='COUNTDOWN' and file['p'][67]==59
+        else: assert len(file['objects'])==5
+    click('.returnMenu')
+    p.wait_for_selector('#resume')
+    assert 'final-countdown.html#passo-11' in p.get_attribute('#resume','href')
+    for lang in ['it','en','ru','es']:
+        p.goto(urljoin(base,'final-countdown.html?lang='+lang))
+        assert ev('document.documentElement.lang')==lang
+        for width in [320,375,780,890,1366]:
+            p.set_viewport_size(dict(width=width,height=864))
+            ev("document.fonts.ready")
+            for n in range(11):
+                ev('n=>{const s=$("#chapter");s.selectedIndex=n;s.onchange()}',n)
+                assert ev("$('#panel').dataset.screen===String(study.steps[$('#chapter').selectedIndex].at(-1).screen)")
+                assert ev("document.documentElement.scrollWidth<=innerWidth && !$$('.navigate button,#copy,#hands button,.clip,#pads button').some(b=>b.scrollWidth>b.clientWidth+1)"),(lang,width,n)
+                assert ev("$('#instruction').innerText.length>35")
+    assert not errors,errors[:5]
+    print('The Final Countdown, 11 steps, 4 languages, all phrases, T1 + T3 solos, live keys, downloads and resume passed',flush=True)
     # Discolabirinto uses T1 throughout. T4 enters on phrase two and T2 on phrase three.
     p.goto(urljoin(base,'it.html'))
     click('.disco + .preview')
@@ -324,7 +392,7 @@ with preview() as base, sync_playwright() as pw:
         if key=='4':
             assert ev('[...document.querySelectorAll("#seven span")].slice(18,21).map(s=>s.textContent)')==['14','–','13']
     click('#firstOnly')
-    wait("playingPatch.firstOnly && document.querySelector('#cycle').textContent.includes('1 / 1')")
+    wait("playingPatch.repeat===0 && document.querySelector('#cycle').textContent.includes('1 / 1')")
     assert ev('study.early[1].length===2')
     # The first phrase normally has no backing. Use the mixer to play
     # every combination, including all muted, without stopping the clock.
@@ -332,7 +400,7 @@ with preview() as base, sync_playwright() as pw:
     wait('playingPatch.freeMix && playingPatch.mask===11 && !document.querySelector("#autoMix").checked')
     for key,mask in [('1',10),('4',2),('2',0),('4',8),('1',9),('2',11),('4',3),('2',1)]:
         p.keyboard.press(key)
-        wait('m=>playingPatch.mask===m && playingPatch.firstOnly && playingPatch.freeMix',arg=mask)
+        wait('m=>playingPatch.mask===m && playingPatch.repeat===0 && playingPatch.freeMix',arg=mask)
         assert ev("$$('.parts [aria-pressed=true]').reduce((m,b)=>m|(1<<b.dataset.part),0)")==mask
         if not mask:wait('peak()<.0001')
         else:wait('peak()>.01')
@@ -356,13 +424,13 @@ with preview() as base, sync_playwright() as pw:
     wait('peak()<.0001')
     # Taking over T1 must preserve both timed entrances.
     click('#yourLead')
-    wait('playingPatch.live && playingPatch.firstOnly && !document.querySelector(".parts .now")')
+    wait('playingPatch.live && playingPatch.repeat===0 && !document.querySelector(".parts .now")')
     p.keyboard.down('d')
     wait('playingPatch.note===40 && peak()>.01')
     p.keyboard.up('d')
     click('#tempo')
     click('#firstOnly')
-    wait("playingPatch.bpm===128 && playingPatch.live && !playingPatch.firstOnly")
+    wait("playingPatch.bpm===128 && playingPatch.live && playingPatch.repeat===null")
     wait("document.querySelectorAll('.parts .now').length===1 && peak()>.01")
     assert ev("$('.parts .now').closest('button').dataset.part==='3'")
     wait("document.querySelectorAll('.parts .now').length===2 && peak()>.01")

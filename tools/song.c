@@ -25,7 +25,7 @@ int main(int argc,char **argv){
     assert(P_SLEN==29 && P_SDIV==30 && P_SGATE==32);
     read_bytes(song.g,G_COUNT*2);
 #ifdef STUDY_CAPTURE
-    assert(P_MUTE==40 && (song.g[G_BPM]==137 || song.g[G_BPM]==135 || song.g[G_BPM]==128));
+    assert(P_MUTE==40 && (song.g[G_BPM]==137 || song.g[G_BPM]==135 || song.g[G_BPM]==128 || song.g[G_BPM]==118));
 #else
     assert(song.g[G_BPM]==120);
 #endif
@@ -44,6 +44,16 @@ int main(int argc,char **argv){
         assert(proj_ok(&proj_slot[s]));
 #ifdef STUDY_CAPTURE
         for(int k=0;k<4;k++)assert(pt_get(&proj_slot[s].t[k],P_MUTE)==trk[k].p[P_MUTE]);
+        if(song.g[G_BPM]==118){
+            // A and D together, B left hand, C right hand.
+            const int mask[]={5,1,4,5};
+            for(int k=0;k<4;k++)assert(!trk[k].p[P_MUTE]==!!(mask[s]&(1<<k)));
+            for(int k=0;k<=2;k+=2){
+                assert(trk[k].p[P_SLEN]==64 && trk[k].p[P_SDIV]==2);
+                assert(trk[k].eng_req==0 && trk[k].preset==11);
+                assert(trk[k].step[0].note[0]==(k?73:42));
+            }
+        }
 #else
         assert(pt_get(&proj_slot[s].t[2],P_SGATE)==70);
         const track_t *bass=&trk[0];

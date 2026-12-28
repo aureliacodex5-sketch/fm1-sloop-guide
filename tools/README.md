@@ -20,6 +20,7 @@ La build legge [src](../src/) e prepara `public/` mantenendo gli URL delle lezio
 | Tracce dal vivo e FAQ | [live.py](live.py), [faq-steps.js](../src/js/faq-steps.js) | `check-live.py`, `check-faq.py` |
 | Children e Smalltown Boy | [studies.py](studies.py), [study.js](../src/js/study.js) | `check-studies.py` |
 | Just Dance | [just-dance.py](just-dance.py), [just-dance.js](../src/js/just-dance.js) | `check-studies.py` |
+| The Final Countdown | [final-countdown.py](final-countdown.py), [final-countdown.js](../src/js/final-countdown.js) | `check-studies.py` |
 | Discolabirinto | [discolabirinto.py](discolabirinto.py), [discolabirinto.js](../src/js/discolabirinto.js) | `check-studies.py` |
 
 Per esempio, dopo la build, `python3 tools/check-studies.py` avvia un server locale temporaneo e verifica le quattro lezioni musicali indicate. Puoi usare un sito già avviato passando l’indirizzo completo, ad esempio `python3 tools/check-studies.py http://127.0.0.1:8000/`.
