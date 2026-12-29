@@ -2,9 +2,9 @@
 // Language selection precedes the lessons so labels and search use the same locale.
 // Only displayed text is localized. Device codes, links, song files and MIDI stay intact.
 const i18n=(()=>{
-  const locales=['it','en','ru','es'];
-  const names=['Italiano','English','Русский','Español'];
-  const labels=['Lingua','Language','Язык','Idioma'];
+  const locales=['it','en','ru','es','ja'];
+  const names=['Italiano','English','Русский','Español','日本語'];
+  const labels=['Lingua','Language','Язык','Idioma','言語'];
   const key='sloop.guide.language';
   const addr=new URL(location.href);
   let stored,portable=location.protocol==='file:';
@@ -101,7 +101,7 @@ const i18n=(()=>{
     const a=event.target.closest('a[href]');
     if(!a||!/^[-a-z]+\.html(?:[?#]|$)/.test(a.getAttribute('href')))return;
     const to=new URL(a.href);
-    if(to.searchParams.has('lang')||/\/(it|en|ru|es)\.html$/.test(to.pathname))return;
+    if(to.searchParams.has('lang')||locales.some(code=>to.pathname.endsWith('/'+code+'.html')))return;
     to.searchParams.set('lang',lang);
     a.href=to.href;
   });

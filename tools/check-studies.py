@@ -119,7 +119,7 @@ with preview() as base, sync_playwright() as pw:
                 project=f.path()
             assert project.read_bytes()==(project_root/'src/assets'/filename).read_bytes()
             assert [x['id'] for x in json.loads(project.read_text())['objects']]==[0,2,3,4,5]
-        for lang,w in [('it',390),('en',768),('es',1260),('ru',320)]:
+        for lang,w in [('it',390),('en',768),('es',1260),('ru',320),('ja',320)]:
             p.set_viewport_size(dict(width=w,height=810))
             p.goto(urljoin(base,slug+'.html?lang='+lang))
             assert ev('document.documentElement.lang')==lang
@@ -233,7 +233,7 @@ with preview() as base, sync_playwright() as pw:
         p.wait_for_selector('#resume')
         assert slug+'.html'+last in p.get_attribute('#resume','href')
         assert not errors,errors[:3]
-        print(slug,count,'gestures in 4 languages, clip, audio, solo, mute, A–D, tempo, navigation and project passed',flush=True)
+        print(slug,count,'gestures in 5 languages, clip, audio, solo, mute, A–D, tempo, navigation and project passed',flush=True)
     # The short lesson drives a stopped arpeggiator from the browser pads.
     p.goto(urljoin(base,'it.html'))
     click('.pulse + .preview')
@@ -279,7 +279,7 @@ with preview() as base, sync_playwright() as pw:
     click('.returnMenu')
     p.wait_for_selector('#resume')
     assert 'just-dance.html#passo-8' in p.get_attribute('#resume','href')
-    for lang in ['it','en','ru','es']:
+    for lang in ['it','en','ru','es','ja']:
         p.goto(urljoin(base,'just-dance.html?lang='+lang))
         assert ev('document.documentElement.lang')==lang
         for width in [320,390,780,890,1366]:
@@ -291,7 +291,7 @@ with preview() as base, sync_playwright() as pw:
                 assert ev("document.documentElement.scrollWidth<=innerWidth && !$$('.navigate button,#copy,#pads button').some(b=>b.scrollWidth>b.clientWidth+1)"),(lang,width,n)
                 assert ev("$('#instruction').innerText.length>40")
     assert not errors,errors[:3]
-    print('Just Dance, 8 steps, 4 languages, comparison, ARP keys, playback, download and resume passed')
+    print('Just Dance, 8 steps, 5 languages, comparison, ARP keys, playback, download and resume passed')
     # Two-hand brass intro. Both parts run on one clock while the guide
     # follows the selected register, or both hands in the phrase chart.
     p.set_viewport_size(dict(width=1260,height=920))
@@ -347,7 +347,7 @@ with preview() as base, sync_playwright() as pw:
     click('.returnMenu')
     p.wait_for_selector('#resume')
     assert 'final-countdown.html#passo-11' in p.get_attribute('#resume','href')
-    for lang in ['it','en','ru','es']:
+    for lang in ['it','en','ru','es','ja']:
         p.goto(urljoin(base,'final-countdown.html?lang='+lang))
         assert ev('document.documentElement.lang')==lang
         for width in [320,375,780,890,1366]:
@@ -359,7 +359,7 @@ with preview() as base, sync_playwright() as pw:
                 assert ev("document.documentElement.scrollWidth<=innerWidth && !$$('.navigate button,#copy,#hands button,.clip,#pads button').some(b=>b.scrollWidth>b.clientWidth+1)"),(lang,width,n)
                 assert ev("$('#instruction').innerText.length>35")
     assert not errors,errors[:5]
-    print('The Final Countdown, 11 steps, 4 languages, all phrases, T1 + T3 solos, live keys, downloads and resume passed',flush=True)
+    print('The Final Countdown, 11 steps, 5 languages, all phrases, T1 + T3 solos, live keys, downloads and resume passed',flush=True)
     # Discolabirinto uses T1 throughout. T4 enters on phrase two and T2 on phrase three.
     p.goto(urljoin(base,'it.html'))
     click('.disco + .preview')
@@ -498,7 +498,7 @@ with preview() as base, sync_playwright() as pw:
     click('.returnMenu')
     p.wait_for_selector('#resume')
     assert 'discolabirinto.html#passo-9' in p.get_attribute('#resume','href')
-    for lang in ['it','en','ru','es']:
+    for lang in ['it','en','ru','es','ja']:
         p.goto(urljoin(base,'discolabirinto.html?lang='+lang))
         assert ev('document.documentElement.lang')==lang
         if lang!='it':assert 'Conta fino' not in p.inner_text('#stepName')

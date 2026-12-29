@@ -2,6 +2,7 @@
 from html.parser import HTMLParser
 import json
 import os
+import re
 from urllib.parse import urljoin, urlsplit, unquote
 from xml.etree import ElementTree as ET
 from home import site, urls, root
@@ -49,6 +50,20 @@ class Document(HTMLParser):
         links.add(relative)
 
 
+# The runtime and static home use the same ordered translation columns.
+# Japanese word order can move a control before its value. Compare control
+# names independently of word order, retaining the exact template arguments.
+def labels(text):
+    return set(re.findall(r'\[[^\]]+\]',text)), sorted(re.findall(r'\{\w+\}|<[^>]+>',text))
+
+for line in (folder/'translations.js').read_text(encoding='utf-8').splitlines():
+    if not line.startswith('  "'):
+        continue
+    source, values = next(iter(json.loads('{'+line.strip().rstrip(',')+'}').items()))
+    assert len(values)==len(urls)-1, source
+    for code, text in zip(list(urls)[1:],values):
+        assert text.strip() and labels(text)==labels(source), (code,source)
+
 assert site.startswith(('https://', 'http://')), site
 assert {'index', *urls} <= {p.stem for p in pages}, 'Missing home pages'
 for page in pages:
@@ -81,4 +96,4 @@ for page in pages:
 
 locations = [e.text for e in ET.parse(folder / 'sitemap.xml').iterfind('.//{*}loc')]
 assert sorted(locations) == sorted(site + (p.name if p.name != 'index.html' else '') for p in pages)
-print(f'{site} — {len(pages)} pages, {len(links)} linked paths, four social images and sitemap verified')
+print(f'{site} — {len(pages)} pages, {len(links)} linked paths, {len(urls)} social images and sitemap verified')

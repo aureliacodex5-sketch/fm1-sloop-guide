@@ -9,7 +9,7 @@ site=os.environ.get('SITE_URL','https://aureliacodex5-sketch.github.io/fm1-sloop
 parsed=urlsplit(site)
 if parsed.scheme not in ('http','https') or not parsed.hostname or parsed.query or parsed.fragment or parsed.username:
     raise ValueError('SITE_URL must be an absolute site directory URL')
-langs={'it':'it_IT','en':'en_US','ru':'ru_RU','es':'es_ES'}
+langs={'it':'it_IT','en':'en_US','ru':'ru_RU','es':'es_ES','ja':'ja_JP'}
 urls={lang:site+lang+'.html' for lang in langs}
 labels={
 'it':('SLOOP per M-VAVE FM-1 | Guida interattiva e lezioni',
@@ -23,7 +23,10 @@ labels={
       'Уроки SLOOP для FM-1','M-VAVE FM-1 с подсветкой клавиш для первого лупа','Интерактивное руководство'),
 'es':('SLOOP para M-VAVE FM-1 | Guía interactiva y lecciones',
       'Aprende a usar SLOOP en el M-VAVE FM-1. Sigue las teclas iluminadas, escucha los bucles y prueba la batería, el bajo, los efectos y el guardado paso a paso.',
-      'Lecciones de SLOOP para FM-1','M-VAVE FM-1 con las teclas iluminadas para tu primer bucle','Guía interactiva')}
+      'Lecciones de SLOOP para FM-1','M-VAVE FM-1 con las teclas iluminadas para tu primer bucle','Guía interactiva'),
+'ja':('M-VAVE FM-1用SLOOP｜操作ガイドとレッスン',
+      'M-VAVE FM-1のカスタムファームウェア、SLOOPの使い方を学べる日本語ガイド。画面で光るキーを見ながら、ドラム、ベース、シンセの打ち込みから音作り、ループの保存・読み込みまで一緒に練習できます。',
+      'FM-1で学ぶSLOOP','はじめてのループで押すキーを示したM-VAVE FM-1のパネル','操作ガイド')}
 def meta(lang,auto=False):
     title,description,_,alt,guide=labels[lang]
     image=site+'assets/og-fm1-'+lang+'.jpg'
@@ -45,7 +48,7 @@ def meta(lang,auto=False):
             'mainEntity':{'@type':'ItemList','itemListElement':[
                 {'@type':'ListItem','position':i+1,'name':name,'url':site+page+('' if auto else '?lang='+lang)}
                 for i,(page,name) in enumerate(zip(['base.html','intermedio.html','night.html','children.html','smalltown-boy.html','just-dance.html','final-countdown.html','discolabirinto.html'],
-                    [{'it':'Il tuo primo loop','en':'Your first loop','es':'Tu primer bucle','ru':'Ваш первый луп'}[lang],
+                    [{'it':'Il tuo primo loop','en':'Your first loop','es':'Tu primer bucle','ru':'Ваш первый луп','ja':'はじめてのループ'}[lang],
                      'L’Amour Toujours','Touch in the Night','Children','Smalltown Boy','Just Dance','The Final Countdown','Discolabirinto']))]}}
     tags.append('<script type="application/ld+json">'+json.dumps(schema,ensure_ascii=False,separators=(',',':')).replace('<','\\u003c')+'</script>')
     return '\n  '.join(tags)

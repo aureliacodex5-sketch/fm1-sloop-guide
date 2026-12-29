@@ -30,8 +30,7 @@ window.lead2=(()=>{
     const diff=controls[i].page-controls[previous].page;
     if(!diff)return null;
     const steps=Math.abs(diff)===1?i18n('uno scatto'):Math.abs(diff)+i18n(' scatti');
-    return turn(i18n('Da **')+topics[previous][3]+i18n('** gira [SELECT] di ')+steps+i18n(' a ')+(diff<0?i18n('sinistra'):i18n('destra'))+
-      i18n(' fino a **')+topics[i][3]+'**.','SELECT',Math.sign(diff));
+    return turn(i18n('Da **')+topics[previous][3]+i18n('** gira [SELECT] di ')+steps+i18n(diff<0?' a sinistra fino a **':' a destra fino a **')+topics[i][3]+'**.','SELECT',Math.sign(diff));
   }
   function initClock(cells){
     cells.forEach((s,i)=>s.dataset.note=pattern[i][4]?'on':'off');

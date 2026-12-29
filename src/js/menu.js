@@ -5,7 +5,7 @@
   const problems=$$('.problems a');
   const courses=$$('.course'),guides=$$('.guides a');
   // Content lives in the links, so the entire catalogue works without a server.
-  const normalize=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/ё/g,'е').replace(/♯/g,'#').replace(/\s+/g,' ').trim();
+  const normalize=s=>s.normalize('NFKC').toLowerCase().replace(/[ぁ-ゖ]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[’']/g,'').replace(/ё/g,'е').replace(/♯/g,'#').replace(/\s+/g,' ').trim();
   const terms=new Map([...courses,...problems,...guides].map(a=>[a,normalize([a.dataset.keywords,...Array.from(a.querySelectorAll('h2,h3,p,.level'),n=>n.textContent)].join(' '))]));
   // Share one audio element. The home never loads the synth or audio until a click.
   const clip=new Audio();
@@ -31,7 +31,7 @@
       reset();
       if(stop)return;
       active=el;
-      button(el,'Stop · '+el.dataset.title,'stop');
+      button(el,i18n('Ferma')+' · '+el.dataset.title,'stop');
       clip.src=el.dataset.audio;
       clip.play().catch(()=>{if(active===el)reset()});
     };
@@ -72,7 +72,7 @@
   $('#clear').onclick=clear;
   $('.noResults button').onclick=clear;
   document.addEventListener('keydown',e=>{
-    if(e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return;
+    if(e.isComposing||e.keyCode===229||e.ctrlKey||e.altKey||e.metaKey||e.target.tagName==='SELECT')return;
     if(e.key==='/'&&e.target!==input){e.preventDefault();input.focus()}
     if(e.key==='Escape'&&input.value)clear();
     if(e.key==='Enter'&&e.target===input){

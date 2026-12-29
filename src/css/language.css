@@ -11,6 +11,9 @@
 .menuHead .searchBar{flex-shrink:1;min-width:0}
 .menuHead nav a{white-space:nowrap}
 :lang(ru) body{font-family:Arial,sans-serif}
+html:lang(ja) body{font-family:Inter,"Hiragino Kaku Gothic ProN","Yu Gothic",Meiryo,"Noto Sans CJK JP",sans-serif;line-break:strict}
+html:lang(ja) :is(h1,h2,h3,p,.action,.label){letter-spacing:normal}
+html:lang(ja) :is(.lesson p,dialog p,.problems p){line-height:1.65}
 html:not([lang=it]) .head nav{gap:clamp(9px,1.45vw,22px)}
 @media(max-width:1210px){
   .identity{gap:7px}

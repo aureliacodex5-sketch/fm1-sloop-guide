@@ -1,4 +1,4 @@
-"""Check the published four-language guide with Chrome and Playwright."""
+"""Check the published multilingual guide with Chrome and Playwright."""
 from pathlib import Path
 from urllib.parse import urljoin, urlsplit, parse_qs
 from playwright.sync_api import sync_playwright
@@ -7,7 +7,8 @@ import hashlib, json, shutil, sys
 root=Path(__file__).resolve().parents[1]
 base=sys.argv[1] if len(sys.argv)>1 else (root/'public').as_uri()+'/'
 languages={'it':('Il tuo primo loop','non sento'),'en':('Your first loop','hear'),
-           'ru':('Ваш первый луп','слышно'),'es':('Tu primer bucle','oigo')}
+           'ru':('Ваш первый луп','слышно'),'es':('Tu primer bucle','oigo'),
+           'ja':('はじめてのループ','聞こえない')}
 def link(rel):
     return urljoin(base,rel)
 
@@ -31,7 +32,7 @@ with sync_playwright() as pw:
         assert p.locator('#language').input_value()==code
     def layout(lang):
         assert p.locator('#language').input_value()==lang,p.url
-        assert p.locator('#language option').count()==4
+        assert p.locator('#language option').count()==len(languages)
         p.evaluate('document.fonts.ready')
         for w in (320,390,800,1024,1366):
             p.set_viewport_size(dict(width=w,height=810))
@@ -41,7 +42,7 @@ with sync_playwright() as pw:
     assert plain.get_attribute('html','lang')=='en'
     assert plain.inner_text('.course.start h2')==languages['en'][0]
     assert plain.get_attribute('meta[property="og:locale"]','content')=='en_US'
-    for locale,expected in [('it-CH','it'),('es-MX','es'),('ru-RU','ru'),('en-GB','en'),('fr-FR','en')]:
+    for locale,expected in [('it-CH','it'),('es-MX','es'),('ru-RU','ru'),('en-GB','en'),('ja-JP','ja'),('fr-FR','en')]:
         fresh=page(locale=locale)
         fresh.goto(link('index.html#mini-guide'))
         assert fresh.get_attribute('html','lang')==expected,locale
@@ -80,7 +81,7 @@ with sync_playwright() as pw:
         assert plain.get_attribute('html','lang')==lang
         assert plain.inner_text('.course.start h2')==name
         assert plain.locator('h1').count()==1
-        assert plain.locator('link[hreflang]').count()==5
+        assert plain.locator('link[hreflang]').count()==len(languages)+1
         canonical=plain.get_attribute('link[rel=canonical]','href')
         meta=lambda k: plain.get_attribute('meta[property="og:'+k+'"]','content')
         assert canonical==meta('url')==plain.get_attribute('link[hreflang='+lang+']','href')
@@ -89,12 +90,21 @@ with sync_playwright() as pw:
         assert meta('image')==urljoin(canonical,image)==plain.get_attribute('meta[name="twitter:image"]','content')
         assert meta('locale').startswith(lang+'_') and meta('image:alt')
         schema=json.loads(plain.text_content('script[type="application/ld+json"]'))
-        assert schema['inLanguage']==lang and schema['url']==canonical and len(schema['mainEntity']['itemListElement'])==7
+        assert schema['inLanguage']==lang and schema['url']==canonical and len(schema['mainEntity']['itemListElement'])==plain.locator('.course').count()
         p.goto(link(menu))
         assert p.evaluate("""src=>new Promise(resolve=>{
             const img=new Image();img.onload=()=>resolve([img.naturalWidth,img.naturalHeight]);
             img.onerror=()=>resolve(null);img.src=src;})""",link(image))==[1200,630]
         layout(lang)
+        if lang=='ja':
+            assert p.locator('#language option:checked').inner_text()=='日本語'
+            for query, card in [('ﾋﾟｱﾉ','.piano'),('がが','.pulse'),('両手','.brass'),('７／４','.disco')]:
+                p.fill('#search',query)
+                assert p.is_visible('.course'+card),query
+            # IME Enter confirms the current word without activating the result.
+            p.eval_on_selector('#search', '''el=>el.dispatchEvent(new KeyboardEvent(
+                'keydown',{key:'Enter',isComposing:true,bubbles:true}))''')
+            assert p.evaluate("document.activeElement.id==='search'")
         p.fill('#search',term)
         assert p.is_visible('#faqResults a[href$="#audio"]'),(lang,term)
         p.click('#clear')
@@ -132,7 +142,7 @@ with sync_playwright() as pw:
         print(lang,'static HTML, metadata, image, search, lessons, FAQ, export and layout passed',flush=True)
     assert len(audio_files)==1,'Localisation changed the FM-1 file'
     p.goto(link('intermedio.html?lead=intro&lang=it#passo-7'))
-    for lang in ('en','ru','es'):
+    for lang in ('en','ru','es','ja'):
         switch(lang)
         assert parse_qs(urlsplit(p.url).query)['lead']==['intro'] and p.url.endswith('#passo-7')
     p.click('#helpBtn')
@@ -146,7 +156,7 @@ with sync_playwright() as pw:
     assert p.url.endswith('#passo-7') and p.locator('#language').input_value()=='en'
     p.click('.returnMenu')
     p.wait_for_selector('#courseTitle')
-    for lang in ('ru','es','it','en'):
+    for lang in ('ru','es','ja','it','en'):
         switch(lang)
         assert p.inner_text('.course.start h2')==languages[lang][0]
     assert not errors,errors[:8]

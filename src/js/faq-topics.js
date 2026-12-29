@@ -10,6 +10,6 @@ const faqTopics=[
 ];
 function topicLinks(prefix){
   return faqTopics.map(([id,glyph,title,hint,terms])=>
-    '<a href="'+prefix+'#'+id+'" data-keywords="faq help troubleshooting помощь справка ayuda faq guidate aiuto pronto soccorso '+terms+'">'+
+    '<a href="'+prefix+'#'+id+'" data-keywords="faq help troubleshooting помощь справка ayuda ヘルプ トラブル 解決 faq guidate aiuto pronto soccorso '+terms+'">'+
       icon(glyph)+'<div><h3>'+title+'</h3><p>'+hint+'</p></div></a>').join('');
 }

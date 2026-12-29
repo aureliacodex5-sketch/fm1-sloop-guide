@@ -24,7 +24,7 @@ jobs:
           persist-credentials: false
       - id: pages
         uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
-      - name: Build and verify the four editions
+      - name: Build and verify the localized editions
         env:
           SITE_URL: ${{ steps.pages.outputs.base_url }}
           CLOUDFLARE_WEB_ANALYTICS_TOKEN: ${{ vars.CLOUDFLARE_WEB_ANALYTICS_TOKEN }}
